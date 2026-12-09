@@ -29,6 +29,7 @@ import shutil
 import statistics
 import subprocess
 import sys
+import tempfile
 import threading
 import time
 import urllib.error
@@ -144,6 +145,72 @@ def resolve_adapter(adapter):
         return adapter
     from huggingface_hub import snapshot_download
     return snapshot_download(adapter)
+
+
+def _read_header(path):
+    import struct
+    with open(path, "rb") as f:
+        n = struct.unpack("<Q", f.read(8))[0]
+        return json.loads(f.read(n)), 8 + n
+
+
+def remap_adapter(adapter, base_model, tmp_root=None):
+    """Halo saves Qwen3.5 LoRA keys as `base_model.model.model.layers.N...`; vLLM with --language-model-only expects
+    `base_model.model.model.language_model.layers.N...` and silently ignores keys that don't match, so the adapter
+    would score as the base. For a qwen3_5 base whose adapter uses `model.layers.`, write a copy (config + safetensors)
+    in a temp dir with only the safetensors header rewritten (bf16 has no numpy dtype, so tensors are copied as bytes)
+    and return its path. Anything else is returned unchanged."""
+    import struct
+    st = os.path.join(adapter, "adapter_model.safetensors")
+    if not os.path.exists(st):
+        return adapter
+    try:
+        mt = json.load(open(os.path.join(adapter, "adapter_config.json"))).get("base_model_name_or_path", "") or ""
+    except (OSError, ValueError):
+        mt = ""
+    is_q35 = any("qwen3.5" in x.lower() or "qwen3_5" in x.lower() for x in (base_model or "", mt))
+    header, off = _read_header(st)
+    old, new = ".model.layers.", ".model.language_model.layers."
+    keys = [k for k in header if k != "__metadata__"]
+    if not is_q35 or not any(".model.layers." in k and ".language_model." not in k for k in keys):
+        return adapter
+    new_header = {}
+    for k, v in header.items():
+        new_header[k.replace(old, new) if k != "__metadata__" and ".language_model." not in k else k] = v
+    hb = json.dumps(new_header, separators=(",", ":")).encode()
+    hb += b" " * (-len(hb) % 8)
+    out = tempfile.mkdtemp(prefix="duo-adapter-", dir=tmp_root)
+    for fn in os.listdir(adapter):
+        if fn != "adapter_model.safetensors" and os.path.isfile(os.path.join(adapter, fn)):
+            shutil.copy(os.path.join(adapter, fn), out)
+    with open(st, "rb") as src, open(os.path.join(out, "adapter_model.safetensors"), "wb") as dst:
+        dst.write(struct.pack("<Q", len(hb)) + hb)
+        src.seek(off)
+        shutil.copyfileobj(src, dst, 16 << 20)
+    n = sum(1 for k in new_header if k != "__metadata__" and k not in header)
+    print(f"adapter keys remapped for vLLM (model.layers. -> model.language_model.layers.): {n} keys, copy at {out}", flush=True)
+    return out
+
+
+def probe_adapter(base_url, key, items, tokenizer, n=10, max_tokens=200):
+    """Fail loudly if the adapter gives the same answers as the base on n prompts (greedy): then vLLM ignored it."""
+    import fmt
+    from transformers import AutoTokenizer
+    from loop import start
+    tok = AutoTokenizer.from_pretrained(tokenizer)
+    same = 0
+    for it in items[:n]:
+        prompt = fmt.render(tok, start(it), it["tools"])
+        outs = []
+        for name in (SERVED_BASE, SERVED_ADAPTER):
+            r = _post(base_url + "/completions", {"model": name, "prompt": prompt, "max_tokens": max_tokens, "temperature": 0, "stop": STOP}, key)
+            outs.append(r["choices"][0]["text"])
+        same += outs[0] == outs[1]
+    print(f"adapter probe: {same}/{min(n, len(items))} identical answers base vs adapter", flush=True)
+    if same == min(n, len(items)):
+        raise SystemExit("ADAPTER PROBE FAILED: the adapter gives the same answers as the base on every probe item. "
+                         "vLLM probably ignored its weights (key names?). Not scoring.")
+    return same
 
 
 def adapter_rank(adapter, default=32):
@@ -285,6 +352,7 @@ def parser():
     ap.add_argument("--vllm-arg", action="append", default=[], help="extra argument for `vllm serve` (repeatable)")
     ap.add_argument("--server-timeout", type=int, default=1800)
     ap.add_argument("--skip-base", action="store_true", help="with --adapter, score only the adapter (the base is scored too by default)")
+    ap.add_argument("--no-probe", action="store_true", help="skip the base-vs-adapter sanity probe (10 items must differ)")
     ap.add_argument("--no-install-node", action="store_true")
     ap.add_argument("--dry-run", action="store_true", help="print the commands and do nothing")
     return ap
@@ -300,7 +368,7 @@ def main(argv=None):
     a.render = a.render or ("local" if a.policy == "vllm" else "server")
     a.tokenizer = a.tokenizer or a.model
     if a.adapter and not a.dry_run:
-        a.adapter = resolve_adapter(a.adapter)
+        a.adapter = remap_adapter(resolve_adapter(a.adapter), a.model)
     a.workers = a.workers or (16 if a.policy == "vllm" else 1)
     extra = json.loads(a.extra_body) if a.extra_body else {}
     if a.render == "server":
@@ -343,6 +411,12 @@ def main(argv=None):
         cmd = vllm_command(a)
         print("starting:", shlex.join(cmd), flush=True)
         server = Server(cmd, os.path.join(a.out, "vllm.log"), base_url, a.server_timeout)
+    if a.adapter and a.policy == "vllm" and not a.no_probe:
+        try:
+            probe_adapter(base_url, a.api_key, suites[0][1], a.tokenizer)
+        except BaseException:
+            server.stop()
+            raise
     report = {"args": {k: v for k, v in vars(a).items() if k != "api_key"}, "models": {}}
     text = []
     try:
