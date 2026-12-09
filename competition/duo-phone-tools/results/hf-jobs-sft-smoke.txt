@@ -1,0 +1,189 @@
+halo at /workspace/halo/__init__.py
+/usr/local/bin/halo
+/code
+== render check
+    },
+    "spatial_merge_size": 2,
+    "temporal_patch_size": 2
+  },
+  "vision_end_token_id": 248054,
+  "vision_start_token_id": 248053
+}
+
+
+tokenizer_config.json:   0%|          | 0.00/16.7k [00:00<?, ?B/s][Atokenizer_config.json: 100%|██████████| 16.7k/16.7k [00:00<00:00, 85.5MB/s]
+
+tokenizer.json: reconstructing file:   0%|          |  0.00B / 12.8MB            [Atokenizer.json: downloading bytes:           |  0.00B            tokenizer.json: downloading bytes: ██████████| 5.68MB,  563kB/s  tokenizer.json: downloading bytes: ██████████| 5.68MB,  563kB/s  
+tokenizer.json: reconstructing file: 100%|██████████| 12.8MB / 12.8MB, 1.27MB/s  
+
+chat_template.jinja:   0%|          | 0.00/7.76k [00:00<?, ?B/s][Achat_template.jinja: 100%|██████████| 7.76k/7.76k [00:00<00:00, 49.2MB/s]
+
+Generating train split: 0 examples [00:00, ? examples/s][AGenerating train split: 24 examples [00:00, 11100.94 examples/s]
+row 0 smoke-fresh900-single_en-001-2: OK {'A text == fmt': True, 'B fmt prompt is a prefix': True, 'C ids == fmt ids': True, 'D trained tail': True} (1300 tokens, 46 trained)
+  --- trained text of this row ---
+<|im_start|>assistant
+<think>
+
+</think>
+
+<tool_call>
+<function=timer>
+<parameter=duration>
+45 min
+</parameter>
+<parameter=label>
+pizza
+</parameter>
+</function>
+</tool_call><|im_end|>
+  --- end ---
+row 1 smoke-fresh900-single_en-003-2: OK {'A text == fmt': True, 'B fmt prompt is a prefix': True, 'C ids == fmt ids': True, 'D trained tail': True} (1325 tokens, 35 trained)
+row 2 smoke-fresh900-single_en-005-2: OK {'A text == fmt': True, 'B fmt prompt is a prefix': True, 'C ids == fmt ids': True, 'D trained tail': True} (1363 tokens, 35 trained)
+row 3 smoke-fresh900-single_en-007-2: OK {'A text == fmt': True, 'B fmt prompt is a prefix': True, 'C ids == fmt ids': True, 'D trained tail': True} (1263 tokens, 33 trained)
+row 4 smoke-fresh900-single_en-009-2: OK {'A text == fmt': True, 'B fmt prompt is a prefix': True, 'C ids == fmt ids': True, 'D trained tail': True} (1402 tokens, 54 trained)
+24/24 rows match fmt.py byte for byte
+check exit 0
+== sft smoke
+sft exit 0
+    "linear_attention",
+    "full_attention",
+    "linear_attention",
+    "linear_attention",
+    "linear_attention",
+    "full_attention",
+    "linear_attention",
+    "linear_attention",
+    "linear_attention",
+    "full_attention",
+    "linear_attention",
+    "linear_attention",
+    "linear_attention",
+    "full_attention"
+  ],
+  "linear_conv_kernel_dim": 4,
+  "linear_key_head_dim": 128,
+  "linear_num_key_heads": 16,
+  "linear_num_value_heads": 32,
+  "linear_value_head_dim": 128,
+  "mamba_ssm_dtype": "float32",
+  "max_position_embeddings": 262144,
+  "mlp_only_layers": [],
+  "model_type": "qwen3_5_text",
+  "mtp_num_hidden_layers": 1,
+  "mtp_use_dedicated_embeddings": false,
+  "num_attention_heads": 16,
+  "num_hidden_layers": 32,
+  "num_key_value_heads": 4,
+  "pad_token_id": null,
+  "rms_norm_eps": 1e-06,
+  "rope_parameters": {
+    "mrope_interleaved": true,
+    "mrope_section": [
+      11,
+      11,
+      10
+    ],
+    "partial_rotary_factor": 0.25,
+    "rope_theta": 10000000,
+    "rope_type": "default"
+  },
+  "tie_word_embeddings": true,
+  "transformers_version": "5.24.1",
+  "use_cache": true,
+  "vocab_size": 248320
+}
+
+12/09/2026 11:03:44 - INFO - halo.checkpoint.parallel.adapters - Saved PEFT adapters to /outputs/duo-phone-tools-sft/smoke1/checkpoint-10
+12/09/2026 11:03:44 - INFO - halo.checkpoint.parallel.sidecars - ✓ Persisted LR scheduler to /outputs/duo-phone-tools-sft/smoke1/checkpoint-10
+[INFO|trainer.py:2003] 2026-12-09 11:03:44,471 >> 
+
+Training completed. Do not forget to share your model on huggingface.co/models =)
+
+
+
+                                               [A{'train_runtime': '162.8', 'train_samples_per_second': '0.491', 'train_steps_per_second': '0.061', 'train_loss': '0.1444', 'parallelism/dp_size': 1, 'num_unmasked_output_tokens_seen': 7260, 'epoch': '10'}
+
+100%|██████████| 10/10 [02:42<00:00,  8.93s/it][A100%|██████████| 10/10 [02:42<00:00, 16.28s/it]
+12/09/2026 11:03:44 - INFO - halo.entrypoints.script - SFT training completed successfully!
+/outputs/duo-phone-tools-sft/smoke1:
+total 2
+drwxr-xr-x. 4 root root    0 Dec  9 11:03 .
+drwxr-xr-x. 3 root root    0 Dec  9 11:00 ..
+-rw-r--r--. 1 root root 1382 Dec  9 11:03 README.md
+drwxr-xr-x. 2 root root    0 Dec  9 11:03 checkpoint-10
+drwxr-xr-x. 2 root root    0 Dec  9 11:01 log
+
+/outputs/duo-phone-tools-sft/smoke1/checkpoint-10:
+total 102521
+drwxr-xr-x. 2 root root        0 Dec  9 11:03 .
+drwxr-xr-x. 4 root root        0 Dec  9 11:03 ..
+-rw-r--r--. 1 root root     5203 Dec  9 11:03 README.md
+-rw-r--r--. 1 root root     1233 Dec  9 11:03 adapter_config.json
+-rw-r--r--. 1 root root 84968664 Dec  9 11:03 adapter_model.safetensors
+-rw-r--r--. 1 root root     7756 Dec  9 11:03 chat_template.jinja
+-rw-r--r--. 1 root root     1465 Dec  9 11:03 scheduler.pt
+-rw-r--r--. 1 root root 19989339 Dec  9 11:03 tokenizer.json
+-rw-r--r--. 1 root root     1466 Dec  9 11:03 tokenizer_config.json
+-rw-r--r--. 1 root root     4434 Dec  9 11:03 trainer_state.json
+=== Sample 1 (3184 tokens) ===
+<|im_start|>system
+# Tools
+
+You have access to the following functions:
+
+<tools>
+{"type": "function", "function": {"name": "calculator_steps", "description": "Works out an expression step by step: + - * / ^ %, parentheses, sqrt, sin, cos, tan, log, ln, abs, pi and e.", "parameters": {"type": "object", "properties": {"expression": {"type": "string", "description": "Like (1+2)^3 -
+{"type": "function", "function": {"name": "currency_convert", "description": "Converts money between currencies at today's European Central Bank rates.", "parameters": {"type": "object", "properties": {"amount": {"type": "number", "default": 1}, "from": {"type": "string", "description": "Currency co
+{"type": "function", "function": {"name": "tip_split", "description": "Adds the tip to a bill and splits it between people, rounding up each share if you like.", "parameters": {"type": "object", "properties": {"bill": {"type": "number"}, "tip_percent": {"type": "number", "default": 15}, "people": {"
+{"type": "function", "function": {"name": "unit_convert", "description": "Converts length, weight, volume, temperature, speed, area, data, time, energy and pressure, exactly.", "parameters": {"type": "object", "properties": {"value": {"type": "number"}, "from": {"type": "string", "description": "Uni
+{"type": "function", "function": {"name": "passphrase_generator", "description": "Makes an easy to type passphrase of random common words, 9 bits of entropy per word.", "parameters": {"type": "object", "properties": {"words": {"type": "integer", "default": 5}, "separator": {"type": "string", "defaul
+{"type": "function", "function": {"name": "roman_numerals", "description": "Converts numbers to Roman numerals and back, 1 to 3999.", "parameters": {"type": "object", "properties": {"value": {"type": "string", "description": "A number like 2026 or numerals like MMXXVI"}}, "required": ["value"]}}}
+{"type": "function", "function": {"name": "loan_calculator", "description": "Works out the monthly payment, the total interest and the first months of the schedule for a loan or mortgage.", "parameters": {"type": "object", "properties": {"principal": {"type": "number", "description": "Amount borrowe
+{"type": "function", "function": {"name": "percentage_calc", "description": "Works out x% of a number, the percent change from one number to another, or what percent one number is of another.", "parameters": {"type": "object", "properties": {"mode": {"type": "string", "description": "of: a% of b; ch
+</tools>
+
+If you choose to call a function ONLY reply in the following format with NO suffix:
+
+<tool_call>
+<function=example_function_name>
+<parameter=example_parameter_1>
+value_1
+</parameter>
+<parameter=example_parameter_2>
+This is the value for the second parameter
+that can span
+multiple lines
+</parameter>
+</function>
+</tool_call>
+
+<IMPORTANT>
+Reminder:
+- Function calls MUST follow the specified format: an inner <function=...></function> block must be nested within <tool_call></tool_call> XML tags
+- Required parameters MUST be specified
+- You may provide optional reasoning for your function call in natural language BEFORE the function call, but NOT after
+- If there is no function call available, answer the question like normal with your current knowledge and do not tell the user about function calls
+</IMPORTANT>
+
+You are Duo, the user's coworker on their iPhone. Help with questions, reasoning, and planning in their language. Today is Saturday, 5 December 2026, 10:30 in Madrid.
+You can use the iPhone tools above: location and maps, contacts, calendar, reminders and notifications, NFC tags, battery and device, the local network, scans, and exact calculations and conversions.
+- Use a tool only when the request needs the phone or an exact result. Answer directly for facts, advice, writing and chat.
+- Fill arguments only from what the user said. Never invent a person, place, time, amount or text. If something a tool needs is missing or unclear, ask one short question instead of calling.
+- Before anything that sends, shares, calls, deletes, adds a contact or writes an NFC tag, say exactly what you will do in one sentence and ask the user to confirm. Call the tool only after they say yes.
+- After a tool result, answer in one to three short sentences from that result only, in the user's language. If the tool failed or permission is off, say so plainly and what the user can do; never make up a result.
+- Never say you did something a tool didn't do.<|im_end|>
+<|im_start|>user
+¿Cuánto son 240 francos suizos en dólares? Luego divídelo entre 4<|im_end|>
+<|im_start|>assistant
+<think>
+
+</think>
+
+<tool_call>
+<function=currency_convert>
+<parameter=amount>
+240
+</parameter>
+<parameter=from>
+total wall 222 s
+Hint: If the job is still running, use `hf jobs logs -f eduardolopezamaya/6b1934ae126924c4c8529dd2` to stream new logs until it completes.
