@@ -36,3 +36,25 @@ for name,p in sets.items():
     print(f"\n{name}: eval user turns {len(et)} (>3 words: {n}); EXACT {len(exact)}: {exact[:5]}")
     print(f"  near jaccard>=0.5: {c(lambda x:x[0]>=.5)}  >=0.4: {c(lambda x:x[0]>=.4)}  >=0.3: {c(lambda x:x[0]>=.3)}  difflib>=0.85 (of best-jaccard match): {c(lambda x:x[1]>=.85)}  difflib>=0.75: {c(lambda x:x[1]>=.75)}")
     for x in sorted(rep,reverse=True)[:3]: print(f"   top J={x[0]:.2f} r={x[1]:.2f}\n     E: {x[2][:110]}\n     T: {x[3][:110]}")
+
+# ---- item level flags (an item is flagged if any of its user turns is exact (any length) or near by the thresholds above)
+flag={}
+for name,p in sets.items():
+    ev=[json.loads(l) for l in open(p)]; ids=[]
+    for it in ev:
+        hit=False
+        for t in users([it]):
+            f=fold(t)
+            if not f: continue
+            if f in tr:
+                if f not in {"yes please","go ahead","si","adelante","yes","vale","sure","ok","dale","venga","no","cancel that","si adelante","si hazlo","no thanks","mejor no"}: hit=True
+                continue
+            if len(f.split())<=3: continue
+            g=grams(f)
+            for s_,sg in tg.items():
+                if len(g&sg)/len(g|sg)>=.5 or (len(g&sg)/len(g|sg)>=.3 and difflib.SequenceMatcher(None,f,s_).ratio()>=.85): hit=True; break
+        # bare confirmations in history/turn are not a request: ignore exact hits that are <=3 words and not the only content
+        if hit: ids.append(it["id"])
+    flag[name]=ids
+json.dump(flag,open(D+"w2/flagged_items.json","w"),indent=1)
+print({k:len(v) for k,v in flag.items()})
