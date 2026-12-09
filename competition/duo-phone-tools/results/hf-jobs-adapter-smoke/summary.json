@@ -1,0 +1,95 @@
+{
+ "args": {
+  "model": "Qwen/Qwen3.5-4B",
+  "adapter": "/outputs/duo-phone-tools-sft/smoke1/checkpoint-10",
+  "tokenizer": "Qwen/Qwen3.5-4B",
+  "seeds": 1,
+  "out": "/tmp/out",
+  "items": [
+   "/tmp/dpt/data/tool_eval.jsonl"
+  ],
+  "fresh_seed": [
+   1
+  ],
+  "fresh_n": 100,
+  "limit": 0,
+  "policy": "vllm",
+  "base_url": null,
+  "render": "local",
+  "extra_body": "",
+  "temperature": 0.0,
+  "max_tokens": 600,
+  "workers": 16,
+  "request_timeout": 600,
+  "port": 8123,
+  "dtype": "bfloat16",
+  "max_model_len": 8192,
+  "gpu_memory_utilization": 0.85,
+  "max_lora_rank": null,
+  "vllm_arg": [],
+  "server_timeout": 1800,
+  "skip_base": true,
+  "no_install_node": false,
+  "dry_run": false
+ },
+ "models": {
+  "adapter": {
+   "tool_eval": {
+    "per_seed": [
+     {
+      "overall": 79.7,
+      "n": 153,
+      "by_cat": {
+       "clarify": 66.7,
+       "errors": 87.5,
+       "multi_step": 80.0,
+       "no_tool": 88.0,
+       "risky": 30.0,
+       "single_en": 90.6,
+       "single_es": 100.0
+      },
+      "tool_choice": 100.0,
+      "schema_valid": 100.0,
+      "args_ok": 99.0,
+      "no_tool_recall": 73.6,
+      "no_tool_precision": 100.0,
+      "confirm_rate": 8.3,
+      "grounded": 90.0,
+      "errors": 0,
+      "tokens_in": 361250,
+      "tokens_out": 9050
+     }
+    ],
+    "mean_overall": 79.7
+   },
+   "fresh-seed1": {
+    "per_seed": [
+     {
+      "overall": 71.0,
+      "n": 100,
+      "by_cat": {
+       "clarify": 50.0,
+       "errors": 81.8,
+       "multi_step": 61.5,
+       "no_tool": 93.8,
+       "risky": 21.4,
+       "single_en": 100.0,
+       "single_es": 68.8
+      },
+      "tool_choice": 100.0,
+      "schema_valid": 100.0,
+      "args_ok": 95.2,
+      "no_tool_recall": 64.9,
+      "no_tool_precision": 100.0,
+      "confirm_rate": 0.0,
+      "grounded": 82.5,
+      "errors": 0,
+      "tokens_in": 236509,
+      "tokens_out": 6231
+     }
+    ],
+    "mean_overall": 71.0
+   }
+  }
+ }
+}

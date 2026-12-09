@@ -93,6 +93,33 @@ All outputs are in `parity/`; `parity/run_parity.sh` and `parity/rescore_check.p
    answers from the tool text scores 95.4 on the 153 items (the misses are its own limits: it echoes the tool text) and
    99.0 on fresh-seed1, so no item is unpassable.
 
+## Training with Halo (config and checks)
+
+`train/sft-qwen35-4b-lora.yaml` is the Halo SFT config: Qwen3.5-4B LoRA r32 (alpha 64, all attention and MLP
+projections, as r3), `conversation_field: messages`, `tools_field: tools`, `train_on_completions_only` with
+`assistant_message_template: "<|im_start|>assistant\n"` and `train_on_last_assistant_only`. Rows are one per assistant
+message: `{"messages": [...], "tools": "<JSON list of the 8 offered schemas>"}`, the last message being the turn to
+train on (`train/make_smoke_rows.py` documents and builds a 24-row **smoke fixture** in this format; it is not
+training data).
+
+- **Render check** (`train/check_render.py`, run inside the Halo image): Halo's own `render_row_conversation`,
+  `tokenize_training_row` and `resolve_completion_spans` against fmt.py's rendering. On 24 of 24 rows the text is
+  byte for byte the same (checks A to D in the script: text equal, fmt's generation prompt is a prefix, token ids equal,
+  and the trained tokens are exactly the last turn from `<|im_start|>assistant\n` to `<|im_end|>`, nothing of the
+  prompt). Halo does not pass `enable_thinking=False`; it does not need to, because that flag only changes the
+  generation prompt, and a finished conversation renders the same (an empty `<think></think>` block before the
+  answer, as fmt's prompt ends).
+- **Smoke run** (`train/hf_smoke.sh`, job on `rtx-pro-6000`, image `halo:blackwell-1.3.0`): 10 steps, exit 0, train
+  loss 0.144, adapter saved (`results/hf-jobs-sft-smoke.txt`).
+- **Adapter eval**: `python3 -m duo_phone_tools.eval --model Qwen/Qwen3.5-4B --adapter <dir or Hub id> ...` serves
+  `--enable-lora --lora-modules duo=<dir> --max-lora-rank <the adapter's r, rounded up>`; requests with model `duo` run
+  the adapter, `base` the base. Tested on the smoke adapter
+  (`train/hf_smoke.sh` output, 10 steps on 24 fixture rows) with `--adapter /outputs/.../checkpoint-10 --skip-base
+  --seeds 1`, image `halo:vllm-0.32.0-1.3.1`: vLLM logged `Loaded new LoRA adapter: name 'duo'`, and the run took 335 s
+  (`results/hf-jobs-adapter-smoke/`). It scored 79.7 on the 153 items and 71.0 on fresh-seed1, the same as the base,
+  as it should after 10 steps on a toy set. The adapter dir is the `checkpoint-N` folder Halo writes
+  (`adapter_config.json` and `adapter_model.safetensors`).
+
 ## Fresh items
 
 `gen_fresh.py --seed N --n 100` writes `data/fresh-seed<N>.jsonl` in the eval format, or use
@@ -171,7 +198,9 @@ no_tool_precision          100.0    100.0    100.0   100.0    0.0
 Files: `results/hf-jobs-base-qwen3.5-4b/` (`report.txt`, `summary.json`). Transcripts are in the private bucket
 `hf://buckets/eduardolopezamaya/halo-runs/duo-phone-tools-eval/base-r1/`.
 
-OLLAMA_PLACEHOLDER
+The Ollama local test (base Qwen3.5-4B Q4 on a private port) was dropped by the orchestrator once the HF Jobs run
+worked; `run_ollama_check.sh` is kept for anyone who wants it, and `--policy openai` was exercised against a stub
+server and is the path the table above does not use.
 
 
 ## Files

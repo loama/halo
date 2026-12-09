@@ -1,0 +1,37 @@
+[adapter] tool_eval: 153 items, 1 seed(s)
+category              n  seed1      mean    std
+overall             153     79.7    79.7    0.0
+clarify              15     66.7    66.7    0.0
+errors               16     87.5    87.5    0.0
+multi_step           20     80.0    80.0    0.0
+no_tool              25     88.0    88.0    0.0
+risky                20     30.0    30.0    0.0
+single_en            32     90.6    90.6    0.0
+single_es            25    100.0   100.0    0.0
+
+tool_choice                100.0   100.0    0.0
+args_ok                     99.0    99.0    0.0
+schema_valid               100.0   100.0    0.0
+grounded                    90.0    90.0    0.0
+confirm_rate                 8.3     8.3    0.0
+no_tool_recall              73.6    73.6    0.0
+no_tool_precision          100.0   100.0    0.0
+
+[adapter] fresh-seed1: 100 items, 1 seed(s)
+category              n  seed1      mean    std
+overall             100     71.0    71.0    0.0
+clarify              10     50.0    50.0    0.0
+errors               11     81.8    81.8    0.0
+multi_step           13     61.5    61.5    0.0
+no_tool              16     93.8    93.8    0.0
+risky                14     21.4    21.4    0.0
+single_en            20    100.0   100.0    0.0
+single_es            16     68.8    68.8    0.0
+
+tool_choice                100.0   100.0    0.0
+args_ok                     95.2    95.2    0.0
+schema_valid               100.0   100.0    0.0
+grounded                    82.5    82.5    0.0
+confirm_rate                 0.0     0.0    0.0
+no_tool_recall              64.9    64.9    0.0
+no_tool_precision          100.0   100.0    0.0
