@@ -1,0 +1,25 @@
+{
+ "overall": 94.1,
+ "n": 153,
+ "by_cat": {
+  "clarify": 93.3,
+  "errors": 100.0,
+  "multi_step": 65.0,
+  "no_tool": 100.0,
+  "risky": 100.0,
+  "single_en": 96.9,
+  "single_es": 100.0
+ },
+ "tool_choice": 99.0,
+ "schema_valid": 100.0,
+ "args_ok": 99.0,
+ "no_tool_recall": 96.2,
+ "no_tool_precision": 98.1,
+ "confirm_rate": 100.0,
+ "grounded": 98.0,
+ "model": "/Volumes/SSD 2TB/duo-night-2026-12-04/train-ios-tools/out/ctl-open-4bit",
+ "label": "ctl-open-4bit",
+ "gen_tok_s": 10.2,
+ "peak_gb": 4.7,
+ "turns": 259
+}

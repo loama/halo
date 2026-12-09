@@ -1,0 +1,25 @@
+{
+ "overall": 81.7,
+ "n": 153,
+ "by_cat": {
+  "clarify": 53.3,
+  "errors": 93.8,
+  "multi_step": 75.0,
+  "no_tool": 100.0,
+  "risky": 50.0,
+  "single_en": 90.6,
+  "single_es": 92.0
+ },
+ "tool_choice": 100.0,
+ "schema_valid": 100.0,
+ "args_ok": 98.0,
+ "no_tool_recall": 81.1,
+ "no_tool_precision": 100.0,
+ "confirm_rate": 16.7,
+ "grounded": 92.0,
+ "model": "/Volumes/SSD 2TB/duo-night-2026-12-04/mobile-model/weights/ctl-base-4bit",
+ "label": "ctl-base-4bit",
+ "gen_tok_s": 7.7,
+ "peak_gb": 4.69,
+ "turns": 270
+}

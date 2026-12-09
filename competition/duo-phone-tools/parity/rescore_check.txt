@@ -1,0 +1,16 @@
+ctl-base-4bit: published overall 81.7 -> rescored 81.7; summary fields equal: True; items whose score differs: 0/153
+   by_cat published {'clarify': 53.3, 'errors': 93.8, 'multi_step': 75.0, 'no_tool': 100.0, 'risky': 50.0, 'single_en': 90.6, 'single_es': 92.0}
+   by_cat rescored  {'clarify': 53.3, 'errors': 93.8, 'multi_step': 75.0, 'no_tool': 100.0, 'risky': 50.0, 'single_en': 90.6, 'single_es': 92.0}
+ctl-open-4bit: published overall 94.1 -> rescored 94.1; summary fields equal: True; items whose score differs: 0/153
+   by_cat published {'clarify': 93.3, 'errors': 100.0, 'multi_step': 65.0, 'no_tool': 100.0, 'risky': 100.0, 'single_en': 96.9, 'single_es': 100.0}
+   by_cat rescored  {'clarify': 93.3, 'errors': 100.0, 'multi_step': 65.0, 'no_tool': 100.0, 'risky': 100.0, 'single_en': 96.9, 'single_es': 100.0}
+r2-4bit: published overall 96.7 -> rescored 96.7; summary fields equal: True; items whose score differs: 0/153
+   by_cat published {'clarify': 93.3, 'errors': 93.8, 'multi_step': 90.0, 'no_tool': 100.0, 'risky': 100.0, 'single_en': 96.9, 'single_es': 100.0}
+   by_cat rescored  {'clarify': 93.3, 'errors': 93.8, 'multi_step': 90.0, 'no_tool': 100.0, 'risky': 100.0, 'single_en': 96.9, 'single_es': 100.0}
+r3-4bit: published overall 96.7 -> rescored 96.7; summary fields equal: True; items whose score differs: 0/153
+   by_cat published {'clarify': 93.3, 'errors': 93.8, 'multi_step': 90.0, 'no_tool': 100.0, 'risky': 100.0, 'single_en': 96.9, 'single_es': 100.0}
+   by_cat rescored  {'clarify': 93.3, 'errors': 93.8, 'multi_step': 90.0, 'no_tool': 100.0, 'risky': 100.0, 'single_en': 96.9, 'single_es': 100.0}
+tutor-r1-4bit: published overall 75.8 -> rescored 75.8; summary fields equal: True; items whose score differs: 0/153
+   by_cat published {'clarify': 13.3, 'errors': 93.8, 'multi_step': 65.0, 'no_tool': 96.0, 'risky': 40.0, 'single_en': 93.8, 'single_es': 96.0}
+   by_cat rescored  {'clarify': 13.3, 'errors': 93.8, 'multi_step': 65.0, 'no_tool': 96.0, 'risky': 40.0, 'single_en': 93.8, 'single_es': 96.0}
+ALL REPRODUCE EXACTLY

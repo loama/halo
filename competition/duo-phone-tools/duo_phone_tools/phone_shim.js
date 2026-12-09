@@ -137,6 +137,8 @@ function travel(from, to, transport) {
 }
 var __fences = __J(__fx("@fences"), []);
 var __notes = __J(__fx("@notifications"), []);
+// "@pending": "a,b" = notifications tool.a and tool.b due in an hour (FakePhoneServices' @pending; the manifests' examples use it).
+if (typeof __fx("@pending") === "string") __fx("@pending").split(",").forEach(function (x) { x = x.trim(); if (x) __notes.push({ id: "tool." + x, title: x, body: "", at: iso(__NOW + 3600 * 1000) }); });
 var __clip = __fx("@clipboard") !== undefined ? __fx("@clipboard") : __W.clipboard;
 function battery() {
   var b = { percent: __W.battery.percent, state: __W.battery.state, lowPowerMode: __W.battery.lowPowerMode, thermal: __W.battery.thermal };

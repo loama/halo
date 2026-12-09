@@ -153,7 +153,10 @@ class Policy:
 # ----------------------------------------------------------------------------------------------- vLLM
 def vllm_command(a):
     cmd = ["vllm", "serve", a.model, "--served-model-name", SERVED_BASE, "--port", str(a.port), "--host", "127.0.0.1",
-           "--dtype", a.dtype, "--max-model-len", str(a.max_model_len), "--gpu-memory-utilization", str(a.gpu_memory_utilization)]
+           "--dtype", a.dtype, "--max-model-len", str(a.max_model_len), "--gpu-memory-utilization", str(a.gpu_memory_utilization),
+           # verified on HF Jobs (halo:vllm-0.32.0-1.3.1): Qwen3.5 needs the text-only flag; the two tool flags make
+           # /v1/chat/completions accept `tools` (unused with --render local, which sends a finished prompt).
+           "--language-model-only", "--enable-auto-tool-choice", "--tool-call-parser", "qwen3_coder"]
     if a.tokenizer and a.tokenizer != a.model:
         cmd += ["--tokenizer", a.tokenizer]
     if a.adapter:

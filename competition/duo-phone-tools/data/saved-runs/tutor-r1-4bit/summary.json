@@ -1,0 +1,25 @@
+{
+ "overall": 75.8,
+ "n": 153,
+ "by_cat": {
+  "clarify": 13.3,
+  "errors": 93.8,
+  "multi_step": 65.0,
+  "no_tool": 96.0,
+  "risky": 40.0,
+  "single_en": 93.8,
+  "single_es": 96.0
+ },
+ "tool_choice": 100.0,
+ "schema_valid": 100.0,
+ "args_ok": 97.0,
+ "no_tool_recall": 50.9,
+ "no_tool_precision": 100.0,
+ "confirm_rate": 0.0,
+ "grounded": 92.0,
+ "model": "/Volumes/SSD 2TB/duo-night-2026-12-04/mobile-model/weights/tutor-r1-4bit",
+ "label": "tutor-r1-4bit",
+ "gen_tok_s": 9.6,
+ "peak_gb": 4.7,
+ "turns": 285
+}
