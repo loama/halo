@@ -1,0 +1,58 @@
+{
+ "IFEval (strict prompt)": {
+  "n": 200,
+  "base": 84.0,
+  "adapter": 80.0,
+  "delta": -4.0,
+  "ci": [
+   -9.5,
+   1.5
+  ],
+  "out_tokens_mean": {
+   "base": 279.755,
+   "adapter": 272.205
+  }
+ },
+ "MMLU-Pro": {
+  "n": 500,
+  "base": 68.0,
+  "adapter": 67.2,
+  "delta": -0.8,
+  "ci": [
+   -4.0,
+   2.4
+  ],
+  "out_tokens_mean": {
+   "base": 861.896,
+   "adapter": 794.586
+  }
+ },
+ "GSM8K": {
+  "n": 300,
+  "base": 90.66666666666666,
+  "adapter": 92.66666666666666,
+  "delta": 2.0,
+  "ci": [
+   0.0,
+   4.0
+  ],
+  "out_tokens_mean": {
+   "base": 352.83666666666664,
+   "adapter": 293.4866666666667
+  }
+ },
+ "BFCL v3 simple+multiple": {
+  "n": 200,
+  "base": 90.5,
+  "adapter": 93.5,
+  "delta": 3.0,
+  "ci": [
+   0.0,
+   6.5
+  ],
+  "out_tokens_mean": {
+   "base": 60.12,
+   "adapter": 54.985
+  }
+ }
+}
