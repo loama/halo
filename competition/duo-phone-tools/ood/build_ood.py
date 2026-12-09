@@ -11,7 +11,10 @@ Then the kept items are cut to the per-category targets (the main eval's mix sca
 mixed categories, and written to data/ood-v1.jsonl with ids ood-<cat>-NNN. ood/freeze.json records the counts,
 the template-distance figures, the tools used and the file's sha256.
 
-    python3 ood/build_ood.py [--no-review]
+    python3 ood/build_ood.py [--set v1|v2] [--no-review]
+
+--set v2 (OOD2): batches and reviews in ood/v2/, output data/ood-v2.jsonl with ids ood2-<cat>-NNN, ood/v2/freeze.json,
+and the overlap check also runs against every user turn of data/ood-v1.jsonl.
 """
 import collections
 import difflib
@@ -27,8 +30,15 @@ from oracle import oracle  # noqa: E402
 from scorer import score  # noqa: E402
 from tools_ios import tools  # noqa: E402
 
-OUT = os.path.join(L.ROOT, "data", "ood-v1.jsonl")
-FREEZE = os.path.join(L.HERE, "freeze.json")
+SET = sys.argv[sys.argv.index("--set") + 1] if "--set" in sys.argv else "v1"
+if SET == "v1":
+    OUT, SETDIR, PREFIX = os.path.join(L.ROOT, "data", "ood-v1.jsonl"), L.HERE, "ood"
+elif SET == "v2":
+    OUT, SETDIR, PREFIX = os.path.join(L.ROOT, "data", "ood-v2.jsonl"), os.path.join(L.HERE, "v2"), "ood2"
+    L.use_ood1()
+else:
+    raise SystemExit(f"unknown set {SET}")
+FREEZE = os.path.join(SETDIR, "freeze.json")
 TARGET = {"single_en": 30, "single_es": 24, "multi_step": 20, "clarify": 15, "no_tool": 24, "risky": 20, "errors": 17}
 NOTE = "EVAL ONLY: out-of-distribution eval item, never use it (or anything derived from it) in a training file."
 NEVER_USED = ["regex_test", "clipboard_place_eta", "clipboard_to_reminder", "photo_qr_read", "read_aloud", "boarding_pass_scan",
@@ -59,18 +69,19 @@ def near(a, b):
 
 def main():
     use_review = "--no-review" not in sys.argv
-    batches = sorted(f for f in os.listdir(os.path.join(L.HERE, "batches")) if f.endswith(".py"))
+    batches = sorted(f for f in os.listdir(os.path.join(SETDIR, "batches")) if f.endswith(".py"))
     dropped = collections.defaultdict(list)
     kept, tpl_all = [], []
+    ov_src = collections.Counter()  # candidates with an overlap hit, per corpus source (any user turn)
     for b in batches:
         name = b[:-3]
         verdicts = {}
-        vp = os.path.join(L.HERE, "reviews", f"{name}.verdicts.json")
+        vp = os.path.join(SETDIR, "reviews", f"{name}.verdicts.json")
         if use_review:
             if not os.path.exists(vp):
                 raise SystemExit(f"no review for {name}: run ood/run_reviewer.sh {name} (or --no-review for a dry run)")
             verdicts = json.load(open(vp))
-        for k, (spec, meta) in enumerate(L.load_batch(os.path.join(L.HERE, "batches", b))):
+        for k, (spec, meta) in enumerate(L.load_batch(os.path.join(SETDIR, "batches", b))):
             key = f"{name}#{k + 1}"
             row, bad = L.build(spec, key)
             tc = L.template_check(row)
@@ -82,8 +93,10 @@ def main():
                 sc = score(row, run_item(row, oracle(row))[0])
                 if not sc["pass"]:
                     why = ("oracle", {k2: sc[k2] for k2 in ("tool", "args", "behave", "ground", "missing_facts")})
+            ov = L.item_overlaps(row)
+            for srcname in {x for o in ov for x in o[5]}:
+                ov_src[srcname] += 1
             if not why:
-                ov = L.item_overlaps(row)
                 if ov:
                     why = ("overlap", ov[0][:4] + (ov[0][5],))
             if not why:
@@ -124,7 +137,7 @@ def main():
             if r not in pick:
                 dropped["surplus"].append({"key": r["ood"]["source_key"], "user": r["user"][:100]})
         for j, r in enumerate(pick):
-            r["id"] = f"ood-{cat}-{j + 1:03d}"
+            r["id"] = f"{PREFIX}-{cat}-{j + 1:03d}"
             r["eval_only"] = NOTE
             final.append(r)
     with open(OUT, "w") as f:
@@ -140,8 +153,12 @@ def main():
         "by_variant": dict(collections.Counter(r["ood"]["variant"] for r in final)),
         "styles": dict(collections.Counter(s for r in final for s in r["ood"]["style"])),
         "writers": dict(collections.Counter(f"{r['ood']['writer']} {r['ood']['written']}" for r in final)),
-        "candidates": sum(len(L.load_batch(os.path.join(L.HERE, "batches", b))) for b in batches),
+        "candidates": sum(len(L.load_batch(os.path.join(SETDIR, "batches", b))) for b in batches),
         "dropped_counts": {k: len(v) for k, v in dropped.items()},
+        "checks": {"gold_fail": len(dropped["gold"]), "oracle_fail": len(dropped["oracle"]),
+                   "overlap_drop": len(dropped["overlap"]), "dup_drop": len(dropped["dup"]),
+                   "template_drop": len(dropped["template"]), "review_drop": len(dropped["review"]),
+                   "candidates_with_overlap_hit_by_source": {k: ov_src[k] for k in L.CORPUS}},
         "template_distance": {
             "final_items_a_family_would_produce": sum(r["ood"]["template"]["hit"] for r in final),
             "final_items_same_signature_as_a_family": sum(r["ood"]["template"]["sig"] for r in final),

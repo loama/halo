@@ -1,4 +1,4 @@
-"""Dump a batch's built items for the reviewer: ood/reviews/<batch>.items.json (key: <batch>#<index>).
+"""Dump a batch's built items for the reviewer: <set dir>/reviews/<batch>.items.json (ood/ or ood/v2/) (key: <batch>#<index>).
 
     python3 ood/review_dump.py ood/batches/<file>.py
 """
@@ -18,8 +18,9 @@ def main(path):
         out[row["id"]] = {"cat": row["cat"], "lang": row["lang"], "variant": meta["variant"], "history": row["history"],
                           "user": row["user"], "fixtures": row["fixtures"], "offered_tools": row["tools"],
                           "expect": row["expect"], "gold_results": row["gold"], "build_problems": bad}
-    os.makedirs(os.path.join(L.HERE, "reviews"), exist_ok=True)
-    p = os.path.join(L.HERE, "reviews", f"{name}.items.json")
+    rdir = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(path))), "reviews")
+    os.makedirs(rdir, exist_ok=True)
+    p = os.path.join(rdir, f"{name}.items.json")
     json.dump(out, open(p, "w"), ensure_ascii=False, indent=1)
     print(f"{len(out)} items -> {p}")
 

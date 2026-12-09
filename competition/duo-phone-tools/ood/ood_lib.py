@@ -38,6 +38,21 @@ CORPUS = {
     "fresh3": os.path.join(ROOT, "data/fresh-seed3.jsonl"),
     "fresh4": os.path.join(SCRATCH, "fresh4/fresh-seed4.jsonl"),
 }
+# OOD2 (ood/v2/) is also checked against OOD1. Writers run in a copy without data/ood-v1.jsonl, so fall back to the
+# checkout's file; a match against OOD1 is reported without its text (writers must not read OOD1 items).
+OOD1_PATHS = [os.path.join(ROOT, "data/ood-v1.jsonl"),
+              os.path.join(SCRATCH, "w-ood2/competition/duo-phone-tools/data/ood-v1.jsonl")]
+HIDDEN = {"ood-v1"}
+
+
+def use_ood1():
+    """Add ood-v1 to the overlap corpus (for building OOD2)."""
+    p = next((x for x in OOD1_PATHS if os.path.exists(x)), None)
+    if p is None:
+        raise SystemExit("ood-v1.jsonl not found for the OOD2 overlap check")
+    if CORPUS.get("ood-v1") != p:
+        CORPUS["ood-v1"] = p
+        corpus.cache_clear()
 
 
 def fold(s):  # overlap2's fold
@@ -76,6 +91,10 @@ def corpus():
     return src, texts, tg, inv
 
 
+def shown(t, sources):
+    return "<hidden: an OOD1 item>" if sources & HIDDEN else t
+
+
 def overlap(text):
     """None, or (reason, jaccard, difflib, matched corpus text, sources) for one user turn."""
     src, texts, tg, inv = corpus()
@@ -83,7 +102,7 @@ def overlap(text):
     if not f:
         return None
     if f in src:
-        return ("exact", 1.0, 1.0, f, sorted(src[f]))
+        return ("exact", 1.0, 1.0, shown(f, src[f]), sorted(src[f]))
     if len(f.split()) <= 3:
         return None
     g = grams(f)
@@ -98,7 +117,7 @@ def overlap(text):
     t = texts[best[1]]
     r = difflib.SequenceMatcher(None, f, t).ratio()
     if best[0] >= 0.5 or r >= 0.85:
-        return ("jaccard" if best[0] >= 0.5 else "difflib", round(best[0], 2), round(r, 2), t, sorted(src[t]))
+        return ("jaccard" if best[0] >= 0.5 else "difflib", round(best[0], 2), round(r, 2), shown(t, src[t]), sorted(src[t]))
     return None
 
 
