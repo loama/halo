@@ -42,7 +42,8 @@ if HERE not in sys.path:
 
 MAIN_ITEMS = os.path.join(ROOT, "data", "tool_eval.jsonl")
 STOP = ["<|im_end|>"]
-SERVED_BASE, SERVED_ADAPTER = "base", "adapter"
+SERVED_BASE, SERVED_ADAPTER = "base", "duo"
+LORA_RANKS = (8, 16, 32, 64, 128, 256, 320, 512)  # what vLLM takes for --max-lora-rank
 
 
 # ----------------------------------------------------------------------------------------------- node
@@ -137,6 +138,23 @@ class Policy:
 
 
 # ----------------------------------------------------------------------------------------------- vLLM
+def resolve_adapter(adapter):
+    """A local adapter dir as is; a Hub id is downloaded first (vLLM is given a path)."""
+    if os.path.isdir(adapter):
+        return adapter
+    from huggingface_hub import snapshot_download
+    return snapshot_download(adapter)
+
+
+def adapter_rank(adapter, default=32):
+    """--max-lora-rank for this adapter: its `r` from adapter_config.json, rounded up to a rank vLLM takes."""
+    try:
+        r = int(json.load(open(os.path.join(adapter, "adapter_config.json")))["r"])
+    except (OSError, KeyError, ValueError):
+        return default
+    return next((x for x in LORA_RANKS if x >= r), r)
+
+
 def vllm_command(a):
     cmd = ["vllm", "serve", a.model, "--served-model-name", SERVED_BASE, "--port", str(a.port), "--host", "127.0.0.1",
            "--dtype", a.dtype, "--max-model-len", str(a.max_model_len), "--gpu-memory-utilization", str(a.gpu_memory_utilization),
@@ -146,7 +164,8 @@ def vllm_command(a):
     if a.tokenizer and a.tokenizer != a.model:
         cmd += ["--tokenizer", a.tokenizer]
     if a.adapter:
-        cmd += ["--enable-lora", "--max-lora-rank", str(a.max_lora_rank), "--lora-modules", f"{SERVED_ADAPTER}={a.adapter}"]
+        rank = a.max_lora_rank or adapter_rank(a.adapter)
+        cmd += ["--enable-lora", "--max-lora-rank", str(rank), "--lora-modules", f"{SERVED_ADAPTER}={a.adapter}"]
     return cmd + a.vllm_arg
 
 
@@ -262,7 +281,7 @@ def parser():
     ap.add_argument("--dtype", default="bfloat16")
     ap.add_argument("--max-model-len", type=int, default=8192)
     ap.add_argument("--gpu-memory-utilization", type=float, default=0.85)
-    ap.add_argument("--max-lora-rank", type=int, default=64)
+    ap.add_argument("--max-lora-rank", type=int, help="default: the adapter's r (adapter_config.json), rounded up to 8/16/32/64/...")
     ap.add_argument("--vllm-arg", action="append", default=[], help="extra argument for `vllm serve` (repeatable)")
     ap.add_argument("--server-timeout", type=int, default=1800)
     ap.add_argument("--skip-base", action="store_true", help="with --adapter, score only the adapter (the base is scored too by default)")
@@ -280,6 +299,8 @@ def main(argv=None):
         ap.error("--policy openai needs --base-url")
     a.render = a.render or ("local" if a.policy == "vllm" else "server")
     a.tokenizer = a.tokenizer or a.model
+    if a.adapter and not a.dry_run:
+        a.adapter = resolve_adapter(a.adapter)
     a.workers = a.workers or (16 if a.policy == "vllm" else 1)
     extra = json.loads(a.extra_body) if a.extra_body else {}
     if a.render == "server":
