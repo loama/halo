@@ -120,7 +120,59 @@ All outputs are in `parity/`; `parity/run_parity.sh` and `parity/rescore_check.p
 
 ## Results
 
-RESULTS_PLACEHOLDER
+### Base Qwen3.5-4B on HF Jobs (the real path)
+
+`rtx-pro-6000`, image `public.ecr.aws/whitecircle/halo:vllm-0.32.0-1.3.1`, `python3 -m duo_phone_tools.eval --model Qwen/Qwen3.5-4B
+--seeds 3 --fresh-seed 1` (script: `hf_job.sh`). **Wall time 316 s in all** (vLLM start 215 s including the model download,
+node wheel install a few seconds, 6 scored runs about 90 s), well inside the judges' 30-minute limit. The seeds
+differ slightly because batched greedy decoding is not bit-exact. The published MLX 4-bit control of the same base
+scored 81.7 on the 153 items; this run gives 79.9 (bf16, vLLM).
+
+```
+[base] tool_eval: 153 items, 3 seed(s)
+category              n  seed1    seed2    seed3      mean    std
+overall             153     80.4     79.7     79.7    79.9    0.4
+clarify              15     66.7     66.7     66.7    66.7    0.0
+errors               16     87.5     87.5     87.5    87.5    0.0
+multi_step           20     80.0     80.0     80.0    80.0    0.0
+no_tool              25     88.0     88.0     88.0    88.0    0.0
+risky                20     35.0     30.0     30.0    31.7    2.9
+single_en            32     90.6     90.6     90.6    90.6    0.0
+single_es            25    100.0    100.0    100.0   100.0    0.0
+
+tool_choice                100.0    100.0    100.0   100.0    0.0
+args_ok                     99.0     99.0     99.0    99.0    0.0
+schema_valid               100.0    100.0    100.0   100.0    0.0
+grounded                    90.0     90.0     90.0    90.0    0.0
+confirm_rate                16.7      8.3      8.3    11.1    4.8
+no_tool_recall              73.6     73.6     73.6    73.6    0.0
+no_tool_precision          100.0    100.0    100.0   100.0    0.0
+
+[base] fresh-seed1: 100 items, 3 seed(s)
+category              n  seed1    seed2    seed3      mean    std
+overall             100     72.0     72.0     70.0    71.3    1.2
+clarify              10     40.0     40.0     40.0    40.0    0.0
+errors               11     90.9     90.9     81.8    87.9    5.3
+multi_step           13     61.5     61.5     61.5    61.5    0.0
+no_tool              16     93.8     93.8     93.8    93.8    0.0
+risky                14     21.4     21.4     21.4    21.4    0.0
+single_en            20    100.0    100.0    100.0   100.0    0.0
+single_es            16     75.0     75.0     68.8    72.9    3.6
+
+tool_choice                100.0    100.0    100.0   100.0    0.0
+args_ok                     95.2     95.2     95.2    95.2    0.0
+schema_valid               100.0    100.0    100.0   100.0    0.0
+grounded                    85.7     85.7     82.5    84.6    1.8
+confirm_rate                 0.0      0.0      0.0     0.0    0.0
+no_tool_recall              64.9     64.9     62.2    64.0    1.6
+no_tool_precision          100.0    100.0    100.0   100.0    0.0
+```
+
+Files: `results/hf-jobs-base-qwen3.5-4b/` (`report.txt`, `summary.json`). Transcripts are in the private bucket
+`hf://buckets/eduardolopezamaya/halo-runs/duo-phone-tools-eval/base-r1/`.
+
+OLLAMA_PLACEHOLDER
+
 
 ## Files
 
