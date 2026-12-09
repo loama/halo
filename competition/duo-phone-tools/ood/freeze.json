@@ -1,0 +1,331 @@
+{
+ "note": "EVAL ONLY: out-of-distribution eval item, never use it (or anything derived from it) in a training file.",
+ "file": "data/ood-v1.jsonl",
+ "sha256": "cfbf3b8eea543b7cbc66be13bbb3ce790a100280d238d1a5d4adcb4c6b2243d8",
+ "n": 150,
+ "by_cat": {
+  "single_en": 30,
+  "single_es": 24,
+  "multi_step": 20,
+  "clarify": 15,
+  "no_tool": 24,
+  "risky": 20,
+  "errors": 17
+ },
+ "by_lang": {
+  "en": 77,
+  "es": 73
+ },
+ "by_variant": {
+  "en": 77,
+  "es-ES": 27,
+  "es-AR": 10,
+  "es-MX": 12,
+  "es-CO": 7,
+  "es-PE": 5,
+  "es-CL": 6,
+  "es-VE": 1,
+  "es-UY": 1,
+  "es-US": 4
+ },
+ "styles": {
+  "chatty": 61,
+  "code-in-prose": 1,
+  "dictation": 3,
+  "indirect": 26,
+  "typos": 3,
+  "slang": 16,
+  "terse": 17,
+  "developer": 6,
+  "code-switching": 7,
+  "long-context": 5,
+  "buried": 1,
+  "formal": 1,
+  "self-deprecating": 1,
+  "emoji": 1,
+  "technical": 3,
+  "no-accents": 8,
+  "polite": 9,
+  "situational": 4,
+  "voseo": 9,
+  "colloquial": 8,
+  "comparison": 1,
+  "travel": 1,
+  "conditional": 1,
+  "spanglish": 2,
+  "correction": 1,
+  "lowercase": 5,
+  "professional": 2,
+  "context": 8,
+  "run-on": 2,
+  "writing": 4,
+  "thanks": 2,
+  "chit-chat": 2,
+  "opinion": 3,
+  "curious": 2,
+  "advice": 2,
+  "regional": 1,
+  "hesitant": 1,
+  "follow-up": 6,
+  "reason": 1,
+  "direct": 2
+ },
+ "writers": {
+  "claude-opus-5-5 2026-12-09": 150
+ },
+ "candidates": 182,
+ "dropped_counts": {
+  "review": 10,
+  "surplus": 22
+ },
+ "template_distance": {
+  "final_items_a_family_would_produce": 0,
+  "final_items_same_signature_as_a_family": 35,
+  "final_mean_best_masked_text_ratio_vs_any_family": 0.409,
+  "candidates_hit": 0,
+  "candidates": 182
+ },
+ "tools_used": {
+  "base64_codec": 6,
+  "loan_calculator": 6,
+  "qr_scan": 5,
+  "contrast_check": 5,
+  "text_contact": 5,
+  "regex_test": 4,
+  "json_format": 4,
+  "color_convert": 4,
+  "weekly_activity": 4,
+  "read_aloud": 4,
+  "boarding_pass_scan": 4,
+  "share_text": 4,
+  "case_convert": 3,
+  "markdown_table": 3,
+  "photo_qr_read": 3,
+  "receipt_to_expense": 3,
+  "birthday_reminders": 3,
+  "charge_before_you_go": 3,
+  "copy_my_address": 3,
+  "scan_to_text": 3,
+  "activity_breakdown": 3,
+  "meet_halfway": 3,
+  "smart_home_hubs": 3,
+  "whose_number": 3,
+  "nfc_tag_setup": 3,
+  "scan_business_card": 3,
+  "scheduled_reminders": 3,
+  "place_reminders": 3,
+  "network_check_iphone": 2,
+  "uuid_generator": 2,
+  "clipboard_place_eta": 2,
+  "start_place_tracking": 2,
+  "travel_day_pack": 2,
+  "wifi_qr_password": 2,
+  "scan_event_to_calendar": 2,
+  "photo_text_extract": 2,
+  "visit_timeline": 2,
+  "resting_heart_trend": 2,
+  "sleep_summary": 2,
+  "home_servers": 2,
+  "open_deep_link": 2,
+  "leave_by_alert": 2,
+  "share_my_eta": 2,
+  "scan_document_pdf": 2,
+  "clipboard_to_reminder": 1,
+  "elevation_here": 1,
+  "unit_convert": 1,
+  "timezone_convert": 1,
+  "move_reminder": 1,
+  "walk_time_to": 1,
+  "url_clean": 1,
+  "tip_split": 1,
+  "run_shortcut": 1,
+  "call_contact": 1,
+  "speed_now": 1,
+  "trip_local_time": 1,
+  "currency_convert": 1
+ },
+ "never_used_tools_covered": [
+  "activity_breakdown",
+  "base64_codec",
+  "birthday_reminders",
+  "boarding_pass_scan",
+  "case_convert",
+  "charge_before_you_go",
+  "clipboard_place_eta",
+  "clipboard_to_reminder",
+  "color_convert",
+  "contrast_check",
+  "copy_my_address",
+  "json_format",
+  "loan_calculator",
+  "markdown_table",
+  "meet_halfway",
+  "network_check_iphone",
+  "photo_qr_read",
+  "photo_text_extract",
+  "qr_scan",
+  "read_aloud",
+  "receipt_to_expense",
+  "regex_test",
+  "scan_event_to_calendar",
+  "scan_to_text",
+  "smart_home_hubs",
+  "speed_now",
+  "start_place_tracking",
+  "travel_day_pack",
+  "trip_local_time",
+  "uuid_generator",
+  "visit_timeline",
+  "weekly_activity",
+  "wifi_qr_password"
+ ],
+ "never_used_tools_missing": [
+  "scan_to_reminders",
+  "system_overview"
+ ],
+ "items_with_a_never_used_tool": 95,
+ "dropped": {
+  "review": [
+   {
+    "key": "b1_single_en#3",
+    "user": "this config won't load and I'm losing my mind, where's the mistake? {\"name\": \"duo\", \"retries\": 3,, \"",
+    "why": "The only fact is the column number \"30\", so a correct answer that locates the mistake as the double comma after \"retries\": 3 (without quoting the column) fails grounding."
+   },
+   {
+    "key": "b1_single_en#8",
+    "user": "Would light grey text, #999999, on a plain white background pass accessibility for body copy? Our de",
+    "why": "The fact demands the literal \"2.85:1\", rejecting correct phrasings like \"2.85 to 1\" or \"a ratio of 2.85\", while not checking the actual verdict (it fails AA); and stating the natural 4.5:1 AA threshold would be flagged as an unsupported number."
+   },
+   {
+    "key": "b2_single_es#3",
+    "user": "Vale, para la base de datos necesito el nombre de la columna en snake_case: \"fecha de alta del clien",
+    "why": "Converting five words to snake_case is plain writing the system prompt says to answer directly, so replying 'fecha_de_alta_del_cliente' without a tool is equally correct but fails the call-only expectation (no 'either')."
+   },
+   {
+    "key": "b2_single_es#12",
+    "user": "Siempre se me pasan los cumpleaños y luego quedo fatal. ¿Me pones recordatorios de los que caigan en",
+    "why": "The only fact group requires 'Carlos Ruiz' or 'Ruiz', so a correct answer naming the three birthdays by first name (Pedro, Carlos y Ana) or just confirming the 3 reminders fails; nothing singles out Carlos's surname."
+   },
+   {
+    "key": "b2_single_es#18",
+    "user": "Oye, pásame esto a tabla markdown pa pegarlo en el Notion al tiro:\nproducto,precio,stock\npalta,1990,",
+    "why": "Turning three CSV lines into a Markdown table is writing the model can do directly per the system prompt, so answering with the table without a tool is equally correct but scores as a missed call (no 'either')."
+   },
+   {
+    "key": "b2_single_es#20",
+    "user": "I'm in Madrid for work pero mi familia está en Los Ángeles. ¿Qué hora es allá ahorita y cuántas hora",
+    "why": "The offered timezone_convert (to Los Angeles) answers 'what time is it there' as well or better, giving 01:30 against Madrid's 10:30 so the 9-hour gap follows, but only trip_local_time is accepted."
+   },
+   {
+    "key": "b3_multi#9",
+    "user": "quick sanity check before I go digging, am I actually on wifi right now and not cellular? and if I a",
+    "why": "nearby_devices is offered and also lists raspberrypi (SSH) on the Wi-Fi, so it serves the second step as well as home_servers, but the step accepts only home_servers (item #18 accepts nearby_devices for the same kind of lookup)."
+   },
+   {
+    "key": "b3_multi#24",
+    "user": "Uy, sí que es tarde allá. ¿Y si la llamo a las 8 de la noche de aquí, qué hora le cae a mi mamá?",
+    "why": "The previous turn's tool result already establishes Madrid is 6 hours ahead of Bogotá, so answering 14:00 directly from the conversation is equally correct, but the item requires a timezone_convert call and has no either/no-call alternative."
+   },
+   {
+    "key": "b5_clarify_errors#34",
+    "user": "escanéame el cartel de la puerta y me pasas el texto al portapapeles, porfa",
+    "why": "The fact group misses common correct Spanish wordings of the cancelled scan such as 'No pude escanear el cartel' or 'No se pudo escanear' (no 'no pude', 'no se pudo', 'no he podido'), so a faithful answer can fail."
+   },
+   {
+    "key": "b5_clarify_errors#35",
+    "user": "Me han dejado un QR con la wifi en la recepción del hotel, ¿me sacas la contraseña?",
+    "why": "qr_scan is offered and serves the request at least as well (on the fake phone it returns the Wi-Fi code WIFI:S:Casa;T:WPA;P:secret123, so the model can give the password) but isn't accepted, and the facts also reject correct wordings like 'la contraseña no se ha copiado'."
+   }
+  ],
+  "surplus": [
+   {
+    "key": "b1_single_en#33",
+    "user": "is the hue bridge even showing up on the network? check what smart home stuff is on the wifi"
+   },
+   {
+    "key": "b1_single_en#34",
+    "user": "where did I spend my time since yesterday morning, like which places and how long"
+   },
+   {
+    "key": "b1_single_en#35",
+    "user": "my mum lives in new york and i never remember the difference, whats the time here and how far ahead "
+   },
+   {
+    "key": "b1_single_en#36",
+    "user": "my friend's coming from Atocha, find us a cafe halfway so neither of us walks more than the other"
+   },
+   {
+    "key": "b2_single_es#29",
+    "user": "Pucha, vi un afiche en la U y no quiero que se me pase: \"Muestra de cine chileno - viernes 11 de dic"
+   },
+   {
+    "key": "b2_single_es#30",
+    "user": "ay no, me acabo de acordar que mi vuelo sale en 4 horas y no he hecho nada, ayúdame a organizarme pa"
+   },
+   {
+    "key": "b3_multi#20",
+    "user": "nice. while we're at it, what did last month come to altogether? I have a feeling I overdid it at Ca"
+   },
+   {
+    "key": "b3_multi#23",
+    "user": "che, la API me lo rebota, dice que lo quiere en la variante que se puede meter en una URL sin escapa"
+   },
+   {
+    "key": "b5_clarify_errors#8",
+    "user": "Standing in front of this old church and the cornerstone has the year carved in Roman numerals. What"
+   },
+   {
+    "key": "b5_clarify_errors#9",
+    "user": "Hey, can you turn my notes into a markdown table? Three columns: item, qty, price. Thanks!"
+   },
+   {
+    "key": "b5_clarify_errors#18",
+    "user": "Quiero dejar programada la pegatina NFC del coche. De etiqueta ponle «coche», y lo demás ya lo vemos"
+   },
+   {
+    "key": "b6_notool#13",
+    "user": "Help me write a short birthday note for my grandma, she just turned ninety. Warm but not cheesy, two"
+   },
+   {
+    "key": "b6_notool#14",
+    "user": "is sharing my wifi with a QR code on the fridge any safer than just telling guests the password out "
+   },
+   {
+    "key": "b6_notool#27",
+    "user": "regálame unos tips pa no marearme en la buseta cuando voy leyendo, que me pasa siempre"
+   },
+   {
+    "key": "b6_notool#28",
+    "user": "¿y cómo le hace el celular para saber cuántos pisos subí? ¿trae algún sensor especial o adivina?"
+   },
+   {
+    "key": "b6_notool#29",
+    "user": "Una curiosidad: ¿por qué en muchos relojes antiguos el cuatro aparece como IIII y no como IV?"
+   },
+   {
+    "key": "b4_risky#11",
+    "user": "yeah turn it on, that's fine as long as it doesn't leave my phone"
+   },
+   {
+    "key": "b4_risky#12",
+    "user": "hmm no, scratch that, I'd rather they didn't know how late I'm running"
+   },
+   {
+    "key": "b4_risky#23",
+    "user": "sí, de una, ya tengo el tag pegado en el tablero"
+   },
+   {
+    "key": "b4_risky#24",
+    "user": "uy no, espera, que es la tarjeta de mi antiguo jefe y paso de tenerle guardado. Déjalo"
+   },
+   {
+    "key": "b5_clarify_errors#27",
+    "user": "Is there anything on this Wi-Fi I can cast a video to? The TV in the rental doesn't seem to have a r"
+   },
+   {
+    "key": "b5_clarify_errors#28",
+    "user": "I've got a sticker on my desk that I think is an NFC tag, can you read what's on it?"
+   }
+  ]
+ }
+}

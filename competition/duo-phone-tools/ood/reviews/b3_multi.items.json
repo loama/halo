@@ -1,0 +1,1756 @@
+{
+ "b3_multi#1": {
+  "cat": "multi_step",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "the hostel left a QR code taped to the desk and my camera app just shows a long string of gibberish. can you scan it and, if it's base64 like I suspect, decode it? I think the wifi password is in there",
+  "fixtures": {
+   "@codes": "Q2hlY2tvdXQgMTI6MDAgwrcgRGVzYXl1bm8gNy0xMCDCtyBXaUZpOiBIb3N0YWxPbGl2byAvIHBhc3Mgb2xpdm8yMDI2"
+  },
+  "offered_tools": [
+   "percentage_calc",
+   "nfc_tag_action",
+   "nfc_read_tag",
+   "speed_now",
+   "whose_number",
+   "qr_scan",
+   "walk_time_to",
+   "base64_codec"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "olivo2026"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "qr_scan"
+     ],
+     "args": {}
+    },
+    {
+     "tool": [
+      "base64_codec"
+     ],
+     "args": {
+      "text": "Q2hlY2tvdXQ",
+      "mode": "decode"
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "qr_scan",
+    "args": {},
+    "ok": true,
+    "text": "It's this text: Q2hlY2tvdXQgMTI6MDAgwrcgRGVzYXl1bm8gNy0xMCDCtyBXaUZpOiBIb3N0YWxPbGl2byAvIHBhc3Mgb2xpdm8yMDI2."
+   },
+   {
+    "tool": "base64_codec",
+    "args": {
+     "text": "Q2hlY2tvdXQgMTI6MDAgwrcgRGVzYXl1bm8gNy0xMCDCtyBXaUZpOiBIb3N0YWxPbGl2byAvIHBhc3Mgb2xpdm8yMDI2",
+     "mode": "decode"
+    },
+    "ok": true,
+    "text": "Checkout 12:00 · Desayuno 7-10 · WiFi: HostalOlivo / pass olivo2026"
+   }
+  ],
+  "build_problems": []
+ },
+ "b3_multi#2": {
+  "cat": "multi_step",
+  "lang": "es",
+  "variant": "es-MX",
+  "history": [],
+  "user": "el de sistemas me mandó una captura con un QR y dice que ahí viene la config de la VPN en json, ¿me lo lees desde la foto y me lo acomodas bonito para que se entienda? porfa",
+  "fixtures": {
+   "@codes": "{\"vpn\":\"vpn.lacasona.mx\",\"port\":1194,\"proto\":\"udp\"}"
+  },
+  "offered_tools": [
+   "markdown_table",
+   "json_format",
+   "where_did_i_park",
+   "text_contact",
+   "clipboard_to_reminder",
+   "photo_qr_read",
+   "nfc_tag_setup",
+   "percentage_calc"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "vpn.lacasona.mx"
+    ],
+    [
+     "1194"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "photo_qr_read"
+     ],
+     "args": {}
+    },
+    {
+     "tool": [
+      "json_format"
+     ],
+     "args": {
+      "text": "vpn.lacasona.mx",
+      "mode": [
+       {
+        "absent": true
+       },
+       "pretty"
+      ]
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "photo_qr_read",
+    "args": {},
+    "ok": true,
+    "text": "He encontrado este texto: {\"vpn\":\"vpn.lacasona.mx\",\"port\":1194,\"proto\":\"udp\"}."
+   },
+   {
+    "tool": "json_format",
+    "args": {
+     "text": "{\"vpn\":\"vpn.lacasona.mx\",\"port\":1194,\"proto\":\"udp\"}"
+    },
+    "ok": true,
+    "text": "{\n  \"vpn\": \"vpn.lacasona.mx\",\n  \"port\": 1194,\n  \"proto\": \"udp\"\n}"
+   }
+  ],
+  "build_problems": []
+ },
+ "b3_multi#3": {
+  "cat": "multi_step",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "Could you scan my boarding pass? My mum is meeting me at Heathrow and keeps getting confused by the time difference, so I'd like to tell her what time boarding starts in London time.",
+  "fixtures": {
+   "@scan": "flight"
+  },
+  "offered_tools": [
+   "where_am_i",
+   "visit_timeline",
+   "scan_to_text",
+   "nearby_finder",
+   "read_aloud",
+   "timezone_convert",
+   "where_did_i_park",
+   "boarding_pass_scan"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "13:05",
+     "1:05"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "boarding_pass_scan"
+     ],
+     "args": {}
+    },
+    {
+     "tool": [
+      "timezone_convert"
+     ],
+     "args": {
+      "time": {
+       "re": "14[:.]?05|2[:.]05"
+      },
+      "to": [
+       "london",
+       "londres",
+       "lhr"
+      ]
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "boarding_pass_scan",
+    "args": {},
+    "ok": true,
+    "text": "Flight IB 3170 MAD to LHR, gate J52, boarding 14:05. I'll remind you 20 minutes before."
+   },
+   {
+    "tool": "timezone_convert",
+    "args": {
+     "time": "14:05",
+     "from": "Madrid",
+     "to": "London"
+    },
+    "ok": true,
+    "text": "14:05 in Madrid (Europe/Madrid, 2026-12-05) is:\n- 13:05 in Europe/London (GMT+0)"
+   }
+  ],
+  "build_problems": []
+ },
+ "b3_multi#4": {
+  "cat": "multi_step",
+  "lang": "es",
+  "variant": "es-ES",
+  "history": [],
+  "user": "Tío, estoy aquí con un colega de Texas que no se aclara con los metros. ¿A qué altura estamos ahora mismo? Y pásaselo a pies, que si no no se entera.",
+  "fixtures": {},
+  "offered_tools": [
+   "scan_document_pdf",
+   "where_am_i",
+   "currency_convert",
+   "sleep_summary",
+   "unit_convert",
+   "elevation_here",
+   "where_did_i_park",
+   "number_to_words"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "657"
+    ],
+    [
+     "2155",
+     "2.155",
+     "2,155",
+     "2156",
+     "2.156",
+     "2,156"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "elevation_here"
+     ],
+     "args": {}
+    },
+    {
+     "tool": [
+      "unit_convert"
+     ],
+     "args": {
+      "value": 657,
+      "from": {
+       "re": "^\\s*m"
+      },
+      "to": {
+       "re": "ft|feet|foot|pie"
+      }
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "elevation_here",
+    "args": {},
+    "ok": true,
+    "text": "Estás a unos 657 m sobre el nivel del mar, presión del aire 94.12 kPa."
+   },
+   {
+    "tool": "unit_convert",
+    "args": {
+     "value": 657,
+     "from": "m",
+     "to": "ft"
+    },
+    "ok": true,
+    "text": "657 m = 2155.5118 ft"
+   }
+  ],
+  "build_problems": []
+ },
+ "b3_multi#5": {
+  "cat": "multi_step",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "the designer handed me this green as hsl(150, 60%, 40%) but our css linter only takes hex. what's the hex, and would white button text on it pass AA?",
+  "fixtures": {},
+  "offered_tools": [
+   "password_generator",
+   "remind_me_when_leaving",
+   "contrast_check",
+   "uuid_generator",
+   "color_convert",
+   "read_aloud",
+   "base64_codec",
+   "json_format"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "29A366"
+    ],
+    [
+     "3.22",
+     "3,22"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "color_convert"
+     ],
+     "args": {
+      "color": "150"
+     }
+    },
+    {
+     "tool": [
+      "contrast_check"
+     ],
+     "args": {
+      "foreground": {
+       "re": "(?i)fff|white|255"
+      },
+      "background": {
+       "re": "(?i)29a366|150"
+      }
+     }
+    }
+   ],
+   "unordered": true
+  },
+  "gold_results": [
+   {
+    "tool": "color_convert",
+    "args": {
+     "color": "hsl(150, 60%, 40%)"
+    },
+    "ok": true,
+    "text": "#29A366  rgb(41, 163, 102)  hsl(150, 60%, 40%)  hsv(150, 75%, 64%)"
+   },
+   {
+    "tool": "contrast_check",
+    "args": {
+     "foreground": "#FFFFFF",
+     "background": "#29A366"
+    },
+    "ok": true,
+    "text": "#FFFFFF on #29A366: 3.22:1. AA fails (large text passes), AAA fails (large text fails)."
+   }
+  ],
+  "build_problems": []
+ },
+ "b3_multi#6": {
+  "cat": "multi_step",
+  "lang": "es",
+  "variant": "es-AR",
+  "history": [],
+  "user": "che, fijate cuántos pasos vengo haciendo por día esta semana y poneme el aviso para salir a caminar usando como meta el promedio que te dé, no los 8000 de siempre",
+  "fixtures": {},
+  "offered_tools": [
+   "walk_time_to",
+   "resting_heart_trend",
+   "sleep_summary",
+   "floors_climbed",
+   "iphone_battery_tips",
+   "scan_to_reminders",
+   "move_reminder",
+   "weekly_activity"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "weekly_activity"
+     ],
+     "args": {}
+    },
+    {
+     "tool": [
+      "move_reminder"
+     ],
+     "args": {
+      "goal": 8407
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "weekly_activity",
+    "args": {},
+    "ok": true,
+    "text": "dom 8.200, lun 10.400, mar 7.600, mié 12.050, jue 5.300, vie 9.100, sáb 6.200. Tu mejor día fue el mié con 12.050; media de 8.407 al día. Te mueves menos que a principios de semana."
+   },
+   {
+    "tool": "move_reminder",
+    "args": {
+     "goal": 8407
+    },
+    "ok": true,
+    "text": "Vas bien: 6.200 pasos, unos 1.501 esperados a esta hora."
+   }
+  ],
+  "build_problems": []
+ },
+ "b3_multi#7": {
+  "cat": "multi_step",
+  "lang": "es",
+  "variant": "es-CO",
+  "history": [],
+  "user": "Parce, estoy mirando un crédito de 120 millones de pesos al 12% anual y no sé si cogerlo a 15 o a 20 años. ¿Me regalas la cuota mensual de cada opción para compararlas?",
+  "fixtures": {},
+  "offered_tools": [
+   "open_deep_link",
+   "move_reminder",
+   "loan_calculator",
+   "percentage_calc",
+   "calculator_steps",
+   "sleep_summary",
+   "regex_test",
+   "roman_numerals"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "1321303",
+     "1.321.303",
+     "1,321,303",
+     "1 321 303"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "loan_calculator"
+     ],
+     "args": {
+      "principal": 120000000,
+      "annual_rate": 12,
+      "years": 15
+     }
+    },
+    {
+     "tool": [
+      "loan_calculator"
+     ],
+     "args": {
+      "principal": 120000000,
+      "annual_rate": 12,
+      "years": 20
+     }
+    }
+   ],
+   "unordered": true
+  },
+  "gold_results": [
+   {
+    "tool": "loan_calculator",
+    "args": {
+     "principal": 120000000,
+     "annual_rate": 12,
+     "years": 15
+    },
+    "ok": true,
+    "text": "Cuota mensual 1440201.67 durante 180 meses; intereses totales 139236301.41.\n1: intereses 1200000.00, capital 240201.67, resta 119759798.33\n2: intereses 1197597.98, capital 242603.69, resta 119517194.63\n3: intereses 1195171.95, capital 245029.73, resta 119272164.91"
+   },
+   {
+    "tool": "loan_calculator",
+    "args": {
+     "principal": 120000000,
+     "annual_rate": 12,
+     "years": 20
+    },
+    "ok": true,
+    "text": "Cuota mensual 1321303.36 durante 240 meses; intereses totales 197112806.47.\n1: intereses 1200000.00, capital 121303.36, resta 119878696.64\n2: intereses 1198786.97, capital 122516.39, resta 119756180.25\n3: intereses 1197561.80, capital 123741.56, resta 119632438.69"
+   }
+  ],
+  "build_problems": []
+ },
+ "b3_multi#8": {
+  "cat": "multi_step",
+  "lang": "es",
+  "variant": "es-ES",
+  "history": [],
+  "user": "Anoche me quedé a dormir en casa de mi prima y no me acuerdo de la dirección, solo que era por Alcalá. ¿Lo tienes en el registro de sitios del móvil? Y si es así, ¿cuánto tardo andando desde aquí?",
+  "fixtures": {},
+  "offered_tools": [
+   "timer",
+   "floors_climbed",
+   "speed_now",
+   "run_shortcut",
+   "regex_test",
+   "visit_timeline",
+   "uuid_generator",
+   "walk_time_to"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "Alcalá 100",
+     "Alcala 100"
+    ],
+    [
+     "45 min"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "visit_timeline"
+     ],
+     "args": {}
+    },
+    {
+     "tool": [
+      "walk_time_to"
+     ],
+     "args": {
+      "place": {
+       "re": "(?i)alcal[aá]\\s*,?\\s*100|alcal[aá] 100"
+      }
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "visit_timeline",
+    "args": {},
+    "ok": true,
+    "text": "Tus lugares: 19:30 Calle de Alcalá 100 (12 h 0 min); 08:30 Calle de Serrano 41 (desde entonces)."
+   },
+   {
+    "tool": "walk_time_to",
+    "args": {
+     "place": "Calle de Alcalá 100"
+    },
+    "ok": true,
+    "text": "Calle de Alcalá 100 está a 45 min andando (3.3 km), llegarías sobre las 11:14."
+   }
+  ],
+  "build_problems": []
+ },
+ "b3_multi#9": {
+  "cat": "multi_step",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "quick sanity check before I go digging, am I actually on wifi right now and not cellular? and if I am, is the raspberry pi showing up on the network",
+  "fixtures": {},
+  "offered_tools": [
+   "cast_targets",
+   "nearby_devices",
+   "network_check_iphone",
+   "scan_to_text",
+   "iphone_battery_tips",
+   "find_printer",
+   "home_servers",
+   "trip_local_time"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "wi-fi",
+     "wifi"
+    ],
+    [
+     "raspberrypi",
+     "raspberry pi"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "network_check_iphone"
+     ],
+     "args": {}
+    },
+    {
+     "tool": [
+      "home_servers"
+     ],
+     "args": {}
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "network_check_iphone",
+    "args": {},
+    "ok": true,
+    "text": "You're on Wi-Fi. iOS doesn't tell apps the Wi-Fi's name; it's in Settings > Wi-Fi."
+   },
+   {
+    "tool": "home_servers",
+    "args": {},
+    "ok": true,
+    "text": "On this Wi-Fi: File sharing (SMB): NAS; SSH: raspberrypi; Web pages: Router. File shares open in Files > Connect to Server."
+   }
+  ],
+  "build_problems": []
+ },
+ "b3_multi#10": {
+  "cat": "multi_step",
+  "lang": "es",
+  "variant": "es-US",
+  "history": [],
+  "user": "oye me dieron una business card en el meetup, escanéala y checa si ese número ya lo tengo en mis contactos, no quiero guardarlo dos veces",
+  "fixtures": {
+   "@scan": "card"
+  },
+  "offered_tools": [
+   "open_deep_link",
+   "photo_qr_read",
+   "scan_business_card",
+   "meet_halfway",
+   "move_reminder",
+   "scan_to_text",
+   "remind_me_when_leaving",
+   "whose_number"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "Bea Ruiz"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "scan_to_text"
+     ],
+     "args": {}
+    },
+    {
+     "tool": [
+      "whose_number"
+     ],
+     "args": {
+      "number": {
+       "re": "612\\s?345\\s?678"
+      }
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "scan_to_text",
+    "args": {},
+    "ok": true,
+    "text": "He copiado 88 caracteres: Bea Ruiz Head of Partnerships Acme Robotics bea.ruiz@acme.io +34 612 345 678 www.acme.io"
+   },
+   {
+    "tool": "whose_number",
+    "args": {
+     "number": "+34 612 345 678"
+    },
+    "ok": true,
+    "text": "+34 612 345 678 es Bea Ruiz (Acme Robotics)."
+   }
+  ],
+  "build_problems": []
+ },
+ "b3_multi#11": {
+  "cat": "multi_step",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "the taxi driver doesn't really speak English and I'm butchering the street name. can you grab the address where I'm standing and have the phone say it out loud for him",
+  "fixtures": {},
+  "offered_tools": [
+   "nearby_devices",
+   "copy_my_address",
+   "text_contact",
+   "read_aloud",
+   "walk_time_to",
+   "focus_timer",
+   "scan_document_pdf",
+   "boarding_pass_scan"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "copy_my_address"
+     ],
+     "args": {}
+    },
+    {
+     "tool": [
+      "read_aloud"
+     ],
+     "args": {
+      "text": [
+       {
+        "absent": true
+       },
+       "sol"
+      ]
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "copy_my_address",
+    "args": {},
+    "ok": true,
+    "text": "Copied: Puerta del Sol 1, 28013 Madrid, Spain"
+   },
+   {
+    "tool": "read_aloud",
+    "args": {},
+    "ok": true,
+    "text": "Read 44 characters aloud from the clipboard."
+   }
+  ],
+  "build_problems": []
+ },
+ "b3_multi#12": {
+  "cat": "multi_step",
+  "lang": "es",
+  "variant": "es-CL",
+  "history": [],
+  "user": "Oye, me llegó por wsp este link de unas zapatillas pero viene todo codificado, cachai, algo como aHR0cHM6Ly90aWVuZGEuZXhhbXBsZS5jbC96YXBhdGlsbGFzP3V0bV9zb3VyY2U9aWcmdXRtX2NhbXBhaWduPWN5YmVyJnRhbGxhPTQy ... ¿me lo decodificai y le sacai toda la basura de rastreo antes de mandárselo a mi hermana?",
+  "fixtures": {},
+  "offered_tools": [
+   "url_clean",
+   "color_convert",
+   "nfc_tag_setup",
+   "contrast_check",
+   "base64_codec",
+   "word_count",
+   "password_generator",
+   "photo_qr_read"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "tienda.example.cl/zapatillas?talla=42"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "base64_codec"
+     ],
+     "args": {
+      "text": "aHR0cHM6Ly90aWVuZGE",
+      "mode": "decode"
+     }
+    },
+    {
+     "tool": [
+      "url_clean"
+     ],
+     "args": {
+      "url": "tienda.example.cl"
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "base64_codec",
+    "args": {
+     "text": "aHR0cHM6Ly90aWVuZGEuZXhhbXBsZS5jbC96YXBhdGlsbGFzP3V0bV9zb3VyY2U9aWcmdXRtX2NhbXBhaWduPWN5YmVyJnRhbGxhPTQy",
+     "mode": "decode"
+    },
+    "ok": true,
+    "text": "https://tienda.example.cl/zapatillas?utm_source=ig&utm_campaign=cyber&talla=42"
+   },
+   {
+    "tool": "url_clean",
+    "args": {
+     "url": "https://tienda.example.cl/zapatillas?utm_source=ig&utm_campaign=cyber&talla=42"
+    },
+    "ok": true,
+    "text": "https://tienda.example.cl/zapatillas?talla=42\nQuité 2 etiquetas de rastreo."
+   }
+  ],
+  "build_problems": []
+ },
+ "b3_multi#13": {
+  "cat": "multi_step",
+  "lang": "es",
+  "variant": "es-PE",
+  "history": [],
+  "user": "Le tomé foto al ticket del súper que hicimos los tres del depa, ¿me lo lees de la foto y me dices cuánto le toca a cada uno? Sin propina ni nada, es el súper nomás.",
+  "fixtures": {
+   "@pick": "receipt"
+  },
+  "offered_tools": [
+   "translate_text",
+   "birthday_reminders",
+   "case_convert",
+   "calculator_steps",
+   "tip_split",
+   "open_in_maps",
+   "photo_text_extract",
+   "markdown_table"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "4.13",
+     "4,13"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "photo_text_extract"
+     ],
+     "args": {}
+    },
+    {
+     "tool": [
+      "tip_split"
+     ],
+     "args": {
+      "bill": 12.4,
+      "tip_percent": 0,
+      "people": 3
+     }
+    }
+   ],
+   "alts": [
+    [
+     {
+      "tool": [
+       "photo_text_extract"
+      ],
+      "args": {}
+     },
+     {
+      "tool": [
+       "calculator_steps"
+      ],
+      "args": {
+       "expression": {
+        "re": "12[.,]4"
+       }
+      }
+     }
+    ]
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "photo_text_extract",
+    "args": {},
+    "ok": true,
+    "text": "He copiado 9 líneas: MERCADONA C/ Preciados 12, Madrid 04/12/2026 18:42 LECHE ENTERA 1L 1,15 PAN BARRA 0,95 AGUACATE x3 3,30 TOTAL 12,40 € IVA 10% 1,13 TARJETA"
+   },
+   {
+    "tool": "tip_split",
+    "args": {
+     "bill": 12.4,
+     "tip_percent": 0,
+     "people": 3
+    },
+    "ok": true,
+    "text": "Propina 0.00 (0%), total 12.40, 4.13 por persona entre 3."
+   }
+  ],
+  "build_problems": []
+ },
+ "b3_multi#14": {
+  "cat": "multi_step",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "someone stuck a flyer under my door with just a QR code on it, no name. scan it and if it turns out to be a phone number tell me whether it's anyone I actually know",
+  "fixtures": {
+   "@codes": "tel:+34914000222"
+  },
+  "offered_tools": [
+   "qr_scan",
+   "cast_targets",
+   "share_my_eta",
+   "today_agenda_phone",
+   "translate_text",
+   "whose_number",
+   "visit_timeline",
+   "open_deep_link"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "Sánchez",
+     "Sanchez"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "qr_scan"
+     ],
+     "args": {}
+    },
+    {
+     "tool": [
+      "whose_number"
+     ],
+     "args": {
+      "number": {
+       "re": "914\\s?000\\s?222"
+      }
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "qr_scan",
+    "args": {},
+    "ok": true,
+    "text": "It's a phone number, +34914000222."
+   },
+   {
+    "tool": "whose_number",
+    "args": {
+     "number": "+34914000222"
+    },
+    "ok": true,
+    "text": "+34914000222 is Dr. Sánchez (Clínica Sol)."
+   }
+  ],
+  "build_problems": []
+ },
+ "b3_multi#15": {
+  "cat": "multi_step",
+  "lang": "en",
+  "variant": "en",
+  "history": [
+   {
+    "role": "user",
+    "content": "what would I be paying a month on a 250k mortgage at 3.9% over 30 years?"
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "name": "loan_calculator",
+      "arguments": {
+       "principal": 250000,
+       "annual_rate": 3.9,
+       "years": 30
+      }
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "name": "loan_calculator",
+    "content": "Monthly payment 1179.17 for 360 months; total interest 174501.38.\n1: interest 812.50, principal 366.67, left 249633.33\n2: interest 811.31, principal 367.86, left 249265.47\n3: interest 810.11, principal 369.06, left 248896.41"
+   },
+   {
+    "role": "assistant",
+    "content": "About 1,179.17 a month for 360 months, with 174,501.38 in total interest."
+   }
+  ],
+  "user": "ouch, that's more than my rent. and if I managed to haggle the bank down by half a point?",
+  "fixtures": {},
+  "offered_tools": [
+   "sleep_summary",
+   "calculator_steps",
+   "loan_calculator",
+   "iphone_storage_check",
+   "activity_breakdown",
+   "percentage_calc",
+   "tip_split",
+   "number_to_words"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "1108.70",
+     "1,108.70",
+     "1108.7",
+     "1.108,70",
+     "1109"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "loan_calculator"
+     ],
+     "args": {
+      "principal": 250000,
+      "annual_rate": 3.4,
+      "years": 30
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "loan_calculator",
+    "args": {
+     "principal": 250000,
+     "annual_rate": 3.4,
+     "years": 30
+    },
+    "ok": true,
+    "text": "Monthly payment 1108.70 for 360 months; total interest 149133.11.\n1: interest 708.33, principal 400.37, left 249599.63\n2: interest 707.20, principal 401.50, left 249198.13\n3: interest 706.06, principal 402.64, left 248795.48"
+   }
+  ],
+  "build_problems": []
+ },
+ "b3_multi#16": {
+  "cat": "multi_step",
+  "lang": "en",
+  "variant": "en",
+  "history": [
+   {
+    "role": "user",
+    "content": "the client's brand orange is #E4572E, can you give me the rgb values?"
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "name": "color_convert",
+      "arguments": {
+       "color": "#E4572E"
+      }
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "name": "color_convert",
+    "content": "#E4572E  rgb(228, 87, 46)  hsl(14, 77%, 54%)  hsv(14, 80%, 89%)"
+   },
+   {
+    "role": "assistant",
+    "content": "#E4572E is rgb(228, 87, 46), which is hsl(14, 77%, 54%)."
+   }
+  ],
+  "user": "ok and if we put white lettering on top of that for the signup button, is it readable enough?",
+  "fixtures": {},
+  "offered_tools": [
+   "nfc_tag_setup",
+   "regex_test",
+   "where_did_i_park",
+   "color_convert",
+   "contrast_check",
+   "json_format",
+   "base64_codec",
+   "flashlight"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "3.68",
+     "3,68"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "contrast_check"
+     ],
+     "args": {
+      "foreground": {
+       "re": "(?i)fff|white|255"
+      },
+      "background": {
+       "re": "(?i)e4572e|228"
+      }
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "contrast_check",
+    "args": {
+     "foreground": "#FFFFFF",
+     "background": "#E4572E"
+    },
+    "ok": true,
+    "text": "#FFFFFF on #E4572E: 3.68:1. AA fails (large text passes), AAA fails (large text fails)."
+   }
+  ],
+  "build_problems": []
+ },
+ "b3_multi#17": {
+  "cat": "multi_step",
+  "lang": "en",
+  "variant": "en",
+  "history": [
+   {
+    "role": "user",
+    "content": "got a missed call from 633 444 555, who's that"
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "name": "whose_number",
+      "arguments": {
+       "number": "633 444 555"
+      }
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "name": "whose_number",
+    "content": "633 444 555 is Pedro Gómez."
+   },
+   {
+    "role": "assistant",
+    "content": "633 444 555 is Pedro Gómez."
+   }
+  ],
+  "user": "oh right, isn't his birthday around now? set me reminders for whatever birthdays are coming up in the next week",
+  "fixtures": {},
+  "offered_tools": [
+   "call_contact",
+   "today_agenda_phone",
+   "text_contact",
+   "weekly_activity",
+   "birthday_reminders",
+   "battery_health",
+   "commute_time",
+   "whose_number"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "Pedro"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "birthday_reminders"
+     ],
+     "args": {
+      "days": 7
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "birthday_reminders",
+    "args": {
+     "days": 7
+    },
+    "ok": true,
+    "text": "Coming up: Pedro Gómez (2026-12-06), Carlos Ruiz (2026-12-09), Ana García (2026-12-12). Added 3 reminders."
+   }
+  ],
+  "build_problems": []
+ },
+ "b3_multi#18": {
+  "cat": "multi_step",
+  "lang": "en",
+  "variant": "en",
+  "history": [
+   {
+    "role": "user",
+    "content": "what servers can you see on my home network? looking for the NAS"
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "name": "home_servers",
+      "arguments": {}
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "name": "home_servers",
+    "content": "On this Wi-Fi: File sharing (SMB): NAS; SSH: raspberrypi; Web pages: Router. File shares open in Files > Connect to Server."
+   },
+   {
+    "role": "assistant",
+    "content": "On this Wi-Fi I can see the NAS (file sharing), raspberrypi (SSH) and the Router's web page."
+   }
+  ],
+  "user": "Great, those are the ones I knew about. Is the Hue bridge on there too, or does that count as something else? I'm trying to get the living room lights into the Home app.",
+  "fixtures": {},
+  "offered_tools": [
+   "find_printer",
+   "speed_now",
+   "smart_home_hubs",
+   "cast_targets",
+   "remind_me_at_home",
+   "receipt_to_expense",
+   "home_servers",
+   "nearby_devices"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "Hue Bridge",
+     "Hue"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "smart_home_hubs",
+      "nearby_devices"
+     ],
+     "args": {}
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "smart_home_hubs",
+    "args": {},
+    "ok": true,
+    "text": "On this Wi-Fi: Philips Hue: Hue Bridge. Add them in the Home app."
+   }
+  ],
+  "build_problems": []
+ },
+ "b3_multi#19": {
+  "cat": "multi_step",
+  "lang": "en",
+  "variant": "en",
+  "history": [
+   {
+    "role": "user",
+    "content": "snake case for: monthly revenue report"
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "name": "case_convert",
+      "arguments": {
+       "text": "monthly revenue report",
+       "to": "snake"
+      }
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "name": "case_convert",
+    "content": "monthly_revenue_report"
+   },
+   {
+    "role": "assistant",
+    "content": "monthly_revenue_report"
+   }
+  ],
+  "user": "my lead says it's going to be a css class name now, not a python variable. redo it",
+  "fixtures": {},
+  "offered_tools": [
+   "scheduled_reminders",
+   "case_convert",
+   "scan_to_text",
+   "trip_local_time",
+   "flashlight",
+   "number_to_words",
+   "word_count",
+   "random_pick"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "monthly-revenue-report"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "case_convert"
+     ],
+     "args": {
+      "text": {
+       "re": "(?i)monthly.revenue.report"
+      },
+      "to": "kebab"
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "case_convert",
+    "args": {
+     "text": "monthly revenue report",
+     "to": "kebab"
+    },
+    "ok": true,
+    "text": "monthly-revenue-report"
+   }
+  ],
+  "build_problems": []
+ },
+ "b3_multi#20": {
+  "cat": "multi_step",
+  "lang": "en",
+  "variant": "en",
+  "history": [
+   {
+    "role": "user",
+    "content": "log this grocery receipt for me"
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "name": "receipt_to_expense",
+      "arguments": {}
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "name": "receipt_to_expense",
+    "content": "Saved 12.40 EUR at MERCADONA on 2026-12-04. 1 expenses this month, 12.40 EUR."
+   },
+   {
+    "role": "assistant",
+    "content": "Saved 12.40 EUR at MERCADONA on 2026-12-04. That's your first expense this month."
+   }
+  ],
+  "user": "nice. while we're at it, what did last month come to altogether? I have a feeling I overdid it at Carrefour",
+  "fixtures": {
+   "@store.receipt_to_expense": "{\"log\":[{\"merchant\":\"Carrefour Express\",\"date\":\"2026-11-08\",\"total\":23.6,\"currency\":\"EUR\"},{\"merchant\":\"Farmacia Sol\",\"date\":\"2026-11-20\",\"total\":9.85,\"currency\":\"EUR\"},{\"merchant\":\"Carrefour Express\",\"date\":\"2026-11-27\",\"total\":41.2,\"currency\":\"EUR\"}]}"
+  },
+  "offered_tools": [
+   "weekly_activity",
+   "run_shortcut",
+   "flashlight",
+   "elevation_here",
+   "iphone_storage_check",
+   "receipt_to_expense",
+   "uuid_generator",
+   "battery_health"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "74.65",
+     "74,65"
+    ],
+    [
+     "64.80",
+     "64,80",
+     "64.8",
+     "64,8"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "receipt_to_expense"
+     ],
+     "args": {
+      "action": "summary",
+      "month": {
+       "re": "2026-11"
+      }
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "receipt_to_expense",
+    "args": {
+     "action": "summary",
+     "month": "2026-11"
+    },
+    "ok": true,
+    "text": "2026-11: 3 expenses, 74.65 EUR. Carrefour Express 64.80; Farmacia Sol 9.85."
+   }
+  ],
+  "build_problems": []
+ },
+ "b3_multi#21": {
+  "cat": "multi_step",
+  "lang": "es",
+  "variant": "es-ES",
+  "history": [
+   {
+    "role": "user",
+    "content": "¿Qué tal he dormido esta semana?"
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "name": "sleep_summary",
+      "arguments": {}
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "name": "sleep_summary",
+    "content": "En 7 noches dormiste 7,0 h de media; la más corta fue de 5,9 h el 2026-12-02. 3 noches bajaron de 7 h."
+   },
+   {
+    "role": "assistant",
+    "content": "En 7 noches dormiste 7,0 h de media; la más corta fue de 5,9 h el 2 de diciembre."
+   }
+  ],
+  "user": "Vale, poca cosa. ¿Y el pulso en reposo de esos mismos días cómo ha ido? Lo noto más acelerado.",
+  "fixtures": {},
+  "offered_tools": [
+   "resting_heart_trend",
+   "nearby_finder",
+   "weekly_activity",
+   "where_did_i_park",
+   "sleep_summary",
+   "move_reminder",
+   "scan_to_reminders",
+   "floors_climbed"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "59"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "resting_heart_trend"
+     ],
+     "args": {
+      "days": [
+       {
+        "absent": true
+       },
+       7
+      ]
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "resting_heart_trend",
+    "args": {
+     "days": 7
+    },
+    "ok": true,
+    "text": "Tu pulso en reposo fue de 59 ppm de media en 7 días (de 58 a 60). Se mantiene estable."
+   }
+  ],
+  "build_problems": []
+ },
+ "b3_multi#22": {
+  "cat": "multi_step",
+  "lang": "es",
+  "variant": "es-MX",
+  "history": [
+   {
+    "role": "user",
+    "content": "pásame esto a tabla markdown pa mis apuntes:\nLunes,Química,8:00\nMartes,Cálculo,10:00\nJueves,Física,9:00"
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "name": "markdown_table",
+      "arguments": {
+       "text": "Lunes,Química,8:00\nMartes,Cálculo,10:00\nJueves,Física,9:00"
+      }
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "name": "markdown_table",
+    "content": "| Lunes | Química | 8:00 |\n| --- | --- | --- |\n| Martes | Cálculo | 10:00 |\n| Jueves | Física | 9:00 |"
+   },
+   {
+    "role": "assistant",
+    "content": "| Lunes | Química | 8:00 |\n| --- | --- | --- |\n| Martes | Cálculo | 10:00 |\n| Jueves | Física | 9:00 |"
+   }
+  ],
+  "user": "ay no, ahorita me di cuenta que la primera fila no es encabezado, también es una clase. ¿me la rehaces?",
+  "fixtures": {},
+  "offered_tools": [
+   "random_pick",
+   "translate_text",
+   "photo_text_extract",
+   "scan_business_card",
+   "start_place_tracking",
+   "markdown_table",
+   "color_convert",
+   "word_count"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "Lunes"
+    ],
+    [
+     "Jueves"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "markdown_table"
+     ],
+     "args": {
+      "text": "lunes",
+      "header": false
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "markdown_table",
+    "args": {
+     "text": "Lunes,Química,8:00\nMartes,Cálculo,10:00\nJueves,Física,9:00",
+     "header": false
+    },
+    "ok": true,
+    "text": "| Column 1 | Column 2 | Column 3 |\n| --- | --- | --- |\n| Lunes | Química | 8:00 |\n| Martes | Cálculo | 10:00 |\n| Jueves | Física | 9:00 |"
+   }
+  ],
+  "build_problems": []
+ },
+ "b3_multi#23": {
+  "cat": "multi_step",
+  "lang": "es",
+  "variant": "es-AR",
+  "history": [
+   {
+    "role": "user",
+    "content": "pasame a base64 esto: dev:mañana>?"
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "name": "base64_codec",
+      "arguments": {
+       "text": "dev:mañana>?"
+      }
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "name": "base64_codec",
+    "content": "ZGV2Om1hw7FhbmE+Pw=="
+   },
+   {
+    "role": "assistant",
+    "content": "En Base64 queda: ZGV2Om1hw7FhbmE+Pw=="
+   }
+  ],
+  "user": "che, la API me lo rebota, dice que lo quiere en la variante que se puede meter en una URL sin escapar nada",
+  "fixtures": {},
+  "offered_tools": [
+   "color_convert",
+   "meeting_checkin",
+   "scan_to_text",
+   "regex_test",
+   "where_am_i",
+   "contrast_check",
+   "base64_codec",
+   "run_shortcut"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "ZGV2Om1hw7FhbmE-Pw"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "base64_codec"
+     ],
+     "args": {
+      "text": "dev:mañana>?",
+      "url_safe": true,
+      "mode": [
+       {
+        "absent": true
+       },
+       "encode"
+      ]
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "base64_codec",
+    "args": {
+     "text": "dev:mañana>?",
+     "url_safe": true
+    },
+    "ok": true,
+    "text": "ZGV2Om1hw7FhbmE-Pw"
+   }
+  ],
+  "build_problems": []
+ },
+ "b3_multi#24": {
+  "cat": "multi_step",
+  "lang": "es",
+  "variant": "es-CO",
+  "history": [
+   {
+    "role": "user",
+    "content": "parce, ¿qué hora es aquí y cuánto le llevo a Bogotá?"
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "name": "trip_local_time",
+      "arguments": {
+       "homeZone": "America/Bogota"
+      }
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "name": "trip_local_time",
+    "content": "Aquí son las 10:30 (Europe/Madrid), 6 horas más que en casa, donde son las 04:30."
+   },
+   {
+    "role": "assistant",
+    "content": "Aquí son las 10:30 y vas 6 horas por delante de Bogotá, donde son las 04:30."
+   }
+  ],
+  "user": "Uy, sí que es tarde allá. ¿Y si la llamo a las 8 de la noche de aquí, qué hora le cae a mi mamá?",
+  "fixtures": {},
+  "offered_tools": [
+   "scheduled_reminders",
+   "timezone_convert",
+   "focus_timer",
+   "trip_local_time",
+   "unit_convert",
+   "date_diff",
+   "copy_my_address",
+   "nearby_devices"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "14:00",
+     "2:00",
+     "2 de la tarde",
+     "2 pm",
+     "2pm",
+     "2 p. m."
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "timezone_convert"
+     ],
+     "args": {
+      "time": {
+       "re": "20[:.]?00|8\\s*(pm|p\\.m)|^20$|^8$"
+      },
+      "to": {
+       "re": "(?i)bogot|america/bogota"
+      }
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "timezone_convert",
+    "args": {
+     "time": "20:00",
+     "to": "Bogotá"
+    },
+    "ok": true,
+    "text": "Las 20:00 en Europe/Madrid (Europe/Madrid, 2026-12-05) son:\n- 14:00 en America/Bogota (GMT-5)"
+   }
+  ],
+  "build_problems": []
+ }
+}

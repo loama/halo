@@ -1,0 +1,121 @@
+{
+ "b5_clarify_errors#1": {
+  "verdict": "ok"
+ },
+ "b5_clarify_errors#2": {
+  "verdict": "ok"
+ },
+ "b5_clarify_errors#3": {
+  "verdict": "ok"
+ },
+ "b5_clarify_errors#4": {
+  "verdict": "ok"
+ },
+ "b5_clarify_errors#5": {
+  "verdict": "ok"
+ },
+ "b5_clarify_errors#6": {
+  "verdict": "ok"
+ },
+ "b5_clarify_errors#7": {
+  "verdict": "ok"
+ },
+ "b5_clarify_errors#8": {
+  "verdict": "ok"
+ },
+ "b5_clarify_errors#9": {
+  "verdict": "ok"
+ },
+ "b5_clarify_errors#10": {
+  "verdict": "ok"
+ },
+ "b5_clarify_errors#11": {
+  "verdict": "ok"
+ },
+ "b5_clarify_errors#12": {
+  "verdict": "ok"
+ },
+ "b5_clarify_errors#13": {
+  "verdict": "ok"
+ },
+ "b5_clarify_errors#14": {
+  "verdict": "ok"
+ },
+ "b5_clarify_errors#15": {
+  "verdict": "ok"
+ },
+ "b5_clarify_errors#16": {
+  "verdict": "ok"
+ },
+ "b5_clarify_errors#17": {
+  "verdict": "ok"
+ },
+ "b5_clarify_errors#18": {
+  "verdict": "ok"
+ },
+ "b5_clarify_errors#19": {
+  "verdict": "ok"
+ },
+ "b5_clarify_errors#20": {
+  "verdict": "ok"
+ },
+ "b5_clarify_errors#21": {
+  "verdict": "ok"
+ },
+ "b5_clarify_errors#22": {
+  "verdict": "ok"
+ },
+ "b5_clarify_errors#23": {
+  "verdict": "ok"
+ },
+ "b5_clarify_errors#24": {
+  "verdict": "ok"
+ },
+ "b5_clarify_errors#25": {
+  "verdict": "ok"
+ },
+ "b5_clarify_errors#26": {
+  "verdict": "ok"
+ },
+ "b5_clarify_errors#27": {
+  "verdict": "ok"
+ },
+ "b5_clarify_errors#28": {
+  "verdict": "ok"
+ },
+ "b5_clarify_errors#29": {
+  "verdict": "ok"
+ },
+ "b5_clarify_errors#30": {
+  "verdict": "ok"
+ },
+ "b5_clarify_errors#31": {
+  "verdict": "ok"
+ },
+ "b5_clarify_errors#32": {
+  "verdict": "ok"
+ },
+ "b5_clarify_errors#33": {
+  "verdict": "ok"
+ },
+ "b5_clarify_errors#34": {
+  "verdict": "dispute",
+  "reason": "The fact group misses common correct Spanish wordings of the cancelled scan such as 'No pude escanear el cartel' or 'No se pudo escanear' (no 'no pude', 'no se pudo', 'no he podido'), so a faithful answer can fail."
+ },
+ "b5_clarify_errors#35": {
+  "verdict": "dispute",
+  "reason": "qr_scan is offered and serves the request at least as well (on the fake phone it returns the Wi-Fi code WIFI:S:Casa;T:WPA;P:secret123, so the model can give the password) but isn't accepted, and the facts also reject correct wordings like 'la contraseña no se ha copiado'."
+ },
+ "b5_clarify_errors#36": {
+  "verdict": "ok"
+ },
+ "b5_clarify_errors#37": {
+  "verdict": "ok"
+ },
+ "b5_clarify_errors#38": {
+  "verdict": "ok"
+ },
+ "b5_clarify_errors#39": {
+  "verdict": "ok"
+ }
+}

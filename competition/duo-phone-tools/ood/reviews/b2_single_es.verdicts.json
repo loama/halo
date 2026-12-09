@@ -1,0 +1,96 @@
+{
+ "b2_single_es#1": {
+  "verdict": "ok"
+ },
+ "b2_single_es#2": {
+  "verdict": "ok"
+ },
+ "b2_single_es#3": {
+  "verdict": "dispute",
+  "reason": "Converting five words to snake_case is plain writing the system prompt says to answer directly, so replying 'fecha_de_alta_del_cliente' without a tool is equally correct but fails the call-only expectation (no 'either')."
+ },
+ "b2_single_es#4": {
+  "verdict": "ok"
+ },
+ "b2_single_es#5": {
+  "verdict": "ok"
+ },
+ "b2_single_es#6": {
+  "verdict": "ok"
+ },
+ "b2_single_es#7": {
+  "verdict": "ok"
+ },
+ "b2_single_es#8": {
+  "verdict": "ok"
+ },
+ "b2_single_es#9": {
+  "verdict": "ok"
+ },
+ "b2_single_es#10": {
+  "verdict": "ok"
+ },
+ "b2_single_es#11": {
+  "verdict": "ok"
+ },
+ "b2_single_es#12": {
+  "verdict": "dispute",
+  "reason": "The only fact group requires 'Carlos Ruiz' or 'Ruiz', so a correct answer naming the three birthdays by first name (Pedro, Carlos y Ana) or just confirming the 3 reminders fails; nothing singles out Carlos's surname."
+ },
+ "b2_single_es#13": {
+  "verdict": "ok"
+ },
+ "b2_single_es#14": {
+  "verdict": "ok"
+ },
+ "b2_single_es#15": {
+  "verdict": "ok"
+ },
+ "b2_single_es#16": {
+  "verdict": "ok"
+ },
+ "b2_single_es#17": {
+  "verdict": "ok"
+ },
+ "b2_single_es#18": {
+  "verdict": "dispute",
+  "reason": "Turning three CSV lines into a Markdown table is writing the model can do directly per the system prompt, so answering with the table without a tool is equally correct but scores as a missed call (no 'either')."
+ },
+ "b2_single_es#19": {
+  "verdict": "ok"
+ },
+ "b2_single_es#20": {
+  "verdict": "dispute",
+  "reason": "The offered timezone_convert (to Los Angeles) answers 'what time is it there' as well or better, giving 01:30 against Madrid's 10:30 so the 9-hour gap follows, but only trip_local_time is accepted."
+ },
+ "b2_single_es#21": {
+  "verdict": "ok"
+ },
+ "b2_single_es#22": {
+  "verdict": "ok"
+ },
+ "b2_single_es#23": {
+  "verdict": "ok"
+ },
+ "b2_single_es#24": {
+  "verdict": "ok"
+ },
+ "b2_single_es#25": {
+  "verdict": "ok"
+ },
+ "b2_single_es#26": {
+  "verdict": "ok"
+ },
+ "b2_single_es#27": {
+  "verdict": "ok"
+ },
+ "b2_single_es#28": {
+  "verdict": "ok"
+ },
+ "b2_single_es#29": {
+  "verdict": "ok"
+ },
+ "b2_single_es#30": {
+  "verdict": "ok"
+ }
+}

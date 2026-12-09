@@ -1,0 +1,1583 @@
+{
+ "b2_single_es#1": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-ES",
+  "history": [],
+  "user": "Tengo este churro de texto que me ha pasado el de la gestoría y necesito sacar solo los códigos postales: \"Oficinas en C/ Mayor 4 28013, Av. de la Constitución 12 41001 y Plaza España 3 50001\". ¿Me pruebas la regex \\b\\d{5}\\b sobre eso y me dices qué pilla?",
+  "fixtures": {},
+  "offered_tools": [
+   "regex_test",
+   "elevation_here",
+   "low_power_shortcut",
+   "url_clean",
+   "color_convert",
+   "sleep_summary",
+   "contrast_check",
+   "uuid_generator"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "28013"
+    ],
+    [
+     "41001"
+    ],
+    [
+     "50001"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "regex_test"
+     ],
+     "args": {
+      "pattern": {
+       "re": "d\\{5\\}"
+      },
+      "text": "41001"
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "regex_test",
+    "args": {
+     "pattern": "\\b\\d{5}\\b",
+     "text": "Oficinas en C/ Mayor 4 28013, Av. de la Constitución 12 41001 y Plaza España 3 50001"
+    },
+    "ok": true,
+    "text": "3 coincidencias.\n1. \"28013\" at 23\n2. \"41001\" at 56\n3. \"50001\" at 79"
+   }
+  ],
+  "build_problems": []
+ },
+ "b2_single_es#2": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-ES",
+  "history": [],
+  "user": "estoy maquetando el cartel de las fiestas del barrio y la imprenta me pide el azul en rgb, yo solo tengo el hex 1E90FF. me lo pasas?",
+  "fixtures": {},
+  "offered_tools": [
+   "passphrase_generator",
+   "regex_test",
+   "contrast_check",
+   "word_count",
+   "call_contact",
+   "uuid_generator",
+   "markdown_table",
+   "color_convert"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "30",
+     "144",
+     "255",
+     "210",
+     "100",
+     "56",
+     "88"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "color_convert"
+     ],
+     "args": {
+      "color": "1e90ff"
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "color_convert",
+    "args": {
+     "color": "#1E90FF"
+    },
+    "ok": true,
+    "text": "#1E90FF  rgb(30, 144, 255)  hsl(210, 100%, 56%)  hsv(210, 88%, 100%)"
+   }
+  ],
+  "build_problems": []
+ },
+ "b2_single_es#3": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-ES",
+  "history": [],
+  "user": "Vale, para la base de datos necesito el nombre de la columna en snake_case: \"fecha de alta del cliente\". Que no se me cuele ninguna mayúscula, porfa.",
+  "fixtures": {},
+  "offered_tools": [
+   "scan_document_pdf",
+   "translate_text",
+   "find_printer",
+   "scheduled_reminders",
+   "case_convert",
+   "photo_text_extract",
+   "nearby_finder",
+   "markdown_table"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "fecha_de_alta_del_cliente"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "case_convert"
+     ],
+     "args": {
+      "text": "fecha de alta",
+      "to": "snake"
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "case_convert",
+    "args": {
+     "text": "fecha de alta del cliente",
+     "to": "snake"
+    },
+    "ok": true,
+    "text": "fecha_de_alta_del_cliente"
+   }
+  ],
+  "build_problems": []
+ },
+ "b2_single_es#4": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-ES",
+  "history": [],
+  "user": "Mi pareja y yo estamos mirando pisos en Carabanchel y el banco nos ofrece 180.000 euros al 3,1 % a 25 años. Antes de ir el lunes a la sucursal quiero saber cuánto se nos quedaría la cuota al mes y cuánto acabaríamos pagando de intereses.",
+  "fixtures": {},
+  "offered_tools": [
+   "percentage_calc",
+   "roman_numerals",
+   "currency_convert",
+   "place_reminders",
+   "base64_codec",
+   "loan_calculator",
+   "trip_local_time",
+   "calculator_steps"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "862.97",
+     "862,97",
+     "300",
+     "78891.58",
+     "78891,58",
+     "465.00",
+     "465,00",
+     "465",
+     "397.97",
+     "397,97",
+     "179602.03",
+     "179602,03",
+     "463.97",
+     "463,97",
+     "399.00",
+     "399,00",
+     "399",
+     "179203.03",
+     "179203,03",
+     "462.94",
+     "462,94",
+     "400.03",
+     "400,03",
+     "178803.00",
+     "178803,00",
+     "178803",
+     "178,803",
+     "178.803"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "loan_calculator"
+     ],
+     "args": {
+      "principal": 180000,
+      "annual_rate": 3.1,
+      "years": 25
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "loan_calculator",
+    "args": {
+     "principal": 180000,
+     "annual_rate": 3.1,
+     "years": 25
+    },
+    "ok": true,
+    "text": "Cuota mensual 862.97 durante 300 meses; intereses totales 78891.58.\n1: intereses 465.00, capital 397.97, resta 179602.03\n2: intereses 463.97, capital 399.00, resta 179203.03\n3: intereses 462.94, capital 400.03, resta 178803.00"
+   }
+  ],
+  "build_problems": []
+ },
+ "b2_single_es#5": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-ES",
+  "history": [],
+  "user": "tío no me entran los whatsapps ni de coña, ¿el móvil está tirando del wifi o de los datos?",
+  "fixtures": {},
+  "offered_tools": [
+   "color_convert",
+   "network_check_iphone",
+   "where_did_i_park",
+   "currency_convert",
+   "walk_time_to",
+   "cast_targets",
+   "home_servers",
+   "find_printer"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "wifi",
+     "wi-fi"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "network_check_iphone"
+     ],
+     "args": {}
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "network_check_iphone",
+    "args": {},
+    "ok": true,
+    "text": "Estás con wifi. iOS no les dice a las apps el nombre del wifi; está en Ajustes > Wi-Fi."
+   }
+  ],
+  "build_problems": []
+ },
+ "b2_single_es#6": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-ES",
+  "history": [],
+  "user": "Desde el jueves por la mañana que no paro. ¿Cuánto rato he pasado andando, en coche y sentado en las últimas 48 horas?",
+  "fixtures": {},
+  "offered_tools": [
+   "place_reminders",
+   "weekly_activity",
+   "smart_home_hubs",
+   "activity_breakdown",
+   "add_event_quick",
+   "scheduled_reminders",
+   "floors_climbed",
+   "step_summary"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "52",
+     "18",
+     "35",
+     "70"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "activity_breakdown"
+     ],
+     "args": {
+      "hours": 48
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "activity_breakdown",
+    "args": {
+     "hours": 48
+    },
+    "ok": true,
+    "text": "En las últimas 48 h: 52 min andando, 18 min en bici, 35 min en un vehículo. Son 70 minutos activos."
+   }
+  ],
+  "build_problems": []
+ },
+ "b2_single_es#7": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-ES",
+  "history": [],
+  "user": "Ayer fue un día de locos y no me acuerdo ni de la mitad. ¿Me sacas por qué sitios he estado durante el último día y cuánto rato en cada uno?",
+  "fixtures": {},
+  "offered_tools": [
+   "nfc_tag_setup",
+   "trip_local_time",
+   "receipt_to_expense",
+   "visit_timeline",
+   "scan_event_to_calendar",
+   "tip_split",
+   "password_generator",
+   "scan_business_card"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "19:30",
+     "100",
+     "12",
+     "08:30",
+     "41"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "visit_timeline"
+     ],
+     "args": {
+      "hours": [
+       24,
+       {
+        "absent": true
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "visit_timeline",
+    "args": {
+     "hours": 24
+    },
+    "ok": true,
+    "text": "Tus lugares: 19:30 Calle de Alcalá 100 (12 h 0 min); 08:30 Calle de Serrano 41 (desde entonces)."
+   }
+  ],
+  "build_problems": []
+ },
+ "b2_single_es#8": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-ES",
+  "history": [],
+  "user": "He quedado con mi prima pero ella está por Chamartín y yo en Sol, y ninguna quiere cruzarse Madrid entera. Búscanos una cafetería que nos quede a mitad de camino a las dos.",
+  "fixtures": {},
+  "offered_tools": [
+   "date_diff",
+   "park_here",
+   "smart_home_hubs",
+   "open_in_maps",
+   "clipboard_to_reminder",
+   "password_generator",
+   "meet_halfway",
+   "speed_now"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "Café Comercial",
+     "Comercial"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "meet_halfway"
+     ],
+     "args": {
+      "place": "chamart",
+      "what": [
+       "caf",
+       "coffee",
+       {
+        "absent": true
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "meet_halfway",
+    "args": {
+     "place": "Chamartín",
+     "what": "coffee"
+    },
+    "ok": true,
+    "text": "A medio camino entre tú y Club de Tenis Chamartín: Café Comercial (Glorieta de Bilbao 7, Madrid)."
+   }
+  ],
+  "build_problems": []
+ },
+ "b2_single_es#9": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-ES",
+  "history": [],
+  "user": "Llevo la tarjeta de embarque en la mano, ¿me la lees con la cámara y me avisas antes de embarcar?",
+  "fixtures": {
+   "@scan": "flight"
+  },
+  "offered_tools": [
+   "scan_to_text",
+   "scan_document_pdf",
+   "speed_now",
+   "contrast_check",
+   "remind_me_when_leaving",
+   "share_my_eta",
+   "where_am_i",
+   "boarding_pass_scan"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "3170",
+     "14:05",
+     "20",
+     "3,170",
+     "3.170"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "boarding_pass_scan"
+     ],
+     "args": {}
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "boarding_pass_scan",
+    "args": {},
+    "ok": true,
+    "text": "Vuelo IB 3170 de MAD a LHR, puerta J52, embarque a las 14:05. Te aviso 20 minutos antes."
+   }
+  ],
+  "build_problems": []
+ },
+ "b2_single_es#10": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-ES",
+  "history": [],
+  "user": "Oye, que me toca hacer cuentas con mi compañero de piso. ¿Cuánto llevo gastado en tickets en noviembre según lo que tengo guardado?",
+  "fixtures": {
+   "@store.receipt_to_expense": {
+    "log": [
+     {
+      "merchant": "MERCADONA",
+      "date": "2026-11-03",
+      "total": 23.45,
+      "currency": "EUR"
+     },
+     {
+      "merchant": "Lidl",
+      "date": "2026-11-15",
+      "total": 41.1,
+      "currency": "EUR"
+     },
+     {
+      "merchant": "MERCADONA",
+      "date": "2026-11-28",
+      "total": 18.9,
+      "currency": "EUR"
+     },
+     {
+      "merchant": "MERCADONA",
+      "date": "2026-12-04",
+      "total": 12.4,
+      "currency": "EUR"
+     }
+    ]
+   }
+  },
+  "offered_tools": [
+   "find_printer",
+   "low_power_shortcut",
+   "sleep_summary",
+   "today_agenda_phone",
+   "commute_time",
+   "receipt_to_expense",
+   "passphrase_generator",
+   "meeting_checkin"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "11",
+     "83.45",
+     "83,45",
+     "42.35",
+     "42,35",
+     "41.10",
+     "41,10"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "receipt_to_expense"
+     ],
+     "args": {
+      "action": "summary",
+      "month": "2026-11"
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "receipt_to_expense",
+    "args": {
+     "action": "summary",
+     "month": "2026-11"
+    },
+    "ok": true,
+    "text": "2026-11: 3 gastos, 83.45 EUR. MERCADONA 42.35; Lidl 41.10."
+   }
+  ],
+  "build_problems": []
+ },
+ "b2_single_es#11": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-ES",
+  "history": [],
+  "user": "estoy en casa de mis suegros y tienen la clave del wifi en un qr pegado en la nevera, me la sacas?",
+  "fixtures": {},
+  "offered_tools": [
+   "birthday_reminders",
+   "flashlight",
+   "wifi_qr_password",
+   "case_convert",
+   "remind_me_at_home",
+   "photo_qr_read",
+   "activity_breakdown",
+   "smart_home_hubs"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "Casa"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "wifi_qr_password"
+     ],
+     "args": {}
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "wifi_qr_password",
+    "args": {},
+    "ok": true,
+    "text": "Red Casa (WPA). He copiado la contraseña. Para unirte, abre Ajustes > Wi-Fi, toca Casa y pégala."
+   }
+  ],
+  "build_problems": []
+ },
+ "b2_single_es#12": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-ES",
+  "history": [],
+  "user": "Siempre se me pasan los cumpleaños y luego quedo fatal. ¿Me pones recordatorios de los que caigan en los próximos 10 días?",
+  "fixtures": {},
+  "offered_tools": [
+   "photo_text_extract",
+   "travel_day_pack",
+   "charge_before_you_go",
+   "elevation_here",
+   "place_reminders",
+   "birthday_reminders",
+   "remind_me_at_place",
+   "url_clean"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "Carlos Ruiz",
+     "Ruiz"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "birthday_reminders"
+     ],
+     "args": {
+      "days": 10
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "birthday_reminders",
+    "args": {
+     "days": 10
+    },
+    "ok": true,
+    "text": "Se acercan: Pedro Gómez (2026-12-06), Carlos Ruiz (2026-12-09), Ana García (2026-12-12). He añadido 3 recordatorios."
+   }
+  ],
+  "build_problems": []
+ },
+ "b2_single_es#13": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-ES",
+  "history": [],
+  "user": "Estoy cocinando con las manos llenas de harina, léeme en voz alta esto: \"Precalentar el horno a 200 grados y hornear 25 minutos\".",
+  "fixtures": {},
+  "offered_tools": [
+   "share_text",
+   "case_convert",
+   "remind_me_at_home",
+   "text_contact",
+   "currency_convert",
+   "read_aloud",
+   "remind_me_at_place",
+   "copy_my_address"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "read_aloud"
+     ],
+     "args": {
+      "text": "precalentar el horno"
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "read_aloud",
+    "args": {
+     "text": "Precalentar el horno a 200 grados y hornear 25 minutos",
+     "language": "es-ES"
+    },
+    "ok": true,
+    "text": "Leí 54 caracteres en voz alta."
+   }
+  ],
+  "build_problems": []
+ },
+ "b2_single_es#14": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-ES",
+  "history": [],
+  "user": "Quiero llevar un diario de por dónde me muevo estas vacaciones sin tener que apuntar nada, ¿puedes activar lo de ir guardando los sitios donde paro?",
+  "fixtures": {},
+  "offered_tools": [
+   "meeting_checkin",
+   "start_place_tracking",
+   "password_generator",
+   "url_clean",
+   "birthday_reminders",
+   "system_overview",
+   "place_reminders",
+   "move_reminder"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "start_place_tracking"
+     ],
+     "args": {
+      "on": [
+       true,
+       {
+        "absent": true
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "start_place_tracking",
+    "args": {
+     "on": true
+    },
+    "ok": true,
+    "text": "El seguimiento de lugares está activado. Duo anota dónde te quedas, y se queda en este iPhone."
+   }
+  ],
+  "build_problems": []
+ },
+ "b2_single_es#15": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-AR",
+  "history": [],
+  "user": "che fijate si este json esta bien que el back me tira error y no entiendo por que: {\"nombre\": \"Lucía\", \"edad\": 31,}",
+  "fixtures": {},
+  "offered_tools": [
+   "json_format",
+   "color_convert",
+   "share_text",
+   "regex_test",
+   "flashlight",
+   "clipboard_place_eta",
+   "contrast_check",
+   "case_convert"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "32",
+     "coma",
+     "comma"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "json_format"
+     ],
+     "args": {
+      "text": "edad",
+      "mode": [
+       "validate",
+       "pretty",
+       {
+        "absent": true
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "json_format",
+    "args": {
+     "text": "{\"nombre\": \"Lucía\", \"edad\": 31,}",
+     "mode": "validate"
+    },
+    "ok": true,
+    "text": "JSON no válido en la línea 1, columna 32: expected a key in quotes."
+   }
+  ],
+  "build_problems": []
+ },
+ "b2_single_es#16": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-MX",
+  "history": [],
+  "user": "Oye, un compa me mandó este código raro por el chat: SG9sYSBkZXNkZSBHdWFkYWxhamFyYQ== dice que es base64, ¿qué dice?",
+  "fixtures": {},
+  "offered_tools": [
+   "color_convert",
+   "base64_codec",
+   "whose_number",
+   "charge_before_you_go",
+   "regex_test",
+   "uuid_generator",
+   "weekly_activity",
+   "scan_to_text"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "Hola desde Guadalajara"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "base64_codec"
+     ],
+     "args": {
+      "text": "SG9sYSBkZXNkZSBH",
+      "mode": "decode"
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "base64_codec",
+    "args": {
+     "text": "SG9sYSBkZXNkZSBHdWFkYWxhamFyYQ==",
+     "mode": "decode"
+    },
+    "ok": true,
+    "text": "Hola desde Guadalajara"
+   }
+  ],
+  "build_problems": []
+ },
+ "b2_single_es#17": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-CO",
+  "history": [],
+  "user": "Parce, estoy diseñando el botón de la app y quiero el texto blanco sobre amarillo #FFCC00. ¿Eso pasa accesibilidad o se ve fatal?",
+  "fixtures": {},
+  "offered_tools": [
+   "calculator_steps",
+   "color_convert",
+   "contrast_check",
+   "read_aloud",
+   "regex_test",
+   "scheduled_reminders",
+   "iphone_battery_tips",
+   "json_format"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "1.51",
+     "1,51"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "contrast_check"
+     ],
+     "args": {
+      "foreground": [
+       "fff",
+       "white",
+       "blanco",
+       "255"
+      ],
+      "background": "ffcc00"
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "contrast_check",
+    "args": {
+     "foreground": "#FFFFFF",
+     "background": "#FFCC00"
+    },
+    "ok": true,
+    "text": "#FFFFFF sobre #FFCC00: 1.51:1. AA no pasa (texto grande no pasa), AAA no pasa (texto grande no pasa)."
+   }
+  ],
+  "build_problems": []
+ },
+ "b2_single_es#18": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-CL",
+  "history": [],
+  "user": "Oye, pásame esto a tabla markdown pa pegarlo en el Notion al tiro:\nproducto,precio,stock\npalta,1990,40\nmarraqueta,150,200",
+  "fixtures": {},
+  "offered_tools": [
+   "device_status",
+   "photo_text_extract",
+   "markdown_table",
+   "word_count",
+   "open_deep_link",
+   "weekly_activity",
+   "number_to_words",
+   "smart_home_hubs"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "1990",
+     "40",
+     "150",
+     "200",
+     "1,990",
+     "1.990"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "markdown_table"
+     ],
+     "args": {
+      "text": "marraqueta",
+      "header": [
+       true,
+       {
+        "absent": true
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "markdown_table",
+    "args": {
+     "text": "producto,precio,stock\npalta,1990,40\nmarraqueta,150,200"
+    },
+    "ok": true,
+    "text": "| producto | precio | stock |\n| --- | --- | --- |\n| palta | 1990 | 40 |\n| marraqueta | 150 | 200 |"
+   }
+  ],
+  "build_problems": []
+ },
+ "b2_single_es#19": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-PE",
+  "history": [],
+  "user": "Para las pruebas del sistema necesito tres identificadores únicos UUID, ¿me los generas porfa?",
+  "fixtures": {},
+  "offered_tools": [
+   "base64_codec",
+   "uuid_generator",
+   "roman_numerals",
+   "json_format",
+   "clipboard_to_reminder",
+   "unit_convert",
+   "remind_me_at_place",
+   "color_convert"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "uuid_generator"
+     ],
+     "args": {
+      "count": 3
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "uuid_generator",
+    "args": {
+     "count": 3
+    },
+    "ok": true,
+    "text": "291a4afb-d506-4830-96ba-389b53234be5\n39f64a11-2328-4f27-9dcd-f5b018304b55\n121f835a-5aaf-4abf-b804-654790d2c1b4"
+   }
+  ],
+  "build_problems": []
+ },
+ "b2_single_es#20": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-US",
+  "history": [],
+  "user": "I'm in Madrid for work pero mi familia está en Los Ángeles. ¿Qué hora es allá ahorita y cuántas horas les llevo?",
+  "fixtures": {},
+  "offered_tools": [
+   "nearby_devices",
+   "case_convert",
+   "call_contact",
+   "timezone_convert",
+   "read_aloud",
+   "scheduled_reminders",
+   "trip_local_time",
+   "date_diff"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "10:30",
+     "01:30"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "trip_local_time"
+     ],
+     "args": {
+      "homeZone": "angeles"
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "trip_local_time",
+    "args": {
+     "homeZone": "America/Los_Angeles"
+    },
+    "ok": true,
+    "text": "Aquí son las 10:30 (Europe/Madrid), 9 horas más que en casa, donde son las 01:30."
+   }
+  ],
+  "build_problems": []
+ },
+ "b2_single_es#21": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-CO",
+  "history": [],
+  "user": "Mi doctora me dijo que caminara más. ¿Esta semana he caminado más o menos que antes? ¿Cuál fue mi mejor día?",
+  "fixtures": {},
+  "offered_tools": [
+   "weekly_activity",
+   "step_summary",
+   "floors_climbed",
+   "share_text",
+   "tip_split",
+   "home_servers",
+   "activity_breakdown",
+   "leave_by_alert"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "8.200",
+     "8,200",
+     "10.400",
+     "10,400",
+     "7.600",
+     "7,600",
+     "12.050",
+     "12,050",
+     "5.300",
+     "5,300",
+     "9.100",
+     "9,100",
+     "6.200",
+     "6,200",
+     "8.407",
+     "8,407"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "weekly_activity"
+     ],
+     "args": {}
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "weekly_activity",
+    "args": {},
+    "ok": true,
+    "text": "dom 8.200, lun 10.400, mar 7.600, mié 12.050, jue 5.300, vie 9.100, sáb 6.200. Tu mejor día fue el mié con 12.050; media de 8.407 al día. Te mueves menos que a principios de semana."
+   }
+  ],
+  "build_problems": []
+ },
+ "b2_single_es#22": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-CL",
+  "history": [],
+  "user": "Compré unas ampolletas Philips Hue y no sé si el puente quedó conectado a la red. ¿Puedes buscar qué aparatos de casa inteligente hay en el wifi?",
+  "fixtures": {},
+  "offered_tools": [
+   "remind_me_at_home",
+   "flashlight",
+   "wifi_qr_password",
+   "random_pick",
+   "leave_by_alert",
+   "walk_time_to",
+   "visit_timeline",
+   "smart_home_hubs"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "Hue"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "smart_home_hubs"
+     ],
+     "args": {}
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "smart_home_hubs",
+    "args": {},
+    "ok": true,
+    "text": "En este wifi: Philips Hue: Hue Bridge. Añádelos en la app Casa."
+   }
+  ],
+  "build_problems": []
+ },
+ "b2_single_es#23": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-MX",
+  "history": [],
+  "user": "voy a pedir un DiDi y no sé ni dónde estoy parada, cópiame la dirección pa pegarla en la app",
+  "fixtures": {},
+  "offered_tools": [
+   "copy_my_address",
+   "text_contact",
+   "boarding_pass_scan",
+   "sleep_summary",
+   "where_am_i",
+   "meeting_checkin",
+   "speed_now",
+   "flashlight"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "Puerta del Sol",
+     "Sol"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "copy_my_address"
+     ],
+     "args": {}
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "copy_my_address",
+    "args": {},
+    "ok": true,
+    "text": "Copiado: Puerta del Sol 1, 28013 Madrid, Spain"
+   }
+  ],
+  "build_problems": []
+ },
+ "b2_single_es#24": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-AR",
+  "history": [],
+  "user": "che, copié la dirección del cumple de mi sobrino, ¿cuánto tardo en auto desde acá?",
+  "fixtures": {
+   "@clipboard": "Calle de Fuencarral 78"
+  },
+  "offered_tools": [
+   "clipboard_place_eta",
+   "birthday_reminders",
+   "boarding_pass_scan",
+   "nfc_tag_action",
+   "speed_now",
+   "remind_me_at_place",
+   "elevation_here",
+   "json_format"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "3 min",
+     "tres min"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "clipboard_place_eta"
+     ],
+     "args": {
+      "transport": [
+       "auto",
+       {
+        "absent": true
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "clipboard_place_eta",
+    "args": {
+     "transport": "automobile"
+    },
+    "ok": true,
+    "text": "Calle de Fuencarral 78 está a 3 min en coche (0.5 km) de aquí."
+   }
+  ],
+  "build_problems": []
+ },
+ "b2_single_es#25": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-PE",
+  "history": [],
+  "user": "Tengo una captura de pantalla con un código QR que me mandaron por correo para la entrada, ¿me dices qué tiene?",
+  "fixtures": {
+   "@codes": "https://entradas.teleticket.pe/e/88213"
+  },
+  "offered_tools": [
+   "smart_home_hubs",
+   "weekly_activity",
+   "scan_business_card",
+   "commute_time",
+   "photo_qr_read",
+   "charge_before_you_go",
+   "remind_me_when_leaving",
+   "unit_convert"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "teleticket"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "photo_qr_read"
+     ],
+     "args": {}
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "photo_qr_read",
+    "args": {},
+    "ok": true,
+    "text": "He encontrado un enlace a entradas.teleticket.pe."
+   }
+  ],
+  "build_problems": []
+ },
+ "b2_single_es#26": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-VE",
+  "history": [],
+  "user": "Mira, en la mesa del restaurante hay un QR con el menú, escanéalo y si es un link ábrelo de una vez",
+  "fixtures": {
+   "@codes": "https://menu.lacasona.com/carta"
+  },
+  "offered_tools": [
+   "remind_me_at_home",
+   "qr_scan",
+   "whose_number",
+   "scan_to_text",
+   "timezone_convert",
+   "leave_by_alert",
+   "random_pick",
+   "add_event_quick"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "lacasona",
+     "abiert",
+     "abri"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "qr_scan"
+     ],
+     "args": {
+      "open": true
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "qr_scan",
+    "args": {
+     "open": true
+    },
+    "ok": true,
+    "text": "Es un enlace a menu.lacasona.com. Lo he abierto."
+   }
+  ],
+  "build_problems": []
+ },
+ "b2_single_es#27": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-UY",
+  "history": [],
+  "user": "Tengo el libro de la facultad acá y quiero copiar un párrafo sin tipearlo, ¿abrís la cámara así lo selecciono?",
+  "fixtures": {
+   "@scan": "plain"
+  },
+  "offered_tools": [
+   "scan_to_text",
+   "commute_time",
+   "word_count",
+   "focus_timer",
+   "photo_text_extract",
+   "text_contact",
+   "case_convert",
+   "start_place_tracking"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "copi",
+     "portapapeles"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "scan_to_text"
+     ],
+     "args": {}
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "scan_to_text",
+    "args": {},
+    "ok": true,
+    "text": "He copiado 14 caracteres: Hello from Duo"
+   }
+  ],
+  "build_problems": []
+ },
+ "b2_single_es#28": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-AR",
+  "history": [],
+  "user": "Hoy tengo almuerzo y después pádel y me voy a pasar el día afuera. ¿Me avisás si tengo que cargar el celu antes de salir?",
+  "fixtures": {},
+  "offered_tools": [
+   "base64_codec",
+   "whose_number",
+   "resting_heart_trend",
+   "charge_before_you_go",
+   "remind_me_when_leaving",
+   "commute_time",
+   "qr_scan",
+   "home_servers"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "18"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "charge_before_you_go"
+     ],
+     "args": {}
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "charge_before_you_go",
+    "args": {},
+    "ok": true,
+    "text": "Tu iPhone está al 18%. Te recordaré cargarlo antes de Lunch with Laura."
+   }
+  ],
+  "build_problems": []
+ },
+ "b2_single_es#29": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-CL",
+  "history": [],
+  "user": "Pucha, vi un afiche en la U y no quiero que se me pase: \"Muestra de cine chileno - viernes 11 de diciembre de 2026, 19:00\". ¿Me lo agregai al calendario?",
+  "fixtures": {},
+  "offered_tools": [
+   "remind_me_at_place",
+   "move_reminder",
+   "scan_to_reminders",
+   "resting_heart_trend",
+   "scan_event_to_calendar",
+   "find_printer",
+   "flashlight",
+   "random_pick"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "scan_event_to_calendar"
+     ],
+     "args": {
+      "text": "cine chileno"
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "scan_event_to_calendar",
+    "args": {
+     "text": "Muestra de cine chileno - viernes 11 de diciembre de 2026, 19:00"
+    },
+    "ok": true,
+    "text": "He añadido Event el 2026-12-11T19:00 a Work."
+   }
+  ],
+  "build_problems": []
+ },
+ "b2_single_es#30": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-MX",
+  "history": [],
+  "user": "ay no, me acabo de acordar que mi vuelo sale en 4 horas y no he hecho nada, ayúdame a organizarme para el aeropuerto: cuándo salir, la batería y lo que tengo que empacar",
+  "fixtures": {},
+  "offered_tools": [
+   "elevation_here",
+   "tip_split",
+   "where_am_i",
+   "timer",
+   "add_event_quick",
+   "travel_day_pack",
+   "calculator_steps",
+   "leave_by_alert"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "Adolfo Suárez",
+     "Suárez"
+    ],
+    [
+     "11:54",
+     "36",
+     "14:30",
+     "18"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "travel_day_pack"
+     ],
+     "args": {
+      "departsInMinutes": 240
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "travel_day_pack",
+    "args": {
+     "departsInMinutes": 240
+    },
+    "ok": true,
+    "text": "Sal hacia Adolfo Suárez Madrid-Barajas Airport T4 a las 11:54, 36 min en coche, 2 h antes del vuelo de las 14:30. He añadido 4 recordatorios para la maleta. Batería al 18%: cárgala antes de salir."
+   }
+  ],
+  "build_problems": []
+ }
+}

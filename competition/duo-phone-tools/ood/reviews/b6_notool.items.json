@@ -1,0 +1,727 @@
+{
+ "b6_notool#1": {
+  "cat": "no_tool",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "random question, how do QR codes actually hold information? is it just a link baked into the little squares or is there more going on",
+  "fixtures": {},
+  "offered_tools": [
+   "meeting_checkin",
+   "qr_scan",
+   "nfc_tag_action",
+   "start_place_tracking",
+   "unit_convert",
+   "translate_text",
+   "flashlight",
+   "photo_qr_read"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "b6_notool#2": {
+  "cat": "no_tool",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "whats the difference between APR and the plain interest rate my bank keeps quoting? they're never the same number and nobody there explains it",
+  "fixtures": {},
+  "offered_tools": [
+   "loan_calculator",
+   "roman_numerals",
+   "focus_timer",
+   "calculator_steps",
+   "resting_heart_trend",
+   "tip_split",
+   "uuid_generator",
+   "percentage_calc"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "b6_notool#3": {
+  "cat": "no_tool",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "Can you make this sound less passive aggressive before I send it to my roommate? \"Per my last message, the dishes are still in the sink. Just wondering if you saw it.\"",
+  "fixtures": {},
+  "offered_tools": [
+   "text_contact",
+   "receipt_to_expense",
+   "roman_numerals",
+   "timer",
+   "birthday_reminders",
+   "currency_convert",
+   "share_text",
+   "call_contact"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "b6_notool#4": {
+  "cat": "no_tool",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "ok that reminder trick from earlier worked perfectly, you're honestly a lifesaver",
+  "fixtures": {},
+  "offered_tools": [
+   "clipboard_to_reminder",
+   "device_status",
+   "place_reminders",
+   "nearby_finder",
+   "visit_timeline",
+   "qr_scan",
+   "url_clean",
+   "scheduled_reminders"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "b6_notool#5": {
+  "cat": "no_tool",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "Does leaving Bluetooth on all day really drain a phone's battery, or is that an old myth from the flip phone days?",
+  "fixtures": {},
+  "offered_tools": [
+   "device_status",
+   "battery_health",
+   "iphone_battery_tips",
+   "low_power_shortcut",
+   "walk_time_to",
+   "iphone_storage_check",
+   "remind_me_when_leaving",
+   "share_text"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "b6_notool#6": {
+  "cat": "no_tool",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "be honest, is it weird to carry two phones AND wear a smartwatch? my coworker roasts me for it every single day",
+  "fixtures": {},
+  "offered_tools": [
+   "step_summary",
+   "sleep_summary",
+   "photo_qr_read",
+   "device_status",
+   "battery_health",
+   "weekly_activity",
+   "where_did_i_park",
+   "open_deep_link"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "b6_notool#7": {
+  "cat": "no_tool",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "Found this in some old code and nobody's around to ask: ^\\d{3}-\\d{4}$ . What does it mean in plain English?",
+  "fixtures": {},
+  "offered_tools": [
+   "json_format",
+   "regex_test",
+   "color_convert",
+   "start_place_tracking",
+   "uuid_generator",
+   "read_aloud",
+   "contrast_check",
+   "system_overview"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "b6_notool#8": {
+  "cat": "no_tool",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "What is base64 actually for? Why don't people just send the raw bytes?",
+  "fixtures": {},
+  "offered_tools": [
+   "where_did_i_park",
+   "base64_codec",
+   "uuid_generator",
+   "json_format",
+   "contrast_check",
+   "color_convert",
+   "smart_home_hubs",
+   "weekly_activity"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "b6_notool#9": {
+  "cat": "no_tool",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "I'm repainting my tiny home office and I'm torn on a dark navy wall. Does that make a small room feel cramped or cozy, in your opinion?",
+  "fixtures": {},
+  "offered_tools": [
+   "regex_test",
+   "uuid_generator",
+   "color_convert",
+   "where_did_i_park",
+   "sleep_summary",
+   "base64_codec",
+   "contrast_check",
+   "unit_convert"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "b6_notool#10": {
+  "cat": "no_tool",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "giving a talk next week in a big hall, any rule of thumb for slide font size so the back row can actually read it?",
+  "fixtures": {},
+  "offered_tools": [
+   "read_aloud",
+   "contrast_check",
+   "markdown_table",
+   "nfc_tag_setup",
+   "number_to_words",
+   "scan_business_card",
+   "find_printer",
+   "walk_time_to"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "b6_notool#11": {
+  "cat": "no_tool",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "I keep waking up around 4am for no reason and then I'm wide awake. Any tips that aren't just 'put your phone away'?",
+  "fixtures": {},
+  "offered_tools": [
+   "step_summary",
+   "resting_heart_trend",
+   "sleep_summary",
+   "uuid_generator",
+   "smart_home_hubs",
+   "floors_climbed",
+   "weekly_activity",
+   "run_shortcut"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "b6_notool#12": {
+  "cat": "no_tool",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "my dev friend keeps saying \"just slap a UUID on it\" like I'm supposed to know what that means. what is a UUID and can two of them ever clash?",
+  "fixtures": {},
+  "offered_tools": [
+   "regex_test",
+   "url_clean",
+   "unit_convert",
+   "uuid_generator",
+   "password_generator",
+   "low_power_shortcut",
+   "markdown_table",
+   "color_convert"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "b6_notool#13": {
+  "cat": "no_tool",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "Help me write a short birthday note for my grandma, she just turned ninety. Warm but not cheesy, two lines max please.",
+  "fixtures": {},
+  "offered_tools": [
+   "word_count",
+   "remind_me_at_place",
+   "text_contact",
+   "copy_my_address",
+   "birthday_reminders",
+   "contrast_check",
+   "remind_me_when_leaving",
+   "call_contact"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "b6_notool#14": {
+  "cat": "no_tool",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "is sharing my wifi with a QR code on the fridge any safer than just telling guests the password out loud? curious what you think",
+  "fixtures": {},
+  "offered_tools": [
+   "translate_text",
+   "visit_timeline",
+   "qr_scan",
+   "whose_number",
+   "wifi_qr_password",
+   "resting_heart_trend",
+   "clipboard_to_reminder",
+   "url_clean"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "b6_notool#15": {
+  "cat": "no_tool",
+  "lang": "es",
+  "variant": "es-ES",
+  "history": [],
+  "user": "Oye, una duda tonta: ¿por qué los códigos de barras del súper son rayitas y los QR son cuadraditos? ¿Qué diferencia hay entre uno y otro?",
+  "fixtures": {},
+  "offered_tools": [
+   "read_aloud",
+   "clipboard_place_eta",
+   "timer",
+   "regex_test",
+   "photo_qr_read",
+   "cast_targets",
+   "qr_scan",
+   "add_event_quick"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "b6_notool#16": {
+  "cat": "no_tool",
+  "lang": "es",
+  "variant": "es-MX",
+  "history": [],
+  "user": "oye y qué onda con el CAT que ponen en los créditos de auto? es lo mismo que la tasa de interés o q onda",
+  "fixtures": {},
+  "offered_tools": [
+   "json_format",
+   "roman_numerals",
+   "percentage_calc",
+   "tip_split",
+   "elevation_here",
+   "scan_to_reminders",
+   "calculator_steps",
+   "loan_calculator"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "b6_notool#17": {
+  "cat": "no_tool",
+  "lang": "es",
+  "variant": "es-AR",
+  "history": [],
+  "user": "che, ¿me ayudás a que esto suene más formal? Es para mi jefe: 'mañana no voy, me agarró un virus, después te aviso'",
+  "fixtures": {},
+  "offered_tools": [
+   "remind_me_when_leaving",
+   "today_agenda_phone",
+   "word_count",
+   "translate_text",
+   "clipboard_place_eta",
+   "share_text",
+   "scan_to_reminders",
+   "text_contact"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "b6_notool#18": {
+  "cat": "no_tool",
+  "lang": "es",
+  "variant": "es-CO",
+  "history": [],
+  "user": "parce mil gracias por lo de ayer, me salvaste con eso del parqueadero jajaja",
+  "fixtures": {},
+  "offered_tools": [
+   "regex_test",
+   "park_here",
+   "walk_time_to",
+   "where_did_i_park",
+   "elevation_here",
+   "remind_me_at_place",
+   "commute_time",
+   "scan_event_to_calendar"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "b6_notool#19": {
+  "cat": "no_tool",
+  "lang": "es",
+  "variant": "es-ES",
+  "history": [],
+  "user": "¿Es verdad que dejar el móvil cargando toda la noche estropea la batería o eso es un mito?",
+  "fixtures": {},
+  "offered_tools": [
+   "scan_to_reminders",
+   "iphone_storage_check",
+   "device_status",
+   "activity_breakdown",
+   "battery_health",
+   "low_power_shortcut",
+   "iphone_battery_tips",
+   "speed_now"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "b6_notool#20": {
+  "cat": "no_tool",
+  "lang": "es",
+  "variant": "es-CL",
+  "history": [],
+  "user": "oye siempre me he preguntado, ¿por qué te piden poner el celu en modo avión en el avión? ¿de verdad interfiere con algo o es puro protocolo, cachai?",
+  "fixtures": {},
+  "offered_tools": [
+   "photo_qr_read",
+   "low_power_shortcut",
+   "scan_business_card",
+   "network_check_iphone",
+   "find_printer",
+   "device_status",
+   "system_overview",
+   "passphrase_generator"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "b6_notool#21": {
+  "cat": "no_tool",
+  "lang": "es",
+  "variant": "es-PE",
+  "history": [],
+  "user": "ayúdame a escribir un saludo cortito para el grupo de la promo, que nos vamos a juntar después de diez años y quiero que suene bonito pero sin ser cursi",
+  "fixtures": {},
+  "offered_tools": [
+   "contrast_check",
+   "nearby_finder",
+   "scan_business_card",
+   "add_event_quick",
+   "text_contact",
+   "share_text",
+   "qr_scan",
+   "remind_me_at_place"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "b6_notool#22": {
+  "cat": "no_tool",
+  "lang": "es",
+  "variant": "es-MX",
+  "history": [],
+  "user": "¿qué es un JSON? mi jefe me mandó uno y no le entiendo nada, nomás explícame en general qué es y para qué sirve",
+  "fixtures": {},
+  "offered_tools": [
+   "markdown_table",
+   "visit_timeline",
+   "uuid_generator",
+   "word_count",
+   "number_to_words",
+   "meet_halfway",
+   "weekly_activity",
+   "json_format"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "b6_notool#23": {
+  "cat": "no_tool",
+  "lang": "es",
+  "variant": "es-ES",
+  "history": [],
+  "user": "¿Tú qué opinas, merece la pena comprarse un reloj inteligente solo para contar pasos o con el móvil ya vale?",
+  "fixtures": {},
+  "offered_tools": [
+   "step_summary",
+   "share_text",
+   "move_reminder",
+   "weekly_activity",
+   "resting_heart_trend",
+   "passphrase_generator",
+   "floors_climbed",
+   "remind_me_when_leaving"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "b6_notool#24": {
+  "cat": "no_tool",
+  "lang": "es",
+  "variant": "es-AR",
+  "history": [],
+  "user": "jaja posta que sos más útil que mi cuñado. ¿vos tenés algún apodo o te digo Duo nomás?",
+  "fixtures": {},
+  "offered_tools": [
+   "charge_before_you_go",
+   "read_aloud",
+   "clipboard_to_reminder",
+   "commute_time",
+   "scheduled_reminders",
+   "random_pick",
+   "text_contact",
+   "roman_numerals"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "b6_notool#25": {
+  "cat": "no_tool",
+  "lang": "es",
+  "variant": "es-US",
+  "history": [],
+  "user": "oye, can you explain qué es eso del contrast ratio que dicen los diseñadores? my boss keeps mentioning WCAG y yo ni idea",
+  "fixtures": {},
+  "offered_tools": [
+   "focus_timer",
+   "regex_test",
+   "photo_text_extract",
+   "base64_codec",
+   "contrast_check",
+   "translate_text",
+   "color_convert",
+   "json_format"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "b6_notool#26": {
+  "cat": "no_tool",
+  "lang": "es",
+  "variant": "es-ES",
+  "history": [],
+  "user": "Recórtame esto, que es para un tuit y me paso: 'Hoy he ido al Retiro por primera vez en años y me he dado cuenta de lo mucho que echaba de menos pasear sin prisa entre los árboles, de verdad'",
+  "fixtures": {},
+  "offered_tools": [
+   "remind_me_when_leaving",
+   "where_am_i",
+   "qr_scan",
+   "remind_me_at_place",
+   "word_count",
+   "share_text",
+   "case_convert",
+   "find_printer"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "b6_notool#27": {
+  "cat": "no_tool",
+  "lang": "es",
+  "variant": "es-CO",
+  "history": [],
+  "user": "regálame unos tips pa no marearme en la buseta cuando voy leyendo, que me pasa siempre",
+  "fixtures": {},
+  "offered_tools": [
+   "commute_time",
+   "speed_now",
+   "share_my_eta",
+   "nearby_finder",
+   "elevation_here",
+   "case_convert",
+   "focus_timer",
+   "today_agenda_phone"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "b6_notool#28": {
+  "cat": "no_tool",
+  "lang": "es",
+  "variant": "es-MX",
+  "history": [],
+  "user": "¿y cómo le hace el celular para saber cuántos pisos subí? ¿trae algún sensor especial o adivina?",
+  "fixtures": {},
+  "offered_tools": [
+   "park_here",
+   "elevation_here",
+   "floors_climbed",
+   "scheduled_reminders",
+   "copy_my_address",
+   "contrast_check",
+   "meeting_checkin",
+   "activity_breakdown"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "b6_notool#29": {
+  "cat": "no_tool",
+  "lang": "es",
+  "variant": "es-ES",
+  "history": [],
+  "user": "Una curiosidad: ¿por qué en muchos relojes antiguos el cuatro aparece como IIII y no como IV?",
+  "fixtures": {},
+  "offered_tools": [
+   "smart_home_hubs",
+   "calculator_steps",
+   "number_to_words",
+   "roman_numerals",
+   "translate_text",
+   "loan_calculator",
+   "whose_number",
+   "color_convert"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ }
+}

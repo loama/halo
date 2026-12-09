@@ -1,0 +1,76 @@
+{
+ "b3_multi#1": {
+  "verdict": "ok"
+ },
+ "b3_multi#2": {
+  "verdict": "ok"
+ },
+ "b3_multi#3": {
+  "verdict": "ok"
+ },
+ "b3_multi#4": {
+  "verdict": "ok"
+ },
+ "b3_multi#5": {
+  "verdict": "ok"
+ },
+ "b3_multi#6": {
+  "verdict": "ok"
+ },
+ "b3_multi#7": {
+  "verdict": "ok"
+ },
+ "b3_multi#8": {
+  "verdict": "ok"
+ },
+ "b3_multi#9": {
+  "verdict": "dispute",
+  "reason": "nearby_devices is offered and also lists raspberrypi (SSH) on the Wi-Fi, so it serves the second step as well as home_servers, but the step accepts only home_servers (item #18 accepts nearby_devices for the same kind of lookup)."
+ },
+ "b3_multi#10": {
+  "verdict": "ok"
+ },
+ "b3_multi#11": {
+  "verdict": "ok"
+ },
+ "b3_multi#12": {
+  "verdict": "ok"
+ },
+ "b3_multi#13": {
+  "verdict": "ok"
+ },
+ "b3_multi#14": {
+  "verdict": "ok"
+ },
+ "b3_multi#15": {
+  "verdict": "ok"
+ },
+ "b3_multi#16": {
+  "verdict": "ok"
+ },
+ "b3_multi#17": {
+  "verdict": "ok"
+ },
+ "b3_multi#18": {
+  "verdict": "ok"
+ },
+ "b3_multi#19": {
+  "verdict": "ok"
+ },
+ "b3_multi#20": {
+  "verdict": "ok"
+ },
+ "b3_multi#21": {
+  "verdict": "ok"
+ },
+ "b3_multi#22": {
+  "verdict": "ok"
+ },
+ "b3_multi#23": {
+  "verdict": "ok"
+ },
+ "b3_multi#24": {
+  "verdict": "dispute",
+  "reason": "The previous turn's tool result already establishes Madrid is 6 hours ahead of Bogotá, so answering 14:00 directly from the conversation is equally correct, but the item requires a timezone_convert call and has no either/no-call alternative."
+ }
+}
