@@ -1,0 +1,74 @@
+{
+  "id": "network_check_iphone",
+  "version": "1.0.0",
+  "name": {
+    "en": "iPhone network check",
+    "es": "Revisar la red del iPhone"
+  },
+  "summary": {
+    "en": "Says whether you're on Wi-Fi or cellular, whether Low Data Mode is on, and what to try when it's offline.",
+    "es": "Te dice si estás con wifi o datos, si el modo de datos reducidos está activado y qué probar si no hay conexión."
+  },
+  "category": "network",
+  "kind": "script",
+  "entry": "main.js",
+  "inputs": [],
+  "permissions": [
+    "system.info"
+  ],
+  "platforms": [
+    "ios"
+  ],
+  "topics": [
+    "no internet",
+    "wifi",
+    "cellular",
+    "low data mode",
+    "sin internet",
+    "datos móviles",
+    "modo de datos reducidos"
+  ],
+  "propose": {
+    "en": "Want me to check your iPhone's connection?",
+    "es": "¿Reviso la conexión de tu iPhone?"
+  },
+  "examples": [
+    {
+      "input": {},
+      "contains": [
+        "Wi-Fi"
+      ],
+      "data": {
+        "connected": true,
+        "interface": "wifi"
+      }
+    },
+    {
+      "input": {},
+      "contains": [
+        "cellular",
+        "Low Data Mode"
+      ],
+      "data": {
+        "interface": "cellular",
+        "lowDataMode": true
+      },
+      "fixtures": {
+        "@network": "cellular lowdata"
+      }
+    },
+    {
+      "input": {},
+      "contains": [
+        "offline",
+        "Airplane Mode"
+      ],
+      "data": {
+        "connected": false
+      },
+      "fixtures": {
+        "@network": "none"
+      }
+    }
+  ]
+}

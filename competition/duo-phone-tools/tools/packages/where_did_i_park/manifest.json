@@ -1,0 +1,69 @@
+{
+ "id": "where_did_i_park",
+ "version": "1.0.0",
+ "name": {
+  "en": "Where did I park?",
+  "es": "¿Dónde aparqué?"
+ },
+ "summary": {
+  "en": "Finds the spot you saved for your car, how far it is and how long to walk there.",
+  "es": "Encuentra el sitio que guardaste para tu coche, a qué distancia está y cuánto se tarda andando."
+ },
+ "category": "travel",
+ "kind": "script",
+ "entry": "main.js",
+ "inputs": [
+  {
+   "name": "save",
+   "type": "boolean",
+   "default": false,
+   "description": "Save the current spot instead of finding it"
+  }
+ ],
+ "permissions": [
+  "location"
+ ],
+ "platforms": [
+  "ios"
+ ],
+ "topics": [
+  "where did I park",
+  "where is my car",
+  "find my car",
+  "my car",
+  "dónde aparqué",
+  "dónde está mi coche",
+  "mi coche",
+  "encontrar el coche"
+ ],
+ "propose": {
+  "en": "Want me to show you where you parked?",
+  "es": "¿Te enseño dónde aparcaste?"
+ },
+ "examples": [
+  {
+   "input": {},
+   "fixtures": {
+    "@store.where_did_i_park": "{\"spot\":{\"lat\":40.4155,\"lon\":-3.7074,\"at\":1764900000,\"note\":\"Blue pillar\"}}"
+   },
+   "contains": [
+    "on foot",
+    "Blue pillar"
+   ]
+  },
+  {
+   "input": {},
+   "contains": [
+    "haven't saved"
+   ]
+  },
+  {
+   "input": {
+    "save": true
+   },
+   "contains": [
+    "Saved"
+   ]
+  }
+ ]
+}

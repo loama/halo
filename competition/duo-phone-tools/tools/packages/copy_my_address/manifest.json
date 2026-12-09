@@ -1,0 +1,55 @@
+{
+ "id": "copy_my_address",
+ "version": "1.0.0",
+ "name": {
+  "en": "Copy my address",
+  "es": "Copiar mi dirección"
+ },
+ "summary": {
+  "en": "Copies the address you're at, to paste in a message or a ride app.",
+  "es": "Copia la dirección donde estás, para pegarla en un mensaje o una app de taxi."
+ },
+ "category": "travel",
+ "kind": "script",
+ "entry": "main.js",
+ "inputs": [],
+ "permissions": [
+  "location",
+  "clipboard"
+ ],
+ "platforms": [
+  "ios"
+ ],
+ "topics": [
+  "copy my address",
+  "copy location",
+  "paste my address",
+  "send my location",
+  "copia mi dirección",
+  "copiar ubicación",
+  "pegar mi dirección",
+  "mi ubicación"
+ ],
+ "propose": {
+  "en": "Want me to copy the address you're at?",
+  "es": "¿Copio la dirección donde estás?"
+ },
+ "examples": [
+  {
+   "input": {},
+   "contains": [
+    "Copied",
+    "Puerta del Sol 1"
+   ]
+  },
+  {
+   "input": {},
+   "fixtures": {
+    "@deny": "locationWhenInUse"
+   },
+   "contains": [
+    "can't"
+   ]
+  }
+ ]
+}

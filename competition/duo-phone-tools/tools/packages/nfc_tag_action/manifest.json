@@ -1,0 +1,95 @@
+{
+  "id": "nfc_tag_action",
+  "version": "1.0.0",
+  "name": {
+    "en": "Run an NFC tag",
+    "es": "Ejecutar una etiqueta NFC"
+  },
+  "summary": {
+    "en": "Reads an NFC tag and does what it's set up for: a shortcut, a link or an action you assigned to its label.",
+    "es": "Lee una etiqueta NFC y hace lo que tiene asignado: un atajo, un enlace o una acción que le pusiste a su nombre."
+  },
+  "category": "productivity",
+  "kind": "script",
+  "entry": "main.js",
+  "inputs": [
+    {
+      "name": "label",
+      "type": "string",
+      "description": "To assign: the tag's text label"
+    },
+    {
+      "name": "action",
+      "type": "string",
+      "description": "To assign: the link or shortcuts:// action for that label"
+    }
+  ],
+  "permissions": [
+    "nfc",
+    "open.apps"
+  ],
+  "platforms": [
+    "ios"
+  ],
+  "topics": [
+    "tap tag",
+    "nfc action",
+    "run tag",
+    "etiqueta nfc",
+    "acción nfc",
+    "ejecutar etiqueta"
+  ],
+  "propose": {
+    "en": "Want to tap a tag and run what it's for?",
+    "es": "¿Quieres acercar una etiqueta y ejecutar lo que tiene?"
+  },
+  "examples": [
+    {
+      "input": {},
+      "contains": [
+        "shortcuts://run-shortcut?name=Focus"
+      ],
+      "data": {
+        "acted": true,
+        "from": "label"
+      },
+      "fixtures": {
+        "@store.nfc_tag_action": "{\"desk\":\"shortcuts://run-shortcut?name=Focus\"}"
+      }
+    },
+    {
+      "input": {},
+      "contains": [
+        "https://with-duo.com/t/desk"
+      ],
+      "data": {
+        "acted": true,
+        "from": "tag"
+      }
+    },
+    {
+      "input": {},
+      "contains": [
+        "no action"
+      ],
+      "data": {
+        "acted": false
+      },
+      "fixtures": {
+        "@tag": "kitchen"
+      }
+    },
+    {
+      "input": {
+        "label": "kitchen",
+        "action": "shortcuts://run-shortcut?name=Timer"
+      },
+      "contains": [
+        "kitchen"
+      ],
+      "data": {
+        "saved": true
+      }
+    }
+  ]
+}

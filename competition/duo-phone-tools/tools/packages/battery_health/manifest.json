@@ -1,0 +1,77 @@
+{
+  "id": "battery_health",
+  "version": "1.0.0",
+  "name": {
+    "en": "Battery health",
+    "es": "Salud de la batería"
+  },
+  "summary": {
+    "en": "Shows the battery's charge, cycle count and how much it holds compared to new, and whether it needs service.",
+    "es": "Muestra la carga de la batería, los ciclos y cuánto aguanta comparado con nueva, y si necesita servicio."
+  },
+  "category": "system",
+  "kind": "script",
+  "entry": "main.js",
+  "inputs": [
+    {
+      "name": "tips",
+      "type": "boolean",
+      "default": true
+    }
+  ],
+  "permissions": [
+    "system.info"
+  ],
+  "triggers": [
+    {
+      "signal": "battery.low",
+      "weight": 0.6,
+      "input": {},
+      "propose": {
+        "en": "Battery is at {percent} and not charging. Want to see how much it has left and how healthy it is?",
+        "es": "La batería está al {percent} y no carga. ¿Quieres ver cuánto le queda y cómo está de salud?"
+      }
+    },
+    {
+      "signal": "battery.worn",
+      "weight": 0.8,
+      "input": {},
+      "propose": {
+        "en": "Your battery now holds {capacityPercent}% of what it did new, after {cycles} cycles. Want the details?",
+        "es": "Tu batería ahora aguanta el {capacityPercent}% de cuando era nueva, tras {cycles} ciclos. ¿Quieres los detalles?"
+      }
+    }
+  ],
+  "topics": [
+    "battery",
+    "battery health",
+    "cycle count",
+    "batería",
+    "salud de la batería",
+    "ciclos de carga"
+  ],
+  "propose": {
+    "en": "Want to see how healthy your battery is?",
+    "es": "¿Quieres ver cómo está la batería?"
+  },
+  "examples": [
+    {
+      "input": {},
+      "contains": [
+        "battery"
+      ]
+    },
+    {
+      "input": {
+        "tips": false
+      },
+      "contains": [
+        "battery"
+      ]
+    }
+  ],
+  "platforms": [
+    "macos",
+    "ios"
+  ]
+}

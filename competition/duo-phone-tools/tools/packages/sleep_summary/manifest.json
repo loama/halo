@@ -1,0 +1,66 @@
+{
+  "id": "sleep_summary",
+  "version": "1.0.0",
+  "name": {
+    "en": "Sleep summary",
+    "es": "Resumen de sueño"
+  },
+  "summary": {
+    "en": "Your hours of sleep each night this week from Health, your average and your shortest night. Read only.",
+    "es": "Tus horas de sueño de cada noche de esta semana desde Salud, tu media y tu noche más corta. Solo lectura."
+  },
+  "category": "health",
+  "kind": "script",
+  "entry": "main.js",
+  "inputs": [
+    {
+      "name": "days",
+      "type": "integer",
+      "description": "Nights to look at, 1 to 30",
+      "default": 7
+    }
+  ],
+  "permissions": [
+    "health"
+  ],
+  "platforms": [
+    "ios"
+  ],
+  "topics": [
+    "sleep",
+    "how did i sleep",
+    "hours of sleep",
+    "sueño",
+    "cómo he dormido",
+    "horas de sueño"
+  ],
+  "propose": {
+    "en": "Want a look at how you've slept this week?",
+    "es": "¿Quieres ver cómo has dormido esta semana?"
+  },
+  "examples": [
+    {
+      "input": {},
+      "contains": [
+        "7.0 h",
+        "5.9 h"
+      ],
+      "data": {
+        "nights": 7,
+        "shortest": 5.9
+      }
+    },
+    {
+      "input": {},
+      "contains": [
+        "isn't set up"
+      ],
+      "data": {
+        "available": false
+      },
+      "fixtures": {
+        "@unavailable": "health"
+      }
+    }
+  ]
+}

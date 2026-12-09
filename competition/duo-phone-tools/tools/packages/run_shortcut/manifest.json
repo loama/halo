@@ -1,0 +1,74 @@
+{
+  "id": "run_shortcut",
+  "version": "1.0.0",
+  "name": {
+    "en": "Run a shortcut",
+    "es": "Ejecutar un atajo"
+  },
+  "summary": {
+    "en": "Runs one of your Shortcuts by name, with text if you give it; it's how Duo changes settings iOS keeps from apps, like Low Power Mode or Focus.",
+    "es": "Ejecuta uno de tus Atajos por su nombre, con texto si se lo das; así Duo cambia ajustes que iOS no deja tocar a las apps, como el modo de bajo consumo o un Enfoque."
+  },
+  "category": "productivity",
+  "kind": "script",
+  "entry": "main.js",
+  "inputs": [
+    {
+      "name": "name",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "input",
+      "type": "string"
+    }
+  ],
+  "permissions": [
+    "shortcuts"
+  ],
+  "platforms": [
+    "ios"
+  ],
+  "topics": [
+    "shortcut",
+    "shortcuts",
+    "run shortcut",
+    "automation",
+    "atajo",
+    "atajos",
+    "ejecutar atajo",
+    "automatización"
+  ],
+  "propose": {
+    "en": "Want me to run your shortcut?",
+    "es": "¿Quieres que ejecute tu atajo?"
+  },
+  "examples": [
+    {
+      "input": {
+        "name": "Low Power",
+        "input": "on"
+      },
+      "contains": [
+        "Running your shortcut Low Power"
+      ],
+      "data": {
+        "ran": true
+      }
+    },
+    {
+      "input": {
+        "name": "Focus Work"
+      },
+      "contains": [
+        "Didn't run"
+      ],
+      "data": {
+        "ran": false
+      },
+      "fixtures": {
+        "@confirm": "no"
+      }
+    }
+  ]
+}

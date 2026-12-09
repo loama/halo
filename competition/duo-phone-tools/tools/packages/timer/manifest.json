@@ -1,0 +1,94 @@
+{
+  "id": "timer",
+  "version": "1.0.0",
+  "name": {
+    "en": "Timer",
+    "es": "Temporizador"
+  },
+  "summary": {
+    "en": "Sets a timer that notifies you when it's done, from words like 10 min, 1h30 or 90s.",
+    "es": "Pone un temporizador que te avisa al terminar, con palabras como 10 min, 1h30 o 90s."
+  },
+  "category": "productivity",
+  "kind": "script",
+  "entry": "main.js",
+  "inputs": [
+    {
+      "name": "duration",
+      "type": "string",
+      "required": true,
+      "description": "Like 10 min, 1h30, 90s"
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "default": ""
+    }
+  ],
+  "permissions": [
+    "ui"
+  ],
+  "triggers": [],
+  "topics": [
+    "timer",
+    "remind me in",
+    "countdown",
+    "set a timer",
+    "temporizador",
+    "avísame en",
+    "cuenta atrás",
+    "pon un temporizador"
+  ],
+  "propose": {
+    "en": "Want me to set a timer?",
+    "es": "¿Pongo un temporizador?"
+  },
+  "examples": [
+    {
+      "input": {
+        "duration": "10 min"
+      },
+      "contains": [
+        "10 min"
+      ],
+      "data": {
+        "seconds": 600
+      }
+    },
+    {
+      "input": {
+        "duration": "1h30",
+        "label": "Pasta"
+      },
+      "data": {
+        "seconds": 5400
+      }
+    },
+    {
+      "input": {
+        "duration": "90s"
+      },
+      "data": {
+        "seconds": 90
+      }
+    },
+    {
+      "input": {
+        "duration": "2 horas 5 minutos"
+      },
+      "data": {
+        "seconds": 7500
+      }
+    },
+    {
+      "input": {
+        "duration": "soon"
+      },
+      "error": "duration"
+    }
+  ],
+  "platforms": [
+    "macos",
+    "ios"
+  ]
+}

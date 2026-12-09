@@ -1,0 +1,74 @@
+{
+  "id": "share_text",
+  "version": "1.0.0",
+  "name": {
+    "en": "Share",
+    "es": "Compartir"
+  },
+  "summary": {
+    "en": "Opens the share sheet with text or a link, after you confirm with Face ID.",
+    "es": "Abre el menú de compartir con un texto o un enlace, cuando confirmas con Face ID."
+  },
+  "category": "productivity",
+  "kind": "script",
+  "entry": "main.js",
+  "inputs": [
+    {
+      "name": "text",
+      "type": "string"
+    },
+    {
+      "name": "url",
+      "type": "string"
+    }
+  ],
+  "permissions": [
+    "share"
+  ],
+  "platforms": [
+    "ios"
+  ],
+  "topics": [
+    "share",
+    "send this",
+    "share link",
+    "compartir",
+    "enviar esto",
+    "compartir enlace"
+  ],
+  "propose": {
+    "en": "Want me to share that?",
+    "es": "¿Quieres que lo comparta?"
+  },
+  "examples": [
+    {
+      "input": {
+        "text": "See you at 8 at Café Comercial"
+      },
+      "contains": [
+        "Shared"
+      ],
+      "data": {
+        "shared": true
+      }
+    },
+    {
+      "input": {
+        "url": "https://with-duo.com"
+      },
+      "contains": [
+        "Didn't share"
+      ],
+      "data": {
+        "shared": false
+      },
+      "fixtures": {
+        "@faceID": "no"
+      }
+    },
+    {
+      "input": {},
+      "error": "give text"
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "id": "markdown_table",
+  "version": "1.0.0",
+  "name": {
+    "en": "CSV to Markdown table",
+    "es": "CSV a tabla Markdown"
+  },
+  "summary": {
+    "en": "Turns CSV or tab separated text into a Markdown table, quotes and all.",
+    "es": "Convierte texto CSV o separado por tabulaciones en una tabla Markdown, con comillas incluidas."
+  },
+  "category": "text",
+  "kind": "script",
+  "entry": "main.js",
+  "inputs": [
+    {
+      "name": "text",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "header",
+      "type": "boolean",
+      "default": true
+    }
+  ],
+  "permissions": [],
+  "triggers": [],
+  "topics": [
+    "markdown table",
+    "csv",
+    "table",
+    "tabla markdown",
+    "convertir csv",
+    "tabla"
+  ],
+  "propose": {
+    "en": "Want that as a Markdown table?",
+    "es": "¿Lo convierto en una tabla Markdown?"
+  },
+  "examples": [
+    {
+      "input": {
+        "text": "name,age\nAna,30\nLuis,41"
+      },
+      "contains": [
+        "| name | age |",
+        "| --- | --- |",
+        "| Ana | 30 |"
+      ],
+      "data": {
+        "rows": 2,
+        "columns": 2
+      }
+    },
+    {
+      "input": {
+        "text": "a\tb\n\"x, y\"\tz|w"
+      },
+      "contains": [
+        "| x, y | z\\|w |"
+      ],
+      "data": {
+        "rows": 1
+      }
+    }
+  ],
+  "platforms": [
+    "macos",
+    "ios"
+  ]
+}

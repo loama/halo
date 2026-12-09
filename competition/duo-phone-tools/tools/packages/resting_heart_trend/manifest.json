@@ -1,0 +1,67 @@
+{
+  "id": "resting_heart_trend",
+  "version": "1.0.0",
+  "name": {
+    "en": "Resting heart rate",
+    "es": "Pulso en reposo"
+  },
+  "summary": {
+    "en": "Your resting heart rate from Health over the last days and whether it's going up or down. Read only, not medical advice.",
+    "es": "Tu pulso en reposo desde Salud en los últimos días y si sube o baja. Solo lectura, no es consejo médico."
+  },
+  "category": "health",
+  "kind": "script",
+  "entry": "main.js",
+  "inputs": [
+    {
+      "name": "days",
+      "type": "integer",
+      "description": "Days to look at, 2 to 30",
+      "default": 7
+    }
+  ],
+  "permissions": [
+    "health"
+  ],
+  "platforms": [
+    "ios"
+  ],
+  "topics": [
+    "resting heart rate",
+    "heart rate",
+    "pulse",
+    "pulso en reposo",
+    "frecuencia cardiaca",
+    "pulso"
+  ],
+  "propose": {
+    "en": "Want to see your resting heart rate this week?",
+    "es": "¿Quieres ver tu pulso en reposo esta semana?"
+  },
+  "examples": [
+    {
+      "input": {},
+      "contains": [
+        "bpm",
+        "steady"
+      ],
+      "data": {
+        "days": 7,
+        "low": 58,
+        "high": 60
+      }
+    },
+    {
+      "input": {},
+      "contains": [
+        "isn't set up"
+      ],
+      "data": {
+        "available": false
+      },
+      "fixtures": {
+        "@unavailable": "health"
+      }
+    }
+  ]
+}

@@ -1,0 +1,78 @@
+{
+  "id": "step_summary",
+  "version": "1.0.0",
+  "name": {
+    "en": "Step summary",
+    "es": "Resumen de pasos"
+  },
+  "summary": {
+    "en": "Your steps today against your goal and your average this week.",
+    "es": "Tus pasos de hoy frente a tu objetivo y tu media de la semana."
+  },
+  "category": "health",
+  "kind": "script",
+  "entry": "main.js",
+  "inputs": [
+    {
+      "name": "goal",
+      "type": "integer",
+      "description": "Daily step goal",
+      "default": 8000
+    }
+  ],
+  "permissions": [
+    "motion"
+  ],
+  "platforms": [
+    "ios"
+  ],
+  "topics": [
+    "steps",
+    "how many steps",
+    "step count",
+    "walked today",
+    "pasos",
+    "cuántos pasos",
+    "he andado hoy"
+  ],
+  "propose": {
+    "en": "Want to see your steps today?",
+    "es": "¿Quieres ver tus pasos de hoy?"
+  },
+  "examples": [
+    {
+      "input": {},
+      "contains": [
+        "6,200 steps",
+        "8,000"
+      ],
+      "data": {
+        "steps": 6200,
+        "reached": false
+      }
+    },
+    {
+      "input": {
+        "goal": 5000
+      },
+      "contains": [
+        "reached"
+      ],
+      "data": {
+        "reached": true
+      }
+    },
+    {
+      "input": {},
+      "contains": [
+        "Motion & Fitness"
+      ],
+      "data": {
+        "allowed": false
+      },
+      "fixtures": {
+        "@deny": "motion"
+      }
+    }
+  ]
+}

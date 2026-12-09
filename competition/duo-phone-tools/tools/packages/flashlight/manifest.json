@@ -1,0 +1,80 @@
+{
+  "id": "flashlight",
+  "version": "1.0.0",
+  "name": {
+    "en": "Flashlight",
+    "es": "Linterna"
+  },
+  "summary": {
+    "en": "Turns the iPhone's flashlight on or off, at the brightness you want.",
+    "es": "Enciende o apaga la linterna del iPhone, con el brillo que quieras."
+  },
+  "category": "home",
+  "kind": "script",
+  "entry": "main.js",
+  "inputs": [
+    {
+      "name": "on",
+      "type": "boolean",
+      "description": "On or off",
+      "default": true
+    },
+    {
+      "name": "level",
+      "type": "number",
+      "description": "Brightness, 0.1 to 1",
+      "default": 1
+    }
+  ],
+  "permissions": [
+    "ui"
+  ],
+  "platforms": [
+    "ios"
+  ],
+  "topics": [
+    "flashlight",
+    "torch",
+    "light",
+    "linterna",
+    "luz",
+    "enciende la linterna"
+  ],
+  "propose": {
+    "en": "Want me to turn on the flashlight?",
+    "es": "¿Enciendo la linterna?"
+  },
+  "examples": [
+    {
+      "input": {},
+      "contains": [
+        "on"
+      ],
+      "data": {
+        "on": true
+      }
+    },
+    {
+      "input": {
+        "on": false
+      },
+      "contains": [
+        "off"
+      ],
+      "data": {
+        "on": false
+      }
+    },
+    {
+      "input": {
+        "level": 0.3
+      },
+      "contains": [
+        "30%"
+      ],
+      "data": {
+        "level": 0.3
+      }
+    }
+  ]
+}

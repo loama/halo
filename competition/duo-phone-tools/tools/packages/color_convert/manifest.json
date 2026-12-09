@@ -1,0 +1,73 @@
+{
+  "id": "color_convert",
+  "version": "1.0.0",
+  "name": {
+    "en": "Convert colors",
+    "es": "Convertir colores"
+  },
+  "summary": {
+    "en": "Converts a color between hex, RGB, HSL and HSV.",
+    "es": "Convierte un color entre hex, RGB, HSL y HSV."
+  },
+  "category": "developer",
+  "kind": "script",
+  "entry": "main.js",
+  "inputs": [
+    {
+      "name": "color",
+      "type": "string",
+      "required": true,
+      "description": "Like #FF5125, rgb(255, 81, 37), hsl(12, 100%, 57%)"
+    }
+  ],
+  "permissions": [],
+  "triggers": [],
+  "topics": [
+    "hex color",
+    "rgb",
+    "hsl",
+    "hsv",
+    "color code",
+    "código de color",
+    "color en hex",
+    "convertir color"
+  ],
+  "propose": {
+    "en": "Want that color in the other formats?",
+    "es": "¿Quieres ese color en los otros formatos?"
+  },
+  "examples": [
+    {
+      "input": {
+        "color": "#FF5125"
+      },
+      "contains": [
+        "rgb(255, 81, 37)",
+        "hsl(12, 100%, 57%)"
+      ],
+      "data": {
+        "hex": "#FF5125"
+      }
+    },
+    {
+      "input": {
+        "color": "rgb(0, 128, 255)"
+      },
+      "data": {
+        "hex": "#0080FF"
+      }
+    },
+    {
+      "input": {
+        "color": "hsl(0, 100%, 50%)"
+      },
+      "data": {
+        "hex": "#FF0000"
+      }
+    }
+  ],
+  "platforms": [
+    "macos",
+    "ios"
+  ]
+}

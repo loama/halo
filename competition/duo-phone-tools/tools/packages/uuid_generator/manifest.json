@@ -1,0 +1,66 @@
+{
+  "id": "uuid_generator",
+  "version": "1.0.0",
+  "name": {
+    "en": "UUID generator",
+    "es": "Generador de UUID"
+  },
+  "summary": {
+    "en": "Makes random version 4 UUIDs from the Mac's secure random generator.",
+    "es": "Crea UUID aleatorios versión 4 con el generador seguro del Mac."
+  },
+  "category": "developer",
+  "kind": "script",
+  "entry": "main.js",
+  "inputs": [
+    {
+      "name": "count",
+      "type": "integer",
+      "default": 1
+    },
+    {
+      "name": "uppercase",
+      "type": "boolean",
+      "default": false
+    }
+  ],
+  "permissions": [],
+  "triggers": [],
+  "topics": [
+    "uuid",
+    "guid",
+    "unique id",
+    "identificador único"
+  ],
+  "propose": {
+    "en": "Want me to generate a UUID?",
+    "es": "¿Genero un UUID?"
+  },
+  "examples": [
+    {
+      "input": {
+        "count": 3
+      },
+      "data": {
+        "count": 3,
+        "valid": true
+      }
+    },
+    {
+      "input": {
+        "uppercase": true
+      },
+      "contains": [
+        "-4"
+      ],
+      "data": {
+        "count": 1,
+        "valid": true
+      }
+    }
+  ],
+  "platforms": [
+    "macos",
+    "ios"
+  ]
+}

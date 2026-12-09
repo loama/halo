@@ -1,0 +1,81 @@
+{
+  "id": "passphrase_generator",
+  "version": "1.0.0",
+  "name": {
+    "en": "Passphrase generator",
+    "es": "Generador de frases de contraseña"
+  },
+  "summary": {
+    "en": "Makes an easy to type passphrase of random common words, 9 bits of entropy per word.",
+    "es": "Crea una frase de contraseña fácil de escribir con palabras comunes al azar, 9 bits de entropía por palabra."
+  },
+  "category": "privacy",
+  "kind": "script",
+  "entry": "main.js",
+  "inputs": [
+    {
+      "name": "words",
+      "type": "integer",
+      "default": 5
+    },
+    {
+      "name": "separator",
+      "type": "string",
+      "default": "-"
+    },
+    {
+      "name": "capitalize",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "name": "add_number",
+      "type": "boolean",
+      "default": false
+    }
+  ],
+  "permissions": [],
+  "triggers": [],
+  "topics": [
+    "passphrase",
+    "memorable password",
+    "diceware",
+    "frase de contraseña",
+    "contraseña fácil de recordar"
+  ],
+  "propose": {
+    "en": "Want a passphrase that's easy to remember?",
+    "es": "¿Quieres una frase de contraseña fácil de recordar?"
+  },
+  "examples": [
+    {
+      "input": {
+        "words": 4
+      },
+      "contains": [
+        "4 words",
+        "36 bits"
+      ],
+      "data": {
+        "words": 4,
+        "entropy": 36
+      }
+    },
+    {
+      "input": {
+        "words": 6,
+        "separator": ".",
+        "capitalize": true
+      },
+      "data": {
+        "words": 6,
+        "separator": ".",
+        "entropy": 54
+      }
+    }
+  ],
+  "platforms": [
+    "macos",
+    "ios"
+  ]
+}

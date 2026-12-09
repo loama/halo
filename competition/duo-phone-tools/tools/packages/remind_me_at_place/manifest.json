@@ -1,0 +1,71 @@
+{
+ "id": "remind_me_at_place",
+ "version": "1.0.0",
+ "name": {
+  "en": "Remind me when I get there",
+  "es": "Recuérdamelo al llegar allí"
+ },
+ "summary": {
+  "en": "Sets a reminder that pops up when you arrive at a place you name, like the supermarket or the pharmacy.",
+  "es": "Pone un recordatorio que salta al llegar a un sitio que digas, como el súper o la farmacia."
+ },
+ "category": "productivity",
+ "kind": "script",
+ "entry": "main.js",
+ "inputs": [
+  {
+   "name": "place",
+   "type": "string",
+   "required": true
+  },
+  {
+   "name": "text",
+   "type": "string",
+   "required": true
+  }
+ ],
+ "permissions": [
+  "location"
+ ],
+ "platforms": [
+  "ios"
+ ],
+ "topics": [
+  "when I get to",
+  "when I arrive at",
+  "remind me at",
+  "remind me there",
+  "cuando llegue a",
+  "al llegar a",
+  "recuérdamelo en",
+  "recuérdamelo allí"
+ ],
+ "propose": {
+  "en": "Want me to remind you when you get there?",
+  "es": "¿Quieres que te lo recuerde al llegar allí?"
+ },
+ "examples": [
+  {
+   "input": {
+    "place": "pharmacy",
+    "text": "Buy ibuprofen"
+   },
+   "contains": [
+    "Farmacia Puerta del Sol",
+    "Buy ibuprofen"
+   ]
+  },
+  {
+   "input": {
+    "place": "pharmacy",
+    "text": "Buy ibuprofen"
+   },
+   "fixtures": {
+    "@confirm": "no"
+   },
+   "contains": [
+    "didn't set"
+   ]
+  }
+ ]
+}

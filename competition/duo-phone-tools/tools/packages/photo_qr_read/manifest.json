@@ -1,0 +1,60 @@
+{
+  "id": "photo_qr_read",
+  "version": "1.0.0",
+  "name": {
+    "en": "Code in a photo",
+    "es": "Código de una foto"
+  },
+  "summary": {
+    "en": "Finds QR codes and barcodes in a photo or screenshot you pick and says what they are.",
+    "es": "Busca códigos QR y de barras en una foto o captura que elijas y te dice qué son."
+  },
+  "category": "productivity",
+  "kind": "script",
+  "entry": "main.js",
+  "inputs": [],
+  "permissions": [
+    "photos.pick",
+    "files.read"
+  ],
+  "platforms": [
+    "ios"
+  ],
+  "topics": [
+    "qr in photo",
+    "qr screenshot",
+    "read qr from image",
+    "qr de una foto",
+    "qr de la captura",
+    "leer qr de imagen"
+  ],
+  "propose": {
+    "en": "Want me to read the code in that screenshot?",
+    "es": "¿Quieres que lea el código de esa captura?"
+  },
+  "examples": [
+    {
+      "input": {},
+      "contains": [
+        "Wi-Fi network code for Casa"
+      ],
+      "data": {
+        "count": 1,
+        "kind": "wifi"
+      }
+    },
+    {
+      "input": {},
+      "contains": [
+        "link to with-duo.com",
+        "product barcode"
+      ],
+      "data": {
+        "count": 2
+      },
+      "fixtures": {
+        "@codes": "https://with-duo.com|8410000123456"
+      }
+    }
+  ]
+}

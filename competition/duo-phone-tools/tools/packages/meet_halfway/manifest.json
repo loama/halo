@@ -1,0 +1,69 @@
+{
+ "id": "meet_halfway",
+ "version": "1.0.0",
+ "name": {
+  "en": "Meet halfway",
+  "es": "Quedar a medio camino"
+ },
+ "summary": {
+  "en": "Finds a café or other spot halfway between you and a place, so both of you travel the same.",
+  "es": "Busca un café u otro sitio a medio camino entre tú y un lugar, para que los dos viajéis lo mismo."
+ },
+ "category": "travel",
+ "kind": "script",
+ "entry": "main.js",
+ "inputs": [
+  {
+   "name": "place",
+   "type": "string",
+   "required": true
+  },
+  {
+   "name": "what",
+   "type": "string",
+   "default": "coffee"
+  }
+ ],
+ "permissions": [
+  "location"
+ ],
+ "platforms": [
+  "ios"
+ ],
+ "topics": [
+  "meet halfway",
+  "meet in the middle",
+  "halfway between",
+  "midpoint",
+  "a medio camino",
+  "quedar en medio",
+  "punto intermedio",
+  "entre los dos"
+ ],
+ "propose": {
+  "en": "Want me to find a spot halfway?",
+  "es": "¿Busco un sitio a medio camino?"
+ },
+ "examples": [
+  {
+   "input": {
+    "place": "airport"
+   },
+   "contains": [
+    "Café Comercial",
+    "Halfway between"
+   ]
+  },
+  {
+   "input": {
+    "place": "airport"
+   },
+   "fixtures": {
+    "@deny": "locationWhenInUse"
+   },
+   "contains": [
+    "can't"
+   ]
+  }
+ ]
+}

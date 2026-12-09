@@ -1,0 +1,99 @@
+{
+  "id": "currency_convert",
+  "version": "1.0.0",
+  "name": {
+    "en": "Convert currency",
+    "es": "Convertir moneda"
+  },
+  "summary": {
+    "en": "Converts money between currencies at today's European Central Bank rates.",
+    "es": "Convierte dinero entre monedas con las tasas de hoy del Banco Central Europeo."
+  },
+  "category": "units",
+  "kind": "script",
+  "entry": "main.js",
+  "inputs": [
+    {
+      "name": "amount",
+      "type": "number",
+      "default": 1
+    },
+    {
+      "name": "from",
+      "type": "string",
+      "required": true,
+      "description": "Currency code like USD, or a name like dollars"
+    },
+    {
+      "name": "to",
+      "type": "string",
+      "required": true,
+      "description": "One code or several, comma separated"
+    }
+  ],
+  "permissions": [
+    "network"
+  ],
+  "hosts": [
+    "api.frankfurter.app"
+  ],
+  "triggers": [],
+  "topics": [
+    "exchange rate",
+    "currency",
+    "in euros",
+    "in dollars",
+    "how many dollars",
+    "tipo de cambio",
+    "moneda",
+    "en euros",
+    "en dólares",
+    "en pesos",
+    "divisa"
+  ],
+  "propose": {
+    "en": "Want today's exchange rate for that?",
+    "es": "¿Quieres el tipo de cambio de hoy?"
+  },
+  "examples": [
+    {
+      "input": {
+        "amount": 100,
+        "from": "USD",
+        "to": "EUR"
+      },
+      "contains": [
+        "100 USD = 90.00 EUR"
+      ],
+      "data": {
+        "result": 90
+      }
+    },
+    {
+      "input": {
+        "amount": 50,
+        "from": "dollars",
+        "to": "GBP, JPY"
+      },
+      "contains": [
+        "7500.00 JPY"
+      ],
+      "data": {
+        "result": 40,
+        "count": 2
+      }
+    },
+    {
+      "input": {
+        "amount": 5,
+        "from": "USD",
+        "to": "XYZ"
+      },
+      "error": "currency"
+    }
+  ],
+  "platforms": [
+    "macos",
+    "ios"
+  ]
+}

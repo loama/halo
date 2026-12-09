@@ -1,0 +1,100 @@
+{
+  "id": "calculator_steps",
+  "version": "1.0.0",
+  "name": {
+    "en": "Calculator with steps",
+    "es": "Calculadora con pasos"
+  },
+  "summary": {
+    "en": "Works out an expression step by step: + - * / ^ %, parentheses, sqrt, sin, cos, tan, log, ln, abs, pi and e.",
+    "es": "Resuelve una expresión paso a paso: + - * / ^ %, paréntesis, sqrt, sin, cos, tan, log, ln, abs, pi y e."
+  },
+  "category": "math",
+  "kind": "script",
+  "entry": "main.js",
+  "inputs": [
+    {
+      "name": "expression",
+      "type": "string",
+      "required": true,
+      "description": "Like (1+2)^3 - sqrt(16) or 200 + 10%"
+    },
+    {
+      "name": "angles",
+      "type": "string",
+      "default": "rad",
+      "options": [
+        "rad",
+        "deg"
+      ]
+    }
+  ],
+  "permissions": [],
+  "triggers": [],
+  "topics": [
+    "calculate",
+    "calculator",
+    "how much is",
+    "work out",
+    "equation",
+    "calcula",
+    "calculadora",
+    "cuánto es",
+    "cuanto es",
+    "operación"
+  ],
+  "propose": {
+    "en": "Want me to work it out step by step?",
+    "es": "¿Lo resuelvo paso a paso?"
+  },
+  "examples": [
+    {
+      "input": {
+        "expression": "2 + 3 * 4"
+      },
+      "contains": [
+        "3 * 4 = 12",
+        "= 14"
+      ],
+      "data": {
+        "result": 14
+      }
+    },
+    {
+      "input": {
+        "expression": "(1+2)^3 - sqrt(16)"
+      },
+      "data": {
+        "result": 23,
+        "steps": 4
+      }
+    },
+    {
+      "input": {
+        "expression": "200 + 10%"
+      },
+      "data": {
+        "result": 220
+      }
+    },
+    {
+      "input": {
+        "expression": "sin(90)",
+        "angles": "deg"
+      },
+      "data": {
+        "result": 1
+      }
+    },
+    {
+      "input": {
+        "expression": "2 * (3"
+      },
+      "error": "parenthesis"
+    }
+  ],
+  "platforms": [
+    "macos",
+    "ios"
+  ]
+}

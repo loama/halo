@@ -1,0 +1,89 @@
+{
+  "id": "loan_calculator",
+  "version": "1.0.0",
+  "name": {
+    "en": "Loan and mortgage calculator",
+    "es": "Calculadora de préstamos e hipotecas"
+  },
+  "summary": {
+    "en": "Works out the monthly payment, the total interest and the first months of the schedule for a loan or mortgage.",
+    "es": "Calcula la cuota mensual, los intereses totales y los primeros meses del calendario de un préstamo o hipoteca."
+  },
+  "category": "math",
+  "kind": "script",
+  "entry": "main.js",
+  "inputs": [
+    {
+      "name": "principal",
+      "type": "number",
+      "required": true,
+      "description": "Amount borrowed"
+    },
+    {
+      "name": "annual_rate",
+      "type": "number",
+      "required": true,
+      "description": "Yearly interest rate in percent"
+    },
+    {
+      "name": "years",
+      "type": "number",
+      "required": true
+    },
+    {
+      "name": "rows",
+      "type": "integer",
+      "description": "Months of the schedule to show",
+      "default": 3
+    }
+  ],
+  "permissions": [],
+  "triggers": [],
+  "topics": [
+    "loan",
+    "mortgage",
+    "monthly payment",
+    "interest rate",
+    "amortization",
+    "préstamo",
+    "hipoteca",
+    "cuota mensual",
+    "tasa de interés",
+    "amortización"
+  ],
+  "propose": {
+    "en": "Want me to work out the monthly payment and the total interest?",
+    "es": "¿Calculo la cuota mensual y los intereses totales?"
+  },
+  "examples": [
+    {
+      "input": {
+        "principal": 200000,
+        "annual_rate": 6,
+        "years": 30
+      },
+      "contains": [
+        "1199.10"
+      ],
+      "data": {
+        "payment": 1199.1,
+        "months": 360
+      }
+    },
+    {
+      "input": {
+        "principal": 12000,
+        "annual_rate": 0,
+        "years": 1
+      },
+      "data": {
+        "payment": 1000,
+        "interest": 0
+      }
+    }
+  ],
+  "platforms": [
+    "macos",
+    "ios"
+  ]
+}

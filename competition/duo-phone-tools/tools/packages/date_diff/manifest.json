@@ -1,0 +1,89 @@
+{
+  "id": "date_diff",
+  "version": "1.0.0",
+  "name": {
+    "en": "Days between dates",
+    "es": "Días entre fechas"
+  },
+  "summary": {
+    "en": "Counts the days, weeks and working days between two dates, or adds days to a date.",
+    "es": "Cuenta los días, semanas y días hábiles entre dos fechas, o suma días a una fecha."
+  },
+  "category": "time",
+  "kind": "script",
+  "entry": "main.js",
+  "inputs": [
+    {
+      "name": "from",
+      "type": "string",
+      "required": true,
+      "description": "A date like 2026-12-04, or today"
+    },
+    {
+      "name": "to",
+      "type": "string",
+      "description": "Second date"
+    },
+    {
+      "name": "add_days",
+      "type": "number",
+      "description": "Days to add to from instead"
+    }
+  ],
+  "permissions": [],
+  "triggers": [],
+  "topics": [
+    "days until",
+    "days between",
+    "how many days",
+    "weeks until",
+    "business days",
+    "cuántos días",
+    "días hasta",
+    "días entre",
+    "días hábiles",
+    "semanas hasta"
+  ],
+  "propose": {
+    "en": "Want me to count the days?",
+    "es": "¿Cuento los días?"
+  },
+  "examples": [
+    {
+      "input": {
+        "from": "2026-01-01",
+        "to": "2026-12-25"
+      },
+      "contains": [
+        "358 days"
+      ],
+      "data": {
+        "days": 358,
+        "business": 256
+      }
+    },
+    {
+      "input": {
+        "from": "2026-12-04",
+        "add_days": 30
+      },
+      "contains": [
+        "2027-01-03"
+      ],
+      "data": {
+        "date": "2027-01-03"
+      }
+    },
+    {
+      "input": {
+        "from": "2026-13-40",
+        "to": "2026-01-01"
+      },
+      "error": "date"
+    }
+  ],
+  "platforms": [
+    "macos",
+    "ios"
+  ]
+}

@@ -1,0 +1,60 @@
+{
+  "id": "device_status",
+  "version": "1.0.0",
+  "name": {
+    "en": "iPhone status",
+    "es": "Estado del iPhone"
+  },
+  "summary": {
+    "en": "Battery, storage, network and temperature of your iPhone in one look.",
+    "es": "Batería, almacenamiento, red y temperatura de tu iPhone de un vistazo."
+  },
+  "category": "system",
+  "kind": "script",
+  "entry": "main.js",
+  "inputs": [],
+  "permissions": [
+    "system.info"
+  ],
+  "platforms": [
+    "ios"
+  ],
+  "topics": [
+    "iphone status",
+    "phone status",
+    "how is my phone",
+    "estado del iphone",
+    "estado del móvil",
+    "cómo está mi móvil"
+  ],
+  "propose": {
+    "en": "Want a quick look at your iPhone's battery, storage and network?",
+    "es": "¿Quieres ver rápido la batería, el almacenamiento y la red de tu iPhone?"
+  },
+  "examples": [
+    {
+      "input": {},
+      "contains": [
+        "18%",
+        "Wi-Fi",
+        "free"
+      ],
+      "data": {
+        "percent": 18,
+        "network": "wifi"
+      }
+    },
+    {
+      "input": {},
+      "contains": [
+        "offline"
+      ],
+      "data": {
+        "network": "none"
+      },
+      "fixtures": {
+        "@network": "none"
+      }
+    }
+  ]
+}

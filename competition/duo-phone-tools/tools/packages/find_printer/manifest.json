@@ -1,0 +1,66 @@
+{
+  "id": "find_printer",
+  "version": "1.0.0",
+  "name": {
+    "en": "Find a printer",
+    "es": "Buscar impresora"
+  },
+  "summary": {
+    "en": "Finds AirPrint printers and scanners on your Wi-Fi.",
+    "es": "Busca impresoras AirPrint y escáneres en tu wifi."
+  },
+  "category": "network",
+  "kind": "script",
+  "entry": "main.js",
+  "inputs": [
+    {
+      "name": "seconds",
+      "type": "integer",
+      "description": "How long to listen, 1 to 10",
+      "default": 4
+    }
+  ],
+  "permissions": [
+    "local.network"
+  ],
+  "platforms": [
+    "ios"
+  ],
+  "topics": [
+    "printer",
+    "print",
+    "airprint",
+    "scanner",
+    "impresora",
+    "imprimir",
+    "escáner"
+  ],
+  "propose": {
+    "en": "Want me to look for a printer on this Wi-Fi?",
+    "es": "¿Busco una impresora en este wifi?"
+  },
+  "examples": [
+    {
+      "input": {},
+      "contains": [
+        "Office Printer",
+        "Print"
+      ],
+      "data": {
+        "count": 1
+      }
+    },
+    {
+      "input": {},
+      "contains": [
+        "No printer"
+      ],
+      "data": {
+        "count": 0
+      },
+      "fixtures": {
+        "@lan": "none"
+      }
+    }
+  ]
+}

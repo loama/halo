@@ -1,0 +1,68 @@
+{
+ "id": "trip_local_time",
+ "version": "1.0.0",
+ "name": {
+  "en": "Local time here",
+  "es": "Hora local aquí"
+ },
+ "summary": {
+  "en": "Says the local time where you are and how far it is from home's time zone.",
+  "es": "Dice la hora local donde estás y cuánta diferencia hay con la de casa."
+ },
+ "category": "time",
+ "kind": "script",
+ "entry": "main.js",
+ "inputs": [
+  {
+   "name": "homeZone",
+   "type": "string",
+   "default": "Europe/Madrid",
+   "description": "Home time zone, like America/New_York"
+  }
+ ],
+ "permissions": [
+  "location"
+ ],
+ "platforms": [
+  "ios"
+ ],
+ "topics": [
+  "time difference",
+  "local time",
+  "jet lag",
+  "what time is it at home",
+  "diferencia horaria",
+  "hora local",
+  "hora en casa",
+  "desfase horario"
+ ],
+ "propose": {
+  "en": "Want to see the time here and at home?",
+  "es": "¿Quieres ver la hora aquí y en casa?"
+ },
+ "examples": [
+  {
+   "input": {
+    "homeZone": "America/New_York"
+   },
+   "contains": [
+    "6 hours ahead"
+   ]
+  },
+  {
+   "input": {},
+   "contains": [
+    "same time"
+   ]
+  },
+  {
+   "input": {},
+   "fixtures": {
+    "@deny": "locationWhenInUse"
+   },
+   "contains": [
+    "can't"
+   ]
+  }
+ ]
+}

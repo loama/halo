@@ -1,0 +1,83 @@
+{
+  "id": "qr_scan",
+  "version": "1.0.0",
+  "name": {
+    "en": "Scan a QR code",
+    "es": "Escanear un código QR"
+  },
+  "summary": {
+    "en": "Scans a QR code or barcode and says what it is (a link, a Wi-Fi network, a contact, a place), and opens a link if you ask.",
+    "es": "Escanea un código QR o de barras y te dice qué es (un enlace, una red Wi-Fi, un contacto, un lugar) y abre el enlace si lo pides."
+  },
+  "category": "productivity",
+  "kind": "script",
+  "entry": "main.js",
+  "inputs": [
+    {
+      "name": "open",
+      "type": "boolean",
+      "default": false,
+      "description": "Open it when it's a web link"
+    }
+  ],
+  "permissions": [
+    "camera",
+    "open.apps"
+  ],
+  "platforms": [
+    "ios"
+  ],
+  "topics": [
+    "qr",
+    "qr code",
+    "barcode",
+    "scan code",
+    "código qr",
+    "código de barras",
+    "escanear código"
+  ],
+  "propose": {
+    "en": "Want me to scan that code and tell you what it is?",
+    "es": "¿Quieres que escanee ese código y te diga qué es?"
+  },
+  "examples": [
+    {
+      "input": {},
+      "contains": [
+        "Wi-Fi network code for Casa"
+      ],
+      "data": {
+        "kind": "wifi",
+        "opened": false
+      }
+    },
+    {
+      "input": {
+        "open": true
+      },
+      "contains": [
+        "link to with-duo.com",
+        "Opened"
+      ],
+      "data": {
+        "kind": "link",
+        "opened": true
+      },
+      "fixtures": {
+        "@codes": "https://with-duo.com/hello"
+      }
+    },
+    {
+      "input": {},
+      "contains": [
+        "place at 40.4168, -3.7038"
+      ],
+      "data": {
+        "kind": "place"
+      },
+      "fixtures": {
+        "@codes": "geo:40.4168,-3.7038"
+      }
+    }
+  ]
+}

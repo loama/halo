@@ -1,0 +1,54 @@
+{
+ "id": "where_am_i",
+ "version": "1.0.0",
+ "name": {
+  "en": "Where am I?",
+  "es": "¿Dónde estoy?"
+ },
+ "summary": {
+  "en": "Says the street and town you're in, ready to tell a taxi or a friend, with a map link.",
+  "es": "Dice la calle y la ciudad donde estás, para decírselo a un taxi o a un amigo, con un enlace al mapa."
+ },
+ "category": "travel",
+ "kind": "script",
+ "entry": "main.js",
+ "inputs": [],
+ "permissions": [
+  "location"
+ ],
+ "platforms": [
+  "ios"
+ ],
+ "topics": [
+  "where am I",
+  "my address",
+  "what street",
+  "current location",
+  "dónde estoy",
+  "mi dirección",
+  "en qué calle",
+  "ubicación actual"
+ ],
+ "propose": {
+  "en": "Want to know the address you're at?",
+  "es": "¿Quieres saber en qué dirección estás?"
+ },
+ "examples": [
+  {
+   "input": {},
+   "contains": [
+    "Puerta del Sol 1",
+    "Madrid"
+   ]
+  },
+  {
+   "input": {},
+   "fixtures": {
+    "@deny": "locationWhenInUse"
+   },
+   "contains": [
+    "can't"
+   ]
+  }
+ ]
+}

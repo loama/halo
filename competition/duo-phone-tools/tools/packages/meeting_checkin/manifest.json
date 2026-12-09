@@ -1,0 +1,69 @@
+{
+ "id": "meeting_checkin",
+ "version": "1.0.0",
+ "name": {
+  "en": "Meeting check-in",
+  "es": "Llegada a la reunión"
+ },
+ "summary": {
+  "en": "Finds your next meeting with a place, tells you when to leave, and checks you in when you arrive.",
+  "es": "Busca tu próxima reunión con lugar, te dice cuándo salir y te avisa al llegar."
+ },
+ "category": "productivity",
+ "kind": "script",
+ "entry": "main.js",
+ "inputs": [
+  {
+   "name": "hours",
+   "type": "integer",
+   "default": 36
+  }
+ ],
+ "permissions": [
+  "calendar",
+  "location",
+  "ui"
+ ],
+ "platforms": [
+  "ios"
+ ],
+ "topics": [
+  "next meeting",
+  "meeting location",
+  "get to my meeting",
+  "check in",
+  "próxima reunión",
+  "dónde es la reunión",
+  "llegar a la reunión",
+  "cita"
+ ],
+ "propose": {
+  "en": "Want me to plan getting to your next meeting?",
+  "es": "¿Quieres que planee cómo llegar a tu próxima reunión?"
+ },
+ "examples": [
+  {
+   "input": {},
+   "contains": [
+    "Acme sync"
+   ]
+  },
+  {
+   "input": {
+    "hours": 1
+   },
+   "contains": [
+    "No meetings with a place"
+   ]
+  },
+  {
+   "input": {},
+   "fixtures": {
+    "@confirm": "no"
+   },
+   "contains": [
+    "Acme sync"
+   ]
+  }
+ ]
+}

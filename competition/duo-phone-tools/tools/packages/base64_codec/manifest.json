@@ -1,0 +1,91 @@
+{
+  "id": "base64_codec",
+  "version": "1.0.0",
+  "name": {
+    "en": "Base64 encode and decode",
+    "es": "Codificar y decodificar Base64"
+  },
+  "summary": {
+    "en": "Encodes text to Base64 or decodes Base64 back to text, UTF-8 safe, standard or URL-safe.",
+    "es": "Codifica texto en Base64 o decodifica Base64 a texto, seguro con UTF-8, estándar o apto para URL."
+  },
+  "category": "developer",
+  "kind": "script",
+  "entry": "main.js",
+  "inputs": [
+    {
+      "name": "text",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "mode",
+      "type": "string",
+      "default": "encode",
+      "options": [
+        "encode",
+        "decode"
+      ]
+    },
+    {
+      "name": "url_safe",
+      "type": "boolean",
+      "default": false
+    }
+  ],
+  "permissions": [],
+  "triggers": [],
+  "topics": [
+    "base64",
+    "encode",
+    "decode",
+    "codificar",
+    "decodificar"
+  ],
+  "propose": {
+    "en": "Want me to decode that Base64?",
+    "es": "¿Decodifico ese Base64?"
+  },
+  "examples": [
+    {
+      "input": {
+        "text": "Hello, Duo!"
+      },
+      "data": {
+        "output": "SGVsbG8sIER1byE="
+      }
+    },
+    {
+      "input": {
+        "text": "SGVsbG8sIER1byE=",
+        "mode": "decode"
+      },
+      "data": {
+        "output": "Hello, Duo!"
+      }
+    },
+    {
+      "input": {
+        "text": "ñandú ✓",
+        "mode": "encode",
+        "url_safe": true
+      },
+      "data": {
+        "output": "w7FhbmTDuiDinJM"
+      }
+    },
+    {
+      "input": {
+        "text": "w7FhbmTDuiDinJM",
+        "mode": "decode"
+      },
+      "data": {
+        "output": "ñandú ✓"
+      }
+    }
+  ],
+  "platforms": [
+    "macos",
+    "ios"
+  ]
+}

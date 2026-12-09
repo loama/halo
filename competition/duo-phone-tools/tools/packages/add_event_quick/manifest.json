@@ -1,0 +1,93 @@
+{
+  "id": "add_event_quick",
+  "version": "1.0.0",
+  "name": {
+    "en": "Quick event",
+    "es": "Evento rápido"
+  },
+  "summary": {
+    "en": "Adds an event to your calendar from a title, a start time and how long, after you confirm.",
+    "es": "Añade un evento a tu calendario con un título, una hora de inicio y su duración, cuando lo confirmas."
+  },
+  "category": "productivity",
+  "kind": "script",
+  "entry": "main.js",
+  "inputs": [
+    {
+      "name": "title",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "start",
+      "type": "string",
+      "required": true,
+      "description": "2027-01-15T10:00"
+    },
+    {
+      "name": "minutes",
+      "type": "integer",
+      "default": 60
+    },
+    {
+      "name": "location",
+      "type": "string"
+    }
+  ],
+  "permissions": [
+    "calendar.write"
+  ],
+  "platforms": [
+    "ios"
+  ],
+  "topics": [
+    "add event",
+    "schedule",
+    "book",
+    "put in my calendar",
+    "añadir evento",
+    "apúntame",
+    "pon en el calendario"
+  ],
+  "propose": {
+    "en": "Want me to put that in your calendar?",
+    "es": "¿Quieres que lo ponga en tu calendario?"
+  },
+  "examples": [
+    {
+      "input": {
+        "title": "Dentist",
+        "start": "2027-01-15T10:00",
+        "location": "Clínica Sol"
+      },
+      "contains": [
+        "Added Dentist"
+      ],
+      "data": {
+        "added": 1
+      }
+    },
+    {
+      "input": {
+        "title": "Dentist",
+        "start": "2027-01-15T10:00"
+      },
+      "contains": [
+        "Didn't add"
+      ],
+      "data": {
+        "added": 0
+      },
+      "fixtures": {
+        "@confirm": "no"
+      }
+    },
+    {
+      "input": {
+        "title": "Dentist",
+        "start": "tomorrow"
+      },
+      "error": "isn't a date"
+    }
+  ]
+}

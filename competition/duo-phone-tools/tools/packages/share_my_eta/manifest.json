@@ -1,0 +1,86 @@
+{
+ "id": "share_my_eta",
+ "version": "1.0.0",
+ "name": {
+  "en": "Share my ETA",
+  "es": "Compartir mi hora de llegada"
+ },
+ "summary": {
+  "en": "Tells someone when you'll arrive somewhere, through the share sheet, after Face ID.",
+  "es": "Le dice a alguien cuándo llegarás a un sitio, con la hoja de compartir, tras Face ID."
+ },
+ "category": "travel",
+ "kind": "script",
+ "entry": "main.js",
+ "inputs": [
+  {
+   "name": "place",
+   "type": "string",
+   "required": true
+  },
+  {
+   "name": "transport",
+   "type": "string",
+   "default": "automobile",
+   "options": [
+    "automobile",
+    "transit",
+    "walking"
+   ]
+  }
+ ],
+ "permissions": [
+  "location",
+  "share"
+ ],
+ "platforms": [
+  "ios"
+ ],
+ "topics": [
+  "share my eta",
+  "tell them when I arrive",
+  "on my way",
+  "running late",
+  "comparte mi llegada",
+  "voy de camino",
+  "llego tarde",
+  "cuándo llego"
+ ],
+ "propose": {
+  "en": "Want to send them when you'll arrive?",
+  "es": "¿Quieres mandarle a qué hora llegarás?"
+ },
+ "examples": [
+  {
+   "input": {
+    "place": "coffee"
+   },
+   "contains": [
+    "Shared",
+    "Café Comercial"
+   ]
+  },
+  {
+   "input": {
+    "place": "coffee"
+   },
+   "fixtures": {
+    "@faceID": "no"
+   },
+   "contains": [
+    "didn't share"
+   ]
+  },
+  {
+   "input": {
+    "place": "coffee"
+   },
+   "fixtures": {
+    "@deny": "locationWhenInUse"
+   },
+   "contains": [
+    "can't"
+   ]
+  }
+ ]
+}

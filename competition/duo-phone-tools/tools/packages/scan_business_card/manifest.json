@@ -1,0 +1,87 @@
+{
+  "id": "scan_business_card",
+  "version": "1.0.0",
+  "name": {
+    "en": "Scan a business card",
+    "es": "Escanear una tarjeta de visita"
+  },
+  "summary": {
+    "en": "Reads a business card with the camera (or from a photo you pick) and adds the person to Contacts after you check it and confirm with Face ID.",
+    "es": "Lee una tarjeta de visita con la cámara (o de una foto que elijas) y añade a la persona a Contactos cuando la revisas y confirmas con Face ID."
+  },
+  "category": "productivity",
+  "kind": "script",
+  "entry": "main.js",
+  "inputs": [
+    {
+      "name": "fromPhoto",
+      "type": "boolean",
+      "default": false,
+      "description": "Read a photo you pick instead of the camera"
+    }
+  ],
+  "permissions": [
+    "camera",
+    "photos.pick",
+    "files.read",
+    "contacts.write"
+  ],
+  "platforms": [
+    "ios"
+  ],
+  "topics": [
+    "business card",
+    "scan card",
+    "add contact from card",
+    "tarjeta de visita",
+    "escanear tarjeta",
+    "añadir contacto"
+  ],
+  "propose": {
+    "en": "Want me to scan that business card into your contacts?",
+    "es": "¿Quieres que escanee esa tarjeta de visita a tus contactos?"
+  },
+  "examples": [
+    {
+      "input": {},
+      "contains": [
+        "Added Bea Ruiz"
+      ],
+      "data": {
+        "added": true,
+        "email": "bea.ruiz@acme.io"
+      },
+      "fixtures": {
+        "@scan": "card"
+      }
+    },
+    {
+      "input": {},
+      "contains": [
+        "Didn't add"
+      ],
+      "data": {
+        "added": false
+      },
+      "fixtures": {
+        "@scan": "card",
+        "@faceID": "no"
+      }
+    },
+    {
+      "input": {
+        "fromPhoto": true
+      },
+      "contains": [
+        "Bea Ruiz"
+      ],
+      "data": {
+        "added": true,
+        "company": "Acme Robotics"
+      },
+      "fixtures": {
+        "@pick": "card"
+      }
+    }
+  ]
+}

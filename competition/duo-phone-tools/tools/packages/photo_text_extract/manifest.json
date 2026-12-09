@@ -1,0 +1,73 @@
+{
+  "id": "photo_text_extract",
+  "version": "1.0.0",
+  "name": {
+    "en": "Text from a photo",
+    "es": "Texto de una foto"
+  },
+  "summary": {
+    "en": "Reads the text in a photo you pick and copies it to the clipboard.",
+    "es": "Lee el texto de una foto que elijas y lo copia al portapapeles."
+  },
+  "category": "text",
+  "kind": "script",
+  "entry": "main.js",
+  "inputs": [
+    {
+      "name": "copy",
+      "type": "boolean",
+      "default": true
+    }
+  ],
+  "permissions": [
+    "photos.pick",
+    "files.read",
+    "clipboard"
+  ],
+  "platforms": [
+    "ios"
+  ],
+  "topics": [
+    "text from photo",
+    "photo text",
+    "extract text",
+    "screenshot text",
+    "texto de una foto",
+    "sacar texto",
+    "texto de la captura"
+  ],
+  "propose": {
+    "en": "Want me to pull the text out of a photo?",
+    "es": "¿Quieres que saque el texto de una foto?"
+  },
+  "examples": [
+    {
+      "input": {},
+      "contains": [
+        "MERCADONA",
+        "Copied"
+      ],
+      "data": {
+        "copied": true,
+        "lines": 9
+      },
+      "fixtures": {
+        "@pick": "receipt"
+      }
+    },
+    {
+      "input": {
+        "copy": false
+      },
+      "contains": [
+        "Bea Ruiz"
+      ],
+      "data": {
+        "copied": false
+      },
+      "fixtures": {
+        "@pick": "card"
+      }
+    }
+  ]
+}

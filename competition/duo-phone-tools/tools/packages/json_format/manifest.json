@@ -1,0 +1,89 @@
+{
+  "id": "json_format",
+  "version": "1.0.0",
+  "name": {
+    "en": "Format JSON",
+    "es": "Formatear JSON"
+  },
+  "summary": {
+    "en": "Pretty prints, minifies or validates JSON, saying the line and column of any error.",
+    "es": "Formatea, compacta o valida JSON, indicando la línea y la columna de cualquier error."
+  },
+  "category": "developer",
+  "kind": "script",
+  "entry": "main.js",
+  "inputs": [
+    {
+      "name": "text",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "mode",
+      "type": "string",
+      "default": "pretty",
+      "options": [
+        "pretty",
+        "minify",
+        "validate"
+      ]
+    },
+    {
+      "name": "indent",
+      "type": "integer",
+      "default": 2
+    }
+  ],
+  "permissions": [],
+  "triggers": [],
+  "topics": [
+    "json",
+    "pretty print",
+    "minify",
+    "validate json",
+    "formatear json",
+    "json válido"
+  ],
+  "propose": {
+    "en": "Want me to tidy up that JSON?",
+    "es": "¿Ordeno ese JSON?"
+  },
+  "examples": [
+    {
+      "input": {
+        "text": "{ \"a\": 1, \"b\": [1, 2] }",
+        "mode": "minify"
+      },
+      "data": {
+        "output": "{\"a\":1,\"b\":[1,2]}",
+        "valid": true
+      }
+    },
+    {
+      "input": {
+        "text": "{\"a\":1}",
+        "mode": "pretty"
+      },
+      "contains": [
+        "\"a\": 1"
+      ]
+    },
+    {
+      "input": {
+        "text": "{\n  \"a\": 1,\n}",
+        "mode": "validate"
+      },
+      "contains": [
+        "line 3"
+      ],
+      "data": {
+        "valid": false,
+        "line": 3
+      }
+    }
+  ],
+  "platforms": [
+    "macos",
+    "ios"
+  ]
+}

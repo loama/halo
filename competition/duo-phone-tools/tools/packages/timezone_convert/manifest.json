@@ -1,0 +1,103 @@
+{
+  "id": "timezone_convert",
+  "version": "1.0.0",
+  "name": {
+    "en": "Convert time zones",
+    "es": "Convertir zonas horarias"
+  },
+  "summary": {
+    "en": "Says what time it is, or will be, in other cities and time zones, with daylight saving time.",
+    "es": "Dice qué hora es, o será, en otras ciudades y zonas horarias, con el horario de verano."
+  },
+  "category": "time",
+  "kind": "script",
+  "entry": "main.js",
+  "inputs": [
+    {
+      "name": "time",
+      "type": "string",
+      "description": "Like 15:00, 3pm or now",
+      "default": "now"
+    },
+    {
+      "name": "date",
+      "type": "string",
+      "description": "YYYY-MM-DD; today when missing"
+    },
+    {
+      "name": "from",
+      "type": "string",
+      "description": "City or zone of that time; here when empty",
+      "default": ""
+    },
+    {
+      "name": "to",
+      "type": "string",
+      "required": true,
+      "description": "Cities or zones, comma separated"
+    }
+  ],
+  "permissions": [],
+  "triggers": [],
+  "topics": [
+    "time zone",
+    "what time is it in",
+    "timezone",
+    "time in",
+    "zona horaria",
+    "qué hora es en",
+    "hora en",
+    "diferencia horaria"
+  ],
+  "propose": {
+    "en": "Want me to convert that time for the other cities?",
+    "es": "¿Convierto esa hora para las otras ciudades?"
+  },
+  "examples": [
+    {
+      "input": {
+        "time": "15:00",
+        "date": "2026-07-01",
+        "from": "Madrid",
+        "to": "New York, Tokyo"
+      },
+      "contains": [
+        "15:00 in Madrid",
+        "America/New_York",
+        "Asia/Tokyo"
+      ],
+      "data": {
+        "from": "Europe/Madrid",
+        "count": 2
+      }
+    },
+    {
+      "input": {
+        "time": "3pm",
+        "date": "2026-01-15",
+        "from": "UTC",
+        "to": "London"
+      },
+      "contains": [
+        "Europe/London"
+      ],
+      "data": {
+        "from": "UTC",
+        "count": 1
+      }
+    },
+    {
+      "input": {
+        "time": "25:99",
+        "date": "2026-01-15",
+        "from": "UTC",
+        "to": "London"
+      },
+      "error": "time"
+    }
+  ],
+  "platforms": [
+    "macos",
+    "ios"
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "id": "nearby_devices",
+  "version": "1.0.0",
+  "name": {
+    "en": "Devices on this Wi-Fi",
+    "es": "Dispositivos en este wifi"
+  },
+  "summary": {
+    "en": "Lists the printers, speakers, TVs, hubs and computers that announce themselves on the Wi-Fi you're on.",
+    "es": "Muestra las impresoras, altavoces, teles, hubs y ordenadores que se anuncian en el wifi en el que estás."
+  },
+  "category": "network",
+  "kind": "script",
+  "entry": "main.js",
+  "inputs": [
+    {
+      "name": "seconds",
+      "type": "integer",
+      "description": "How long to listen, 1 to 10",
+      "default": 4
+    }
+  ],
+  "permissions": [
+    "local.network"
+  ],
+  "platforms": [
+    "ios"
+  ],
+  "topics": [
+    "devices on my wifi",
+    "what's on my network",
+    "nearby devices",
+    "dispositivos en mi wifi",
+    "qué hay en mi red",
+    "dispositivos cercanos"
+  ],
+  "propose": {
+    "en": "Want to see what's on this Wi-Fi?",
+    "es": "¿Quieres ver qué hay en este wifi?"
+  },
+  "examples": [
+    {
+      "input": {},
+      "contains": [
+        "Office Printer",
+        "Living Room TV",
+        "NAS",
+        "Bonjour"
+      ],
+      "data": {
+        "count": 8
+      }
+    },
+    {
+      "input": {},
+      "contains": [
+        "nothing"
+      ],
+      "data": {
+        "count": 0
+      },
+      "fixtures": {
+        "@lan": "none"
+      }
+    }
+  ]
+}

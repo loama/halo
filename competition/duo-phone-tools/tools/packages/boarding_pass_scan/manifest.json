@@ -1,0 +1,87 @@
+{
+  "id": "boarding_pass_scan",
+  "version": "1.0.0",
+  "name": {
+    "en": "Boarding pass reminder",
+    "es": "Aviso de la tarjeta de embarque"
+  },
+  "summary": {
+    "en": "Reads your boarding pass with the camera (flight, gate, boarding time) and reminds you 20 minutes before boarding.",
+    "es": "Lee tu tarjeta de embarque con la cámara (vuelo, puerta, hora de embarque) y te avisa 20 minutos antes de embarcar."
+  },
+  "category": "travel",
+  "kind": "script",
+  "entry": "main.js",
+  "inputs": [
+    {
+      "name": "text",
+      "type": "string",
+      "description": "Boarding pass text instead of scanning"
+    }
+  ],
+  "permissions": [
+    "camera",
+    "ui"
+  ],
+  "platforms": [
+    "ios"
+  ],
+  "topics": [
+    "boarding pass",
+    "boarding",
+    "gate",
+    "flight",
+    "tarjeta de embarque",
+    "embarque",
+    "puerta de embarque",
+    "vuelo"
+  ],
+  "propose": {
+    "en": "Want me to read your boarding pass and remind you before boarding?",
+    "es": "¿Quieres que lea tu tarjeta de embarque y te avise antes de embarcar?"
+  },
+  "examples": [
+    {
+      "input": {},
+      "contains": [
+        "IB 3170",
+        "gate J52",
+        "14:05"
+      ],
+      "data": {
+        "flight": "IB 3170",
+        "gate": "J52",
+        "boarding": "14:05",
+        "reminder": true
+      },
+      "fixtures": {
+        "@scan": "flight"
+      }
+    },
+    {
+      "input": {},
+      "contains": [
+        "couldn't find a flight"
+      ],
+      "data": {
+        "reminder": false
+      },
+      "fixtures": {
+        "@scan": "plain"
+      }
+    },
+    {
+      "input": {
+        "text": "VY 1234 BCN-PMI Boarding 07:10 Gate B3"
+      },
+      "contains": [
+        "VY 1234",
+        "BCN"
+      ],
+      "data": {
+        "gate": "B3",
+        "boarding": "07:10"
+      }
+    }
+  ]
+}

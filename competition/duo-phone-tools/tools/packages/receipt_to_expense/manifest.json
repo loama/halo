@@ -1,0 +1,100 @@
+{
+  "id": "receipt_to_expense",
+  "version": "1.0.0",
+  "name": {
+    "en": "Receipt to expense",
+    "es": "Ticket a gasto"
+  },
+  "summary": {
+    "en": "Scans a receipt, reads the shop, date and total, and keeps it in your expense log on this iPhone; also sums a month or exports a CSV.",
+    "es": "Escanea un ticket, lee la tienda, la fecha y el total y lo guarda en tu registro de gastos en este iPhone; también suma un mes o exporta un CSV."
+  },
+  "category": "money",
+  "kind": "script",
+  "entry": "main.js",
+  "inputs": [
+    {
+      "name": "action",
+      "type": "string",
+      "default": "scan",
+      "description": "scan, summary or export"
+    },
+    {
+      "name": "month",
+      "type": "string",
+      "description": "yyyy-mm for summary"
+    }
+  ],
+  "permissions": [
+    "camera",
+    "files.write",
+    "share"
+  ],
+  "platforms": [
+    "ios"
+  ],
+  "topics": [
+    "receipt",
+    "expense",
+    "expenses",
+    "scan receipt",
+    "ticket",
+    "gasto",
+    "gastos",
+    "factura",
+    "recibo"
+  ],
+  "propose": {
+    "en": "Want me to scan that receipt into your expenses?",
+    "es": "¿Quieres que escanee ese ticket a tus gastos?"
+  },
+  "examples": [
+    {
+      "input": {},
+      "contains": [
+        "12.40 EUR",
+        "MERCADONA"
+      ],
+      "data": {
+        "total": 12.4,
+        "currency": "EUR",
+        "date": "2026-12-04"
+      },
+      "fixtures": {
+        "@scan": "receipt"
+      }
+    },
+    {
+      "input": {
+        "action": "summary"
+      },
+      "contains": [
+        "2 expenses",
+        "52.40 EUR"
+      ],
+      "data": {
+        "count": 2,
+        "total": 52.4
+      },
+      "fixtures": {
+        "@store.receipt_to_expense": "{\"log\": [{\"merchant\": \"MERCADONA\", \"date\": \"2026-12-04\", \"total\": 12.4, \"currency\": \"EUR\"}, {\"merchant\": \"Renfe\", \"date\": \"2026-12-01\", \"total\": 40, \"currency\": \"EUR\"}]}"
+      }
+    },
+    {
+      "input": {
+        "action": "export"
+      },
+      "contains": [
+        "Didn't share"
+      ],
+      "data": {
+        "shared": false,
+        "rows": 1
+      },
+      "fixtures": {
+        "@faceID": "no",
+        "@store.receipt_to_expense": "{\"log\": [{\"merchant\": \"MERCADONA\", \"date\": \"2026-12-04\", \"total\": 12.4, \"currency\": \"EUR\"}]}"
+      }
+    }
+  ]
+}

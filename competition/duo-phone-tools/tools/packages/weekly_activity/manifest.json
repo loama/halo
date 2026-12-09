@@ -1,0 +1,70 @@
+{
+  "id": "weekly_activity",
+  "version": "1.0.0",
+  "name": {
+    "en": "Weekly steps",
+    "es": "Pasos de la semana"
+  },
+  "summary": {
+    "en": "Your steps for each of the last 7 days, your best day, your average and whether you're moving more or less.",
+    "es": "Tus pasos de cada uno de los últimos 7 días, tu mejor día, tu media y si te mueves más o menos."
+  },
+  "category": "health",
+  "kind": "script",
+  "entry": "main.js",
+  "inputs": [],
+  "permissions": [
+    "motion"
+  ],
+  "platforms": [
+    "ios"
+  ],
+  "topics": [
+    "weekly steps",
+    "this week",
+    "activity this week",
+    "pasos de la semana",
+    "esta semana",
+    "actividad semanal"
+  ],
+  "propose": {
+    "en": "Want a look at your steps this week?",
+    "es": "¿Quieres ver tus pasos de esta semana?"
+  },
+  "examples": [
+    {
+      "input": {},
+      "contains": [
+        "best day",
+        "average"
+      ],
+      "data": {
+        "days": 7
+      }
+    },
+    {
+      "input": {},
+      "contains": [
+        "more than"
+      ],
+      "data": {
+        "trend": "up"
+      },
+      "fixtures": {
+        "@steps": "1000,1000,1000,9000,9000,9000,9000"
+      }
+    },
+    {
+      "input": {},
+      "contains": [
+        "Motion & Fitness"
+      ],
+      "data": {
+        "allowed": false
+      },
+      "fixtures": {
+        "@deny": "motion"
+      }
+    }
+  ]
+}

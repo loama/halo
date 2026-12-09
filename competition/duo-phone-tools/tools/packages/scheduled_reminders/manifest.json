@@ -1,0 +1,95 @@
+{
+  "id": "scheduled_reminders",
+  "version": "1.0.0",
+  "name": {
+    "en": "Duo's scheduled reminders",
+    "es": "Avisos programados de Duo"
+  },
+  "summary": {
+    "en": "Lists the reminders Duo's tools scheduled on this iPhone, and cancels one when you say which.",
+    "es": "Muestra los avisos que las herramientas de Duo programaron en este iPhone y cancela el que digas."
+  },
+  "category": "time",
+  "kind": "script",
+  "entry": "main.js",
+  "inputs": [
+    {
+      "name": "cancel",
+      "type": "string",
+      "description": "The id of a reminder to cancel"
+    }
+  ],
+  "permissions": [
+    "ui"
+  ],
+  "platforms": [
+    "ios"
+  ],
+  "topics": [
+    "my reminders",
+    "scheduled notifications",
+    "cancel reminder",
+    "mis avisos",
+    "avisos programados",
+    "cancelar aviso"
+  ],
+  "propose": {
+    "en": "Want to see the reminders I've scheduled for you?",
+    "es": "¿Quieres ver los avisos que te he programado?"
+  },
+  "examples": [
+    {
+      "input": {},
+      "contains": [
+        "No reminders"
+      ],
+      "data": {
+        "count": 0
+      }
+    },
+    {
+      "input": {
+        "cancel": "focus"
+      },
+      "fixtures": {
+        "@pending": "focus"
+      },
+      "contains": [
+        "Cancelled"
+      ],
+      "data": {
+        "cancelled": "tool.focus"
+      }
+    },
+    {
+      "input": {
+        "cancel": "walk"
+      },
+      "fixtures": {
+        "@pending": "move"
+      },
+      "contains": [
+        "No reminder tool.walk",
+        "tool.move"
+      ],
+      "data": {
+        "missing": "tool.walk"
+      }
+    },
+    {
+      "input": {
+        "cancel": "focus"
+      },
+      "fixtures": {
+        "@pending": "focus",
+        "@confirm": "no"
+      },
+      "contains": [
+        "Didn't cancel"
+      ],
+      "data": {
+        "declined": "tool.focus"
+      }
+    }
+  ]
+}

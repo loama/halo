@@ -1,0 +1,64 @@
+{
+ "id": "elevation_here",
+ "version": "1.0.0",
+ "name": {
+  "en": "Altitude here",
+  "es": "Altitud aquí"
+ },
+ "summary": {
+  "en": "Tells your altitude above sea level and the air pressure, from GPS and the barometer.",
+  "es": "Dice tu altitud sobre el nivel del mar y la presión del aire, con el GPS y el barómetro."
+ },
+ "category": "travel",
+ "kind": "script",
+ "entry": "main.js",
+ "inputs": [],
+ "permissions": [
+  "motion",
+  "location"
+ ],
+ "platforms": [
+  "ios"
+ ],
+ "topics": [
+  "altitude",
+  "elevation",
+  "how high",
+  "air pressure",
+  "altitud",
+  "a qué altura",
+  "presión atmosférica",
+  "metros sobre el mar"
+ ],
+ "propose": {
+  "en": "Want to know your altitude?",
+  "es": "¿Quieres saber a qué altitud estás?"
+ },
+ "examples": [
+  {
+   "input": {},
+   "contains": [
+    "657 m",
+    "kPa"
+   ]
+  },
+  {
+   "input": {},
+   "fixtures": {
+    "@deny": "motion"
+   },
+   "contains": [
+    "657 m"
+   ]
+  },
+  {
+   "input": {},
+   "fixtures": {
+    "@deny": "motion,locationWhenInUse"
+   },
+   "contains": [
+    "can't"
+   ]
+  }
+ ]
+}

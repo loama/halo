@@ -1,0 +1,65 @@
+{
+  "id": "smart_home_hubs",
+  "version": "1.0.0",
+  "name": {
+    "en": "Smart home on this Wi-Fi",
+    "es": "Casa inteligente en este wifi"
+  },
+  "summary": {
+    "en": "Finds HomeKit, Matter and Philips Hue devices and bridges on your Wi-Fi.",
+    "es": "Busca dispositivos y puentes HomeKit, Matter y Philips Hue en tu wifi."
+  },
+  "category": "home",
+  "kind": "script",
+  "entry": "main.js",
+  "inputs": [
+    {
+      "name": "seconds",
+      "type": "integer",
+      "description": "How long to listen, 1 to 10",
+      "default": 4
+    }
+  ],
+  "permissions": [
+    "local.network"
+  ],
+  "platforms": [
+    "ios"
+  ],
+  "topics": [
+    "homekit",
+    "matter",
+    "hue",
+    "smart home",
+    "casa inteligente",
+    "domótica",
+    "bombillas"
+  ],
+  "propose": {
+    "en": "Want me to look for smart home devices on this Wi-Fi?",
+    "es": "¿Busco dispositivos de casa inteligente en este wifi?"
+  },
+  "examples": [
+    {
+      "input": {},
+      "contains": [
+        "Hue Bridge"
+      ],
+      "data": {
+        "count": 1
+      }
+    },
+    {
+      "input": {},
+      "contains": [
+        "No smart home"
+      ],
+      "data": {
+        "count": 0
+      },
+      "fixtures": {
+        "@lan": "none"
+      }
+    }
+  ]
+}

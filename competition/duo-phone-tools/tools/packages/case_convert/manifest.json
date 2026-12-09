@@ -1,0 +1,99 @@
+{
+  "id": "case_convert",
+  "version": "1.0.0",
+  "name": {
+    "en": "Change text case",
+    "es": "Cambiar mayúsculas y formato"
+  },
+  "summary": {
+    "en": "Rewrites text as Title Case, sentence case, UPPER, lower, camelCase, PascalCase, snake_case, kebab-case, CONSTANT_CASE or a URL slug.",
+    "es": "Reescribe texto en Título, frase, MAYÚSCULAS, minúsculas, camelCase, PascalCase, snake_case, kebab-case, CONSTANT_CASE o un slug para URL."
+  },
+  "category": "text",
+  "kind": "script",
+  "entry": "main.js",
+  "inputs": [
+    {
+      "name": "text",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "to",
+      "type": "string",
+      "required": true,
+      "options": [
+        "title",
+        "sentence",
+        "upper",
+        "lower",
+        "camel",
+        "pascal",
+        "snake",
+        "kebab",
+        "constant",
+        "slug"
+      ]
+    }
+  ],
+  "permissions": [],
+  "triggers": [],
+  "topics": [
+    "title case",
+    "uppercase",
+    "lowercase",
+    "camelcase",
+    "snake_case",
+    "kebab",
+    "slug",
+    "mayúsculas",
+    "minúsculas",
+    "formato de título"
+  ],
+  "propose": {
+    "en": "Want me to change the case of that text?",
+    "es": "¿Cambio las mayúsculas de ese texto?"
+  },
+  "examples": [
+    {
+      "input": {
+        "text": "hello wonderful world",
+        "to": "camel"
+      },
+      "data": {
+        "result": "helloWonderfulWorld"
+      }
+    },
+    {
+      "input": {
+        "text": "Árbol de Navidad 2026!",
+        "to": "slug"
+      },
+      "data": {
+        "result": "arbol-de-navidad-2026"
+      }
+    },
+    {
+      "input": {
+        "text": "parseHTTPResponse code",
+        "to": "snake"
+      },
+      "data": {
+        "result": "parse_http_response_code"
+      }
+    },
+    {
+      "input": {
+        "text": "the lord of the rings",
+        "to": "title"
+      },
+      "contains": [
+        "The Lord of the Rings"
+      ]
+    }
+  ],
+  "platforms": [
+    "macos",
+    "ios"
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "id": "scan_to_text",
+  "version": "1.0.0",
+  "name": {
+    "en": "Copy text from the camera",
+    "es": "Copiar texto con la cámara"
+  },
+  "summary": {
+    "en": "Points the camera at printed text, lets you tap the part you want, and copies it to the clipboard.",
+    "es": "Apunta la cámara a un texto impreso, te deja tocar la parte que quieres y la copia al portapapeles."
+  },
+  "category": "text",
+  "kind": "script",
+  "entry": "main.js",
+  "inputs": [],
+  "permissions": [
+    "camera",
+    "clipboard"
+  ],
+  "platforms": [
+    "ios"
+  ],
+  "topics": [
+    "copy text",
+    "live text",
+    "text from camera",
+    "ocr",
+    "copiar texto",
+    "texto de la cámara",
+    "texto en vivo"
+  ],
+  "propose": {
+    "en": "Want me to copy that text with the camera?",
+    "es": "¿Quieres que copie ese texto con la cámara?"
+  },
+  "examples": [
+    {
+      "input": {},
+      "contains": [
+        "Copied",
+        "IB 3170"
+      ],
+      "data": {
+        "copied": true
+      },
+      "fixtures": {
+        "@scan": "flight"
+      }
+    },
+    {
+      "input": {},
+      "fixtures": {
+        "@deny": "camera"
+      },
+      "error": "camera"
+    }
+  ]
+}

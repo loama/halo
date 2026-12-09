@@ -1,0 +1,85 @@
+{
+  "id": "read_aloud",
+  "version": "1.0.0",
+  "name": {
+    "en": "Read aloud",
+    "es": "Leer en voz alta"
+  },
+  "summary": {
+    "en": "Reads text out loud, or what you copied when you don't give any.",
+    "es": "Lee un texto en voz alta, o lo que copiaste si no le das ninguno."
+  },
+  "category": "productivity",
+  "kind": "script",
+  "entry": "main.js",
+  "inputs": [
+    {
+      "name": "text",
+      "type": "string",
+      "description": "What to read; the clipboard when empty"
+    },
+    {
+      "name": "language",
+      "type": "string",
+      "description": "Voice language, like en-US or es-ES"
+    }
+  ],
+  "permissions": [
+    "ui",
+    "clipboard"
+  ],
+  "platforms": [
+    "ios"
+  ],
+  "topics": [
+    "read aloud",
+    "read this to me",
+    "speak",
+    "text to speech",
+    "léelo en voz alta",
+    "lee esto",
+    "leer en voz alta"
+  ],
+  "propose": {
+    "en": "Want me to read it out loud?",
+    "es": "¿Te lo leo en voz alta?"
+  },
+  "examples": [
+    {
+      "input": {
+        "text": "Your train leaves at nine."
+      },
+      "contains": [
+        "Read"
+      ],
+      "data": {
+        "characters": 26,
+        "fromClipboard": false
+      }
+    },
+    {
+      "input": {},
+      "contains": [
+        "clipboard"
+      ],
+      "data": {
+        "fromClipboard": true
+      },
+      "fixtures": {
+        "@clipboard": "Buy milk and eggs."
+      }
+    },
+    {
+      "input": {},
+      "contains": [
+        "Nothing to read"
+      ],
+      "data": {
+        "characters": 0
+      },
+      "fixtures": {
+        "@clipboard": " "
+      }
+    }
+  ]
+}

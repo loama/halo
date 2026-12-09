@@ -1,0 +1,79 @@
+{
+ "id": "nearby_finder",
+ "version": "1.0.0",
+ "name": {
+  "en": "Find nearby",
+  "es": "Buscar cerca"
+ },
+ "summary": {
+  "en": "Finds places of a kind near you, like a pharmacy, a café or a charger, with how long to walk.",
+  "es": "Busca sitios de un tipo cerca de ti, como una farmacia, un café o un cargador, con lo que se tarda andando."
+ },
+ "category": "travel",
+ "kind": "script",
+ "entry": "main.js",
+ "inputs": [
+  {
+   "name": "query",
+   "type": "string",
+   "required": true
+  },
+  {
+   "name": "limit",
+   "type": "integer",
+   "default": 5
+  }
+ ],
+ "permissions": [
+  "location"
+ ],
+ "platforms": [
+  "ios"
+ ],
+ "topics": [
+  "near me",
+  "nearby",
+  "closest",
+  "find a pharmacy",
+  "find a cafe",
+  "cerca de mí",
+  "cerca",
+  "el más cercano",
+  "busca una farmacia"
+ ],
+ "propose": {
+  "en": "Want me to find one near you?",
+  "es": "¿Quieres que busque uno cerca?"
+ },
+ "examples": [
+  {
+   "input": {
+    "query": "pharmacy"
+   },
+   "contains": [
+    "Farmacia Puerta del Sol",
+    "min walk"
+   ]
+  },
+  {
+   "input": {
+    "query": "charger",
+    "limit": 1
+   },
+   "contains": [
+    "Iberdrola"
+   ]
+  },
+  {
+   "input": {
+    "query": "pharmacy"
+   },
+   "fixtures": {
+    "@deny": "locationWhenInUse"
+   },
+   "contains": [
+    "can't"
+   ]
+  }
+ ]
+}

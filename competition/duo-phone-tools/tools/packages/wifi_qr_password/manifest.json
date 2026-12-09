@@ -1,0 +1,74 @@
+{
+  "id": "wifi_qr_password",
+  "version": "1.0.0",
+  "name": {
+    "en": "Wi-Fi password from a QR code",
+    "es": "Contraseña Wi-Fi de un QR"
+  },
+  "summary": {
+    "en": "Scans a Wi-Fi QR code, shows the network's name and copies its password after you say yes; iOS joins networks only from Settings.",
+    "es": "Escanea un QR de Wi-Fi, te enseña el nombre de la red y copia su contraseña si dices que sí; iOS solo se une a redes desde Ajustes."
+  },
+  "category": "home",
+  "kind": "script",
+  "entry": "main.js",
+  "inputs": [],
+  "permissions": [
+    "camera",
+    "clipboard"
+  ],
+  "platforms": [
+    "ios"
+  ],
+  "topics": [
+    "wifi qr",
+    "wifi password",
+    "join wifi",
+    "qr wifi",
+    "contraseña wifi",
+    "clave wifi",
+    "unirse a la wifi"
+  ],
+  "propose": {
+    "en": "Want me to read that Wi-Fi code and copy the password?",
+    "es": "¿Quieres que lea ese código Wi-Fi y copie la contraseña?"
+  },
+  "examples": [
+    {
+      "input": {},
+      "contains": [
+        "Casa",
+        "Copied the password"
+      ],
+      "data": {
+        "ssid": "Casa",
+        "copied": true
+      }
+    },
+    {
+      "input": {},
+      "contains": [
+        "Didn't copy"
+      ],
+      "data": {
+        "ssid": "Casa",
+        "copied": false
+      },
+      "fixtures": {
+        "@confirm": "no"
+      }
+    },
+    {
+      "input": {},
+      "contains": [
+        "isn't a Wi-Fi code"
+      ],
+      "data": {
+        "copied": false
+      },
+      "fixtures": {
+        "@codes": "https://with-duo.com"
+      }
+    }
+  ]
+}

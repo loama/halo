@@ -1,0 +1,59 @@
+{
+ "id": "place_reminders",
+ "version": "1.0.0",
+ "name": {
+  "en": "Place reminders",
+  "es": "Recordatorios de lugar"
+ },
+ "summary": {
+  "en": "Lists the reminders tied to places and removes one after Face ID.",
+  "es": "Enumera los recordatorios ligados a lugares y quita uno tras Face ID."
+ },
+ "category": "productivity",
+ "kind": "script",
+ "entry": "main.js",
+ "inputs": [
+  {
+   "name": "remove",
+   "type": "string",
+   "default": "",
+   "description": "Id of the one to remove"
+  }
+ ],
+ "permissions": [
+  "location"
+ ],
+ "platforms": [
+  "ios"
+ ],
+ "topics": [
+  "place reminders",
+  "location reminders",
+  "remove reminder",
+  "geofence",
+  "recordatorios de lugar",
+  "quitar recordatorio",
+  "avisos por ubicación",
+  "recordatorios por sitio"
+ ],
+ "propose": {
+  "en": "Want to see your place reminders?",
+  "es": "¿Quieres ver tus recordatorios de lugar?"
+ },
+ "examples": [
+  {
+   "input": {},
+   "contains": [
+    "no place reminders"
+   ]
+  },
+  {
+   "input": {
+    "remove": "tool.x"
+   },
+   "contains": [
+    "couldn't find"
+   ]
+  }
+ ]
+}

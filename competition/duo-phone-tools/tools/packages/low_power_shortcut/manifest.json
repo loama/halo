@@ -1,0 +1,90 @@
+{
+  "id": "low_power_shortcut",
+  "version": "1.0.0",
+  "name": {
+    "en": "Low Power Mode shortcut",
+    "es": "Atajo de bajo consumo"
+  },
+  "summary": {
+    "en": "Runs your own shortcut that turns Low Power Mode on or off, since iOS doesn't let apps change it.",
+    "es": "Ejecuta tu atajo que activa o desactiva el modo de bajo consumo, porque iOS no deja que las apps lo cambien."
+  },
+  "category": "system",
+  "kind": "script",
+  "entry": "main.js",
+  "inputs": [
+    {
+      "name": "shortcut",
+      "type": "string",
+      "description": "The name of your shortcut that sets Low Power Mode",
+      "default": "Low Power Mode"
+    },
+    {
+      "name": "turn",
+      "type": "string",
+      "description": "on or off",
+      "default": "on",
+      "options": [
+        "on",
+        "off"
+      ]
+    }
+  ],
+  "permissions": [
+    "system.info",
+    "shortcuts"
+  ],
+  "platforms": [
+    "ios"
+  ],
+  "topics": [
+    "low power mode",
+    "save battery",
+    "battery saver",
+    "modo de bajo consumo",
+    "ahorrar batería",
+    "ahorro de batería"
+  ],
+  "propose": {
+    "en": "Want me to run your Low Power Mode shortcut?",
+    "es": "¿Ejecuto tu atajo de bajo consumo?"
+  },
+  "examples": [
+    {
+      "input": {},
+      "contains": [
+        "Low Power Mode",
+        "Shortcuts"
+      ],
+      "data": {
+        "ran": true
+      }
+    },
+    {
+      "input": {
+        "turn": "on"
+      },
+      "contains": [
+        "didn't run"
+      ],
+      "data": {
+        "ran": false
+      },
+      "fixtures": {
+        "@confirm": "no"
+      }
+    },
+    {
+      "input": {},
+      "contains": [
+        "already on"
+      ],
+      "data": {
+        "ran": false
+      },
+      "fixtures": {
+        "@battery": "20 unplugged lowpower"
+      }
+    }
+  ]
+}

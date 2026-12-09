@@ -1,0 +1,88 @@
+{
+  "id": "text_contact",
+  "version": "1.0.0",
+  "name": {
+    "en": "Message a contact",
+    "es": "Escribir a un contacto"
+  },
+  "summary": {
+    "en": "Finds someone in your contacts and opens Messages with your text ready; you press send.",
+    "es": "Busca a alguien en tus contactos y abre Mensajes con tu texto listo; tú le das a enviar."
+  },
+  "category": "productivity",
+  "kind": "script",
+  "entry": "main.js",
+  "inputs": [
+    {
+      "name": "name",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "message",
+      "type": "string",
+      "default": ""
+    }
+  ],
+  "permissions": [
+    "contacts",
+    "open.apps"
+  ],
+  "platforms": [
+    "ios"
+  ],
+  "topics": [
+    "text",
+    "message",
+    "sms",
+    "imessage",
+    "send a message",
+    "mensaje",
+    "escribe a",
+    "manda un mensaje"
+  ],
+  "propose": {
+    "en": "Want me to open a message to them?",
+    "es": "¿Quieres que abra un mensaje para esa persona?"
+  },
+  "examples": [
+    {
+      "input": {
+        "name": "Bea",
+        "message": "Running 10 minutes late"
+      },
+      "contains": [
+        "Messages is open",
+        "Bea Ruiz"
+      ],
+      "data": {
+        "opened": true
+      }
+    },
+    {
+      "input": {
+        "name": "Bea"
+      },
+      "contains": [
+        "Didn't open"
+      ],
+      "data": {
+        "opened": false
+      },
+      "fixtures": {
+        "@confirm": "no"
+      }
+    },
+    {
+      "input": {
+        "name": "Zoe"
+      },
+      "contains": [
+        "couldn't find Zoe"
+      ],
+      "data": {
+        "opened": false
+      }
+    }
+  ]
+}

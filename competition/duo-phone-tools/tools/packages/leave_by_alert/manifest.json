@@ -1,0 +1,102 @@
+{
+ "id": "leave_by_alert",
+ "version": "1.0.0",
+ "name": {
+  "en": "Leave-by alert",
+  "es": "Aviso de salida"
+ },
+ "summary": {
+  "en": "Works out when to leave to arrive on time, with traffic, and sends a time-sensitive alert then.",
+  "es": "Calcula cuándo salir para llegar a tiempo, con tráfico, y te avisa con una alerta urgente."
+ },
+ "category": "travel",
+ "kind": "script",
+ "entry": "main.js",
+ "inputs": [
+  {
+   "name": "place",
+   "type": "string",
+   "required": true
+  },
+  {
+   "name": "arriveBy",
+   "type": "string",
+   "default": "",
+   "description": "HH:MM today, or ISO date"
+  },
+  {
+   "name": "inMinutes",
+   "type": "integer",
+   "description": "Arrive in this many minutes instead"
+  },
+  {
+   "name": "transport",
+   "type": "string",
+   "default": "automobile",
+   "options": [
+    "automobile",
+    "transit",
+    "walking"
+   ]
+  },
+  {
+   "name": "buffer",
+   "type": "integer",
+   "default": 10
+  }
+ ],
+ "permissions": [
+  "location",
+  "ui"
+ ],
+ "platforms": [
+  "ios"
+ ],
+ "topics": [
+  "when should I leave",
+  "leave by",
+  "get there by",
+  "arrive at",
+  "cuándo salgo",
+  "a qué hora salir",
+  "llegar a las",
+  "llegar a tiempo"
+ ],
+ "propose": {
+  "en": "Want an alert when it's time to leave?",
+  "es": "¿Quieres que te avise cuando sea hora de salir?"
+ },
+ "examples": [
+  {
+   "input": {
+    "place": "airport",
+    "inMinutes": 180
+   },
+   "contains": [
+    "Leave at",
+    "Adolfo"
+   ]
+  },
+  {
+   "input": {
+    "place": "airport",
+    "inMinutes": 30
+   },
+   "contains": [
+    "Leave now"
+   ]
+  },
+  {
+   "input": {
+    "place": "airport",
+    "inMinutes": 180
+   },
+   "fixtures": {
+    "@deny": "notifications"
+   },
+   "contains": [
+    "can't"
+   ]
+  }
+ ]
+}

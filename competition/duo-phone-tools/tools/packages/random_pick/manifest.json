@@ -1,0 +1,119 @@
+{
+  "id": "random_pick",
+  "version": "1.0.0",
+  "name": {
+    "en": "Coin, dice and random picks",
+    "es": "Moneda, dados y sorteos"
+  },
+  "summary": {
+    "en": "Flips a coin, rolls dice like 2d6, picks from a list or a number in a range, fairly.",
+    "es": "Lanza una moneda, tira dados como 2d6, elige de una lista o un número en un rango, de forma justa."
+  },
+  "category": "productivity",
+  "kind": "script",
+  "entry": "main.js",
+  "inputs": [
+    {
+      "name": "mode",
+      "type": "string",
+      "default": "coin",
+      "options": [
+        "coin",
+        "dice",
+        "pick",
+        "number"
+      ]
+    },
+    {
+      "name": "dice",
+      "type": "string",
+      "default": "1d6"
+    },
+    {
+      "name": "items",
+      "type": "string",
+      "description": "Choices separated by commas or new lines"
+    },
+    {
+      "name": "count",
+      "type": "integer",
+      "default": 1
+    },
+    {
+      "name": "min",
+      "type": "number",
+      "default": 1
+    },
+    {
+      "name": "max",
+      "type": "number",
+      "default": 100
+    }
+  ],
+  "permissions": [],
+  "triggers": [],
+  "topics": [
+    "flip a coin",
+    "roll a die",
+    "roll dice",
+    "pick one",
+    "random number",
+    "draw lots",
+    "cara o cruz",
+    "tira un dado",
+    "lanza una moneda",
+    "elige uno",
+    "número al azar",
+    "sorteo"
+  ],
+  "propose": {
+    "en": "Want me to pick one at random?",
+    "es": "¿Elijo uno al azar?"
+  },
+  "examples": [
+    {
+      "input": {
+        "mode": "dice",
+        "dice": "3d6"
+      },
+      "contains": [
+        "3d6"
+      ],
+      "data": {
+        "count": 3
+      }
+    },
+    {
+      "input": {
+        "mode": "pick",
+        "items": "a, b, c",
+        "count": 2
+      },
+      "data": {
+        "count": 2
+      }
+    },
+    {
+      "input": {
+        "mode": "number",
+        "min": 7,
+        "max": 7
+      },
+      "data": {
+        "result": 7
+      }
+    },
+    {
+      "input": {
+        "mode": "coin"
+      },
+      "data": {
+        "mode": "coin"
+      }
+    }
+  ],
+  "platforms": [
+    "macos",
+    "ios"
+  ]
+}

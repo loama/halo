@@ -1,0 +1,69 @@
+{
+ "id": "remind_me_when_leaving",
+ "version": "1.0.0",
+ "name": {
+  "en": "Remind me when I leave",
+  "es": "Recuérdamelo al salir"
+ },
+ "summary": {
+  "en": "Sets a reminder that pops up when you leave the place you're at now.",
+  "es": "Pone un recordatorio que salta cuando salgas del sitio donde estás."
+ },
+ "category": "productivity",
+ "kind": "script",
+ "entry": "main.js",
+ "inputs": [
+  {
+   "name": "text",
+   "type": "string",
+   "required": true
+  },
+  {
+   "name": "radius",
+   "type": "integer",
+   "default": 150
+  }
+ ],
+ "permissions": [
+  "location"
+ ],
+ "platforms": [
+  "ios"
+ ],
+ "topics": [
+  "when I leave",
+  "before I leave",
+  "remind me when leaving",
+  "on my way out",
+  "cuando salga",
+  "al salir",
+  "antes de irme",
+  "recuérdamelo al irme"
+ ],
+ "propose": {
+  "en": "Want me to remind you when you leave here?",
+  "es": "¿Quieres que te lo recuerde al salir de aquí?"
+ },
+ "examples": [
+  {
+   "input": {
+    "text": "Grab the keys"
+   },
+   "contains": [
+    "when you leave",
+    "Puerta del Sol"
+   ]
+  },
+  {
+   "input": {
+    "text": "Grab the keys"
+   },
+   "fixtures": {
+    "@confirm": "no"
+   },
+   "contains": [
+    "didn't set"
+   ]
+  }
+ ]
+}

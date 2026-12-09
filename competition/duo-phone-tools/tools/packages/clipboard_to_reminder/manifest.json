@@ -1,0 +1,81 @@
+{
+  "id": "clipboard_to_reminder",
+  "version": "1.0.0",
+  "name": {
+    "en": "Clipboard to reminder",
+    "es": "Portapapeles a recordatorio"
+  },
+  "summary": {
+    "en": "Turns what you copied into a reminder, with a due time if you give one, after you confirm.",
+    "es": "Convierte lo que copiaste en un recordatorio, con hora si se la das, cuando lo confirmas."
+  },
+  "category": "productivity",
+  "kind": "script",
+  "entry": "main.js",
+  "inputs": [
+    {
+      "name": "due",
+      "type": "string",
+      "description": "2027-01-15T18:00"
+    }
+  ],
+  "permissions": [
+    "clipboard",
+    "reminders"
+  ],
+  "platforms": [
+    "ios"
+  ],
+  "topics": [
+    "remind me of this",
+    "save for later",
+    "clipboard reminder",
+    "recuérdame esto",
+    "guardar para luego",
+    "recordatorio del portapapeles"
+  ],
+  "propose": {
+    "en": "Want me to make a reminder from what you copied?",
+    "es": "¿Quieres que haga un recordatorio con lo que copiaste?"
+  },
+  "examples": [
+    {
+      "input": {},
+      "contains": [
+        "Added the reminder",
+        "Call the plumber"
+      ],
+      "data": {
+        "added": 1
+      },
+      "fixtures": {
+        "@clipboard": "Call the plumber about the leak"
+      }
+    },
+    {
+      "input": {},
+      "contains": [
+        "Didn't add"
+      ],
+      "data": {
+        "added": 0
+      },
+      "fixtures": {
+        "@clipboard": "Buy stamps",
+        "@confirm": "no"
+      }
+    },
+    {
+      "input": {},
+      "contains": [
+        "clipboard is empty"
+      ],
+      "data": {
+        "added": 0
+      },
+      "fixtures": {
+        "@clipboard": " "
+      }
+    }
+  ]
+}

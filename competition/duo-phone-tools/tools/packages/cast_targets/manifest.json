@@ -1,0 +1,68 @@
+{
+  "id": "cast_targets",
+  "version": "1.0.0",
+  "name": {
+    "en": "Speakers and TVs",
+    "es": "Altavoces y teles"
+  },
+  "summary": {
+    "en": "Finds the AirPlay, Chromecast, Sonos and Spotify Connect speakers and TVs you can play to.",
+    "es": "Busca los altavoces y teles AirPlay, Chromecast, Sonos y Spotify Connect a los que puedes enviar sonido o vídeo."
+  },
+  "category": "network",
+  "kind": "script",
+  "entry": "main.js",
+  "inputs": [
+    {
+      "name": "seconds",
+      "type": "integer",
+      "description": "How long to listen, 1 to 10",
+      "default": 4
+    }
+  ],
+  "permissions": [
+    "local.network"
+  ],
+  "platforms": [
+    "ios"
+  ],
+  "topics": [
+    "airplay",
+    "chromecast",
+    "cast",
+    "speaker",
+    "tv",
+    "sonos",
+    "altavoz",
+    "tele",
+    "enviar a la tele"
+  ],
+  "propose": {
+    "en": "Want to see which speakers and TVs you can play to?",
+    "es": "¿Quieres ver a qué altavoces y teles puedes enviar?"
+  },
+  "examples": [
+    {
+      "input": {},
+      "contains": [
+        "Living Room",
+        "Chromecast"
+      ],
+      "data": {
+        "count": 2
+      }
+    },
+    {
+      "input": {},
+      "contains": [
+        "Nothing"
+      ],
+      "data": {
+        "count": 0
+      },
+      "fixtures": {
+        "@lan": "none"
+      }
+    }
+  ]
+}

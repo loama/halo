@@ -1,0 +1,72 @@
+{
+ "id": "open_in_maps",
+ "version": "1.0.0",
+ "name": {
+  "en": "Open in Maps",
+  "es": "Abrir en Mapas"
+ },
+ "summary": {
+  "en": "Opens a place in Apple Maps, Google Maps or Waze, ready for directions.",
+  "es": "Abre un sitio en Apple Maps, Google Maps o Waze, listo para la ruta."
+ },
+ "category": "travel",
+ "kind": "script",
+ "entry": "main.js",
+ "inputs": [
+  {
+   "name": "place",
+   "type": "string",
+   "required": true
+  },
+  {
+   "name": "app",
+   "type": "string",
+   "default": "apple",
+   "options": [
+    "apple",
+    "google",
+    "waze"
+   ]
+  }
+ ],
+ "permissions": [
+  "location",
+  "open.apps"
+ ],
+ "platforms": [
+  "ios"
+ ],
+ "topics": [
+  "open in maps",
+  "directions to",
+  "navigate to",
+  "take me to",
+  "abrir en mapas",
+  "cómo llego a",
+  "llévame a",
+  "ruta a"
+ ],
+ "propose": {
+  "en": "Want me to open it in Maps?",
+  "es": "¿Lo abro en Mapas?"
+ },
+ "examples": [
+  {
+   "input": {
+    "place": "atocha"
+   },
+   "contains": [
+    "Opened Madrid Atocha in Apple Maps"
+   ]
+  },
+  {
+   "input": {
+    "place": "atocha",
+    "app": "google"
+   },
+   "contains": [
+    "Google Maps"
+   ]
+  }
+ ]
+}

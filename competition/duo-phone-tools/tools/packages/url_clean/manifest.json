@@ -1,0 +1,85 @@
+{
+  "id": "url_clean",
+  "version": "1.0.0",
+  "name": {
+    "en": "Clean a link",
+    "es": "Limpiar un enlace"
+  },
+  "summary": {
+    "en": "Removes tracking tags (utm_, fbclid, gclid and others) from links, keeping the parts that matter.",
+    "es": "Quita las etiquetas de rastreo (utm_, fbclid, gclid y otras) de los enlaces, dejando lo importante."
+  },
+  "category": "privacy",
+  "kind": "script",
+  "entry": "main.js",
+  "inputs": [
+    {
+      "name": "url",
+      "type": "string",
+      "required": true,
+      "description": "A link, or text with links"
+    }
+  ],
+  "permissions": [],
+  "triggers": [
+    {
+      "signal": "clipboard.copied",
+      "when": [
+        {
+          "key": "type",
+          "op": "==",
+          "value": "url"
+        },
+        {
+          "key": "text",
+          "op": "contains",
+          "value": "utm_"
+        }
+      ],
+      "weight": 0.6,
+      "input": {
+        "url": "${signal.text}"
+      }
+    }
+  ],
+  "topics": [
+    "tracking",
+    "clean link",
+    "utm",
+    "remove tracking",
+    "limpiar enlace",
+    "rastreo",
+    "quitar rastreo"
+  ],
+  "propose": {
+    "en": "Want a clean copy of that link?",
+    "es": "¿Quieres una copia limpia de ese enlace?"
+  },
+  "examples": [
+    {
+      "input": {
+        "url": "https://example.com/a?utm_source=x&id=3"
+      },
+      "data": {
+        "output": "https://example.com/a?id=3",
+        "removed": 1
+      }
+    },
+    {
+      "input": {
+        "url": "See https://shop.example/p?fbclid=abc&gclid=1#top and https://x.com/?utm_medium=a&utm_campaign=b"
+      },
+      "contains": [
+        "https://shop.example/p#top",
+        "https://x.com/"
+      ],
+      "data": {
+        "removed": 4
+      }
+    }
+  ],
+  "platforms": [
+    "macos",
+    "ios"
+  ]
+}

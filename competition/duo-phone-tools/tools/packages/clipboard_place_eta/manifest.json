@@ -1,0 +1,77 @@
+{
+  "id": "clipboard_place_eta",
+  "version": "1.0.0",
+  "name": {
+    "en": "How far is the copied place?",
+    "es": "¿A cuánto está el sitio copiado?"
+  },
+  "summary": {
+    "en": "Reads a Maps link or address you copied and says how long it takes to get there by car from where you are.",
+    "es": "Lee un enlace de Mapas o una dirección que copiaste y te dice cuánto se tarda en llegar en coche desde donde estás."
+  },
+  "category": "travel",
+  "kind": "script",
+  "entry": "main.js",
+  "inputs": [
+    {
+      "name": "transport",
+      "type": "string",
+      "default": "automobile"
+    }
+  ],
+  "permissions": [
+    "clipboard",
+    "location"
+  ],
+  "platforms": [
+    "ios"
+  ],
+  "topics": [
+    "how far",
+    "copied address",
+    "maps link",
+    "how long to get there",
+    "a cuánto está",
+    "dirección copiada",
+    "cuánto tardo"
+  ],
+  "propose": {
+    "en": "Want to know how long it takes to get to the place you copied?",
+    "es": "¿Quieres saber cuánto tardas en llegar al sitio que copiaste?"
+  },
+  "examples": [
+    {
+      "input": {},
+      "contains": [
+        "min by car"
+      ],
+      "data": {
+        "found": true
+      }
+    },
+    {
+      "input": {},
+      "contains": [
+        "Adolfo Suárez Madrid-Barajas Airport T4"
+      ],
+      "data": {
+        "found": true
+      },
+      "fixtures": {
+        "@clipboard": "https://maps.apple.com/?q=airport"
+      }
+    },
+    {
+      "input": {},
+      "contains": [
+        "isn't a place"
+      ],
+      "data": {
+        "found": false
+      },
+      "fixtures": {
+        "@clipboard": "hello there"
+      }
+    }
+  ]
+}

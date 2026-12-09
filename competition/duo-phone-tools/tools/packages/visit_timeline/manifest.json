@@ -1,0 +1,60 @@
+{
+ "id": "visit_timeline",
+ "version": "1.0.0",
+ "name": {
+  "en": "Where was I today?",
+  "es": "¿Dónde he estado hoy?"
+ },
+ "summary": {
+  "en": "Lists the places you stayed at and for how long, from place tracking kept on this iPhone.",
+  "es": "Enumera los sitios donde has estado y cuánto tiempo, con el seguimiento de lugares guardado en este iPhone."
+ },
+ "category": "productivity",
+ "kind": "script",
+ "entry": "main.js",
+ "inputs": [
+  {
+   "name": "hours",
+   "type": "integer",
+   "default": 24
+  }
+ ],
+ "permissions": [
+  "location.always"
+ ],
+ "platforms": [
+  "ios"
+ ],
+ "topics": [
+  "where was I",
+  "places today",
+  "my day",
+  "timeline",
+  "dónde he estado",
+  "sitios de hoy",
+  "mi día",
+  "cronología"
+ ],
+ "propose": {
+  "en": "Want to see where you've been today?",
+  "es": "¿Quieres ver dónde has estado hoy?"
+ },
+ "examples": [
+  {
+   "input": {},
+   "contains": [
+    "Calle de Alcalá 100",
+    "Calle de Serrano 41"
+   ]
+  },
+  {
+   "input": {},
+   "fixtures": {
+    "@visits": "none"
+   },
+   "contains": [
+    "Turn on place tracking"
+   ]
+  }
+ ]
+}

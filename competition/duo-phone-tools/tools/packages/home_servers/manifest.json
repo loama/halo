@@ -1,0 +1,68 @@
+{
+  "id": "home_servers",
+  "version": "1.0.0",
+  "name": {
+    "en": "Computers and servers",
+    "es": "Ordenadores y servidores"
+  },
+  "summary": {
+    "en": "Finds file shares, SSH servers and web pages on your Wi-Fi, like a NAS, a Raspberry Pi or the router.",
+    "es": "Busca carpetas compartidas, servidores SSH y páginas web en tu wifi, como un NAS, una Raspberry Pi o el router."
+  },
+  "category": "network",
+  "kind": "script",
+  "entry": "main.js",
+  "inputs": [
+    {
+      "name": "seconds",
+      "type": "integer",
+      "description": "How long to listen, 1 to 10",
+      "default": 4
+    }
+  ],
+  "permissions": [
+    "local.network"
+  ],
+  "platforms": [
+    "ios"
+  ],
+  "topics": [
+    "nas",
+    "server",
+    "ssh",
+    "raspberry pi",
+    "file share",
+    "router",
+    "servidor",
+    "carpeta compartida"
+  ],
+  "propose": {
+    "en": "Want me to look for computers and servers on this Wi-Fi?",
+    "es": "¿Busco ordenadores y servidores en este wifi?"
+  },
+  "examples": [
+    {
+      "input": {},
+      "contains": [
+        "NAS",
+        "raspberrypi",
+        "Router"
+      ],
+      "data": {
+        "count": 3
+      }
+    },
+    {
+      "input": {},
+      "contains": [
+        "No file share"
+      ],
+      "data": {
+        "count": 0
+      },
+      "fixtures": {
+        "@lan": "none"
+      }
+    }
+  ]
+}

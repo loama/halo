@@ -1,0 +1,73 @@
+{
+ "id": "start_place_tracking",
+ "version": "1.0.0",
+ "name": {
+  "en": "Place tracking",
+  "es": "Seguimiento de lugares"
+ },
+ "summary": {
+  "en": "Turns on or off noting the places you stay at, in the background; it stays on this iPhone.",
+  "es": "Activa o desactiva anotar los sitios donde te quedas, en segundo plano; se queda en este iPhone."
+ },
+ "category": "productivity",
+ "kind": "script",
+ "entry": "main.js",
+ "inputs": [
+  {
+   "name": "on",
+   "type": "boolean",
+   "default": true
+  }
+ ],
+ "permissions": [
+  "location.always"
+ ],
+ "platforms": [
+  "ios"
+ ],
+ "topics": [
+  "track my places",
+  "place tracking",
+  "location history",
+  "stop tracking",
+  "seguimiento de lugares",
+  "historial de ubicaciones",
+  "dejar de seguir",
+  "rastrear sitios"
+ ],
+ "propose": {
+  "en": "Want Duo to note the places you stay at, on this iPhone only?",
+  "es": "¿Quieres que Duo anote los sitios donde estás, solo en este iPhone?"
+ },
+ "examples": [
+  {
+   "input": {},
+   "contains": [
+    "Place tracking is on"
+   ],
+   "data": {
+    "on": true
+   }
+  },
+  {
+   "input": {},
+   "fixtures": {
+    "@confirm": "no"
+   },
+   "contains": [
+    "left it off"
+   ]
+  },
+  {
+   "input": {
+    "on": false
+   },
+   "contains": [
+    "off"
+   ],
+   "data": {
+    "on": false
+   }
+  }
+ ]
+}

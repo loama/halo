@@ -1,0 +1,66 @@
+{
+  "id": "system_overview",
+  "version": "1.0.0",
+  "name": {
+    "en": "Mac overview",
+    "es": "Resumen del Mac"
+  },
+  "summary": {
+    "en": "Shows memory in use, processor cores, temperature state, uptime and macOS version at a glance.",
+    "es": "Muestra de un vistazo la memoria en uso, los núcleos, el estado de temperatura, el tiempo encendido y la versión de macOS."
+  },
+  "category": "system",
+  "kind": "script",
+  "entry": "main.js",
+  "inputs": [
+    {
+      "name": "section",
+      "type": "string",
+      "default": "all",
+      "options": [
+        "all",
+        "memory",
+        "uptime"
+      ]
+    }
+  ],
+  "permissions": [
+    "system.info"
+  ],
+  "triggers": [],
+  "topics": [
+    "system info",
+    "how much memory",
+    "ram",
+    "uptime",
+    "mac running hot",
+    "información del sistema",
+    "cuánta memoria",
+    "memoria ram",
+    "tiempo encendido"
+  ],
+  "propose": {
+    "en": "Want a quick look at how your Mac is doing?",
+    "es": "¿Echo un vistazo rápido a cómo va tu Mac?"
+  },
+  "examples": [
+    {
+      "input": {},
+      "contains": [
+        "memory"
+      ]
+    },
+    {
+      "input": {
+        "section": "uptime"
+      },
+      "contains": [
+        "Up for"
+      ]
+    }
+  ],
+  "platforms": [
+    "macos",
+    "ios"
+  ]
+}

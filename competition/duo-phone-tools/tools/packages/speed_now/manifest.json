@@ -1,0 +1,62 @@
+{
+ "id": "speed_now",
+ "version": "1.0.0",
+ "name": {
+  "en": "How fast am I going?",
+  "es": "¿A qué velocidad voy?"
+ },
+ "summary": {
+  "en": "Tells your current speed from GPS, in km/h.",
+  "es": "Dice tu velocidad actual con el GPS, en km/h."
+ },
+ "category": "travel",
+ "kind": "script",
+ "entry": "main.js",
+ "inputs": [],
+ "permissions": [
+  "location"
+ ],
+ "platforms": [
+  "ios"
+ ],
+ "topics": [
+  "how fast",
+  "my speed",
+  "km/h",
+  "speed",
+  "a qué velocidad",
+  "mi velocidad",
+  "velocidad actual",
+  "kilómetros por hora"
+ ],
+ "propose": {
+  "en": "Want to know your speed?",
+  "es": "¿Quieres saber a qué velocidad vas?"
+ },
+ "examples": [
+  {
+   "input": {},
+   "contains": [
+    "not moving"
+   ]
+  },
+  {
+   "input": {},
+   "fixtures": {
+    "@here": "40.49,-3.59"
+   },
+   "contains": [
+    "can't tell"
+   ]
+  },
+  {
+   "input": {},
+   "fixtures": {
+    "@deny": "locationWhenInUse"
+   },
+   "contains": [
+    "can't"
+   ]
+  }
+ ]
+}

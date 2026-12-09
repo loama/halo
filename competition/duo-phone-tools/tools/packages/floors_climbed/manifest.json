@@ -1,0 +1,58 @@
+{
+  "id": "floors_climbed",
+  "version": "1.0.0",
+  "name": {
+    "en": "Floors climbed",
+    "es": "Pisos subidos"
+  },
+  "summary": {
+    "en": "How many floors you've climbed and gone down today, from the barometer.",
+    "es": "Cuántos pisos has subido y bajado hoy, según el barómetro."
+  },
+  "category": "health",
+  "kind": "script",
+  "entry": "main.js",
+  "inputs": [],
+  "permissions": [
+    "motion"
+  ],
+  "platforms": [
+    "ios"
+  ],
+  "topics": [
+    "floors",
+    "stairs",
+    "climbed",
+    "pisos",
+    "escaleras",
+    "subido"
+  ],
+  "propose": {
+    "en": "Want to see how many floors you've climbed today?",
+    "es": "¿Quieres ver cuántos pisos has subido hoy?"
+  },
+  "examples": [
+    {
+      "input": {},
+      "contains": [
+        "4 floors"
+      ],
+      "data": {
+        "up": 4,
+        "down": 3
+      }
+    },
+    {
+      "input": {},
+      "contains": [
+        "Motion & Fitness"
+      ],
+      "data": {
+        "allowed": false
+      },
+      "fixtures": {
+        "@deny": "motion"
+      }
+    }
+  ]
+}

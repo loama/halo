@@ -1,0 +1,62 @@
+{
+  "id": "iphone_storage_check",
+  "version": "1.0.0",
+  "name": {
+    "en": "iPhone storage check",
+    "es": "Revisar almacenamiento del iPhone"
+  },
+  "summary": {
+    "en": "Says how much space your iPhone has left and where to free some up.",
+    "es": "Te dice cuánto espacio le queda a tu iPhone y dónde liberar."
+  },
+  "category": "system",
+  "kind": "script",
+  "entry": "main.js",
+  "inputs": [
+    {
+      "name": "minimumGB",
+      "type": "number",
+      "description": "Free space below which it warns",
+      "default": 10
+    }
+  ],
+  "permissions": [],
+  "platforms": [
+    "ios"
+  ],
+  "topics": [
+    "storage",
+    "iphone full",
+    "free up space",
+    "almacenamiento",
+    "iphone lleno",
+    "liberar espacio"
+  ],
+  "propose": {
+    "en": "Want to check how much space your iPhone has left?",
+    "es": "¿Quieres ver cuánto espacio le queda a tu iPhone?"
+  },
+  "examples": [
+    {
+      "input": {},
+      "contains": [
+        "12.4 GB",
+        "Offload Unused Apps"
+      ],
+      "data": {
+        "low": false
+      }
+    },
+    {
+      "input": {
+        "minimumGB": 20
+      },
+      "contains": [
+        "running low"
+      ],
+      "data": {
+        "low": true
+      }
+    }
+  ]
+}

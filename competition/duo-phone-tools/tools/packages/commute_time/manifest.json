@@ -1,0 +1,84 @@
+{
+ "id": "commute_time",
+ "version": "1.0.0",
+ "name": {
+  "en": "Commute time",
+  "es": "Tiempo al trabajo o a casa"
+ },
+ "summary": {
+  "en": "Tells you how long it takes to get home or to work from here, by car and by public transport.",
+  "es": "Te dice cuánto se tarda en llegar a casa o al trabajo desde aquí, en coche y en transporte público."
+ },
+ "category": "travel",
+ "kind": "script",
+ "entry": "main.js",
+ "inputs": [
+  {
+   "name": "to",
+   "type": "string",
+   "default": "home",
+   "options": [
+    "home",
+    "work"
+   ]
+  },
+  {
+   "name": "setHere",
+   "type": "string",
+   "default": "",
+   "options": [
+    "",
+    "home",
+    "work"
+   ]
+  }
+ ],
+ "permissions": [
+  "location"
+ ],
+ "platforms": [
+  "ios"
+ ],
+ "topics": [
+  "commute",
+  "how long to get home",
+  "to work",
+  "traffic home",
+  "cuánto tardo a casa",
+  "al trabajo",
+  "atasco",
+  "volver a casa"
+ ],
+ "propose": {
+  "en": "Want to know how long it takes to get there now?",
+  "es": "¿Quieres saber cuánto tardas ahora en llegar?"
+ },
+ "examples": [
+  {
+   "input": {},
+   "fixtures": {
+    "@store.commute_time": "{\"home\":{\"lat\":40.4189,\"lon\":-3.6735}}"
+   },
+   "contains": [
+    "by car",
+    "by public transport"
+   ]
+  },
+  {
+   "input": {
+    "to": "work"
+   },
+   "contains": [
+    "don't know"
+   ]
+  },
+  {
+   "input": {
+    "setHere": "work"
+   },
+   "contains": [
+    "Saved"
+   ]
+  }
+ ]
+}

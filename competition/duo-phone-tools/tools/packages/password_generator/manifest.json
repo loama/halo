@@ -1,0 +1,92 @@
+{
+  "id": "password_generator",
+  "version": "1.0.0",
+  "name": {
+    "en": "Password generator",
+    "es": "Generador de contraseñas"
+  },
+  "summary": {
+    "en": "Makes a strong random password from the Mac's secure random generator, with the characters you choose.",
+    "es": "Crea una contraseña aleatoria fuerte con el generador seguro del Mac, con los caracteres que elijas."
+  },
+  "category": "privacy",
+  "kind": "script",
+  "entry": "main.js",
+  "inputs": [
+    {
+      "name": "length",
+      "type": "integer",
+      "default": 20
+    },
+    {
+      "name": "uppercase",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "name": "digits",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "name": "symbols",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "name": "avoid_similar",
+      "type": "boolean",
+      "description": "Leave out I l 1 O 0 o",
+      "default": true
+    }
+  ],
+  "permissions": [],
+  "triggers": [],
+  "topics": [
+    "password",
+    "strong password",
+    "generate a password",
+    "contraseña",
+    "clave segura",
+    "genera una contraseña"
+  ],
+  "propose": {
+    "en": "Want me to make a strong password for it?",
+    "es": "¿Te hago una contraseña fuerte?"
+  },
+  "examples": [
+    {
+      "input": {
+        "length": 24
+      },
+      "contains": [
+        "24 characters"
+      ],
+      "data": {
+        "length": 24,
+        "alphabet": 69
+      }
+    },
+    {
+      "input": {
+        "length": 16,
+        "digits": false,
+        "symbols": false
+      },
+      "data": {
+        "length": 16,
+        "alphabet": 48
+      }
+    },
+    {
+      "input": {
+        "length": 2
+      },
+      "error": "at least 8"
+    }
+  ],
+  "platforms": [
+    "macos",
+    "ios"
+  ]
+}

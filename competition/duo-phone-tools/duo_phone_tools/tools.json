@@ -1,0 +1,5011 @@
+[
+ {
+  "id": "activity_breakdown",
+  "risk": "low",
+  "high_when": null,
+  "category": "health",
+  "permissions": [
+   "motion"
+  ],
+  "topics": [
+   "activity",
+   "how active",
+   "walking minutes",
+   "cycling",
+   "actividad",
+   "cuánto me he movido",
+   "minutos andando"
+  ],
+  "name_en": "Activity breakdown",
+  "name_es": "Desglose de actividad",
+  "inputs": [
+   {
+    "name": "hours",
+    "type": "integer",
+    "description": "How many hours back, 1 to 168",
+    "default": 24
+   }
+  ],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "activity_breakdown",
+    "description": "How many minutes you spent walking, running, cycling, in a vehicle and still over the last hours.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "hours": {
+       "type": "integer",
+       "description": "How many hours back, 1 to 168",
+       "default": 24
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "add_event_quick",
+  "risk": "medium",
+  "high_when": null,
+  "category": "productivity",
+  "permissions": [
+   "calendar.write"
+  ],
+  "topics": [
+   "add event",
+   "schedule",
+   "book",
+   "put in my calendar",
+   "añadir evento",
+   "apúntame",
+   "pon en el calendario"
+  ],
+  "name_en": "Quick event",
+  "name_es": "Evento rápido",
+  "inputs": [
+   {
+    "name": "title",
+    "type": "string",
+    "required": true
+   },
+   {
+    "name": "start",
+    "type": "string",
+    "required": true,
+    "description": "2027-01-15T10:00"
+   },
+   {
+    "name": "minutes",
+    "type": "integer",
+    "default": 60
+   },
+   {
+    "name": "location",
+    "type": "string"
+   }
+  ],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "add_event_quick",
+    "description": "Adds an event to your calendar from a title, a start time and how long, after you confirm.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "title": {
+       "type": "string"
+      },
+      "start": {
+       "type": "string",
+       "description": "2027-01-15T10:00"
+      },
+      "minutes": {
+       "type": "integer",
+       "default": 60
+      },
+      "location": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "title",
+      "start"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "base64_codec",
+  "risk": "low",
+  "high_when": null,
+  "category": "developer",
+  "permissions": [],
+  "topics": [
+   "base64",
+   "encode",
+   "decode",
+   "codificar",
+   "decodificar"
+  ],
+  "name_en": "Base64 encode and decode",
+  "name_es": "Codificar y decodificar Base64",
+  "inputs": [
+   {
+    "name": "text",
+    "type": "string",
+    "required": true
+   },
+   {
+    "name": "mode",
+    "type": "string",
+    "default": "encode",
+    "options": [
+     "encode",
+     "decode"
+    ]
+   },
+   {
+    "name": "url_safe",
+    "type": "boolean",
+    "default": false
+   }
+  ],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "base64_codec",
+    "description": "Encodes text to Base64 or decodes Base64 back to text, UTF-8 safe, standard or URL-safe.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "text": {
+       "type": "string"
+      },
+      "mode": {
+       "type": "string",
+       "enum": [
+        "encode",
+        "decode"
+       ],
+       "default": "encode"
+      },
+      "url_safe": {
+       "type": "boolean",
+       "default": false
+      }
+     },
+     "required": [
+      "text"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "battery_health",
+  "risk": "low",
+  "high_when": null,
+  "category": "system",
+  "permissions": [
+   "system.info"
+  ],
+  "topics": [
+   "battery",
+   "battery health",
+   "cycle count",
+   "batería",
+   "salud de la batería",
+   "ciclos de carga"
+  ],
+  "name_en": "Battery health",
+  "name_es": "Salud de la batería",
+  "inputs": [
+   {
+    "name": "tips",
+    "type": "boolean",
+    "default": true
+   }
+  ],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "battery_health",
+    "description": "Shows the battery's charge, cycle count and how much it holds compared to new, and whether it needs service.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "tips": {
+       "type": "boolean",
+       "default": true
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "birthday_reminders",
+  "risk": "medium",
+  "high_when": null,
+  "category": "productivity",
+  "permissions": [
+   "contacts",
+   "reminders"
+  ],
+  "topics": [
+   "birthdays",
+   "birthday",
+   "upcoming birthdays",
+   "cumpleaños",
+   "próximos cumpleaños"
+  ],
+  "name_en": "Birthday reminders",
+  "name_es": "Recordatorios de cumpleaños",
+  "inputs": [
+   {
+    "name": "days",
+    "type": "integer",
+    "default": 14,
+    "description": "0 to 31"
+   }
+  ],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "birthday_reminders",
+    "description": "Finds birthdays coming up in your contacts and adds a reminder on each day, after you confirm.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "days": {
+       "type": "integer",
+       "description": "0 to 31",
+       "default": 14
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "boarding_pass_scan",
+  "risk": "medium",
+  "high_when": null,
+  "category": "travel",
+  "permissions": [
+   "camera",
+   "ui"
+  ],
+  "topics": [
+   "boarding pass",
+   "boarding",
+   "gate",
+   "flight",
+   "tarjeta de embarque",
+   "embarque",
+   "puerta de embarque",
+   "vuelo"
+  ],
+  "name_en": "Boarding pass reminder",
+  "name_es": "Aviso de la tarjeta de embarque",
+  "inputs": [
+   {
+    "name": "text",
+    "type": "string",
+    "description": "Boarding pass text instead of scanning"
+   }
+  ],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "boarding_pass_scan",
+    "description": "Reads your boarding pass with the camera (flight, gate, boarding time) and reminds you 20 minutes before boarding.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "text": {
+       "type": "string",
+       "description": "Boarding pass text instead of scanning"
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "calculator_steps",
+  "risk": "low",
+  "high_when": null,
+  "category": "math",
+  "permissions": [],
+  "topics": [
+   "calculate",
+   "calculator",
+   "how much is",
+   "work out",
+   "equation",
+   "calcula",
+   "calculadora",
+   "cuánto es",
+   "cuanto es",
+   "operación"
+  ],
+  "name_en": "Calculator with steps",
+  "name_es": "Calculadora con pasos",
+  "inputs": [
+   {
+    "name": "expression",
+    "type": "string",
+    "required": true,
+    "description": "Like (1+2)^3 - sqrt(16) or 200 + 10%"
+   },
+   {
+    "name": "angles",
+    "type": "string",
+    "default": "rad",
+    "options": [
+     "rad",
+     "deg"
+    ]
+   }
+  ],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "calculator_steps",
+    "description": "Works out an expression step by step: + - * / ^ %, parentheses, sqrt, sin, cos, tan, log, ln, abs, pi and e.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "expression": {
+       "type": "string",
+       "description": "Like (1+2)^3 - sqrt(16) or 200 + 10%"
+      },
+      "angles": {
+       "type": "string",
+       "enum": [
+        "rad",
+        "deg"
+       ],
+       "default": "rad"
+      }
+     },
+     "required": [
+      "expression"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "call_contact",
+  "risk": "high",
+  "high_when": null,
+  "category": "productivity",
+  "permissions": [
+   "contacts",
+   "open.apps"
+  ],
+  "topics": [
+   "call",
+   "phone",
+   "ring",
+   "llamar",
+   "llama a",
+   "telefonear"
+  ],
+  "name_en": "Call a contact",
+  "name_es": "Llamar a un contacto",
+  "inputs": [
+   {
+    "name": "name",
+    "type": "string",
+    "required": true
+   }
+  ],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "call_contact",
+    "description": "Finds someone in your contacts and starts a call after you confirm. Risk: high (it sends, shares, calls, deletes, adds a contact or writes a tag). Say exactly what you will do and get the user's yes before calling it.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "name": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "name"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "case_convert",
+  "risk": "low",
+  "high_when": null,
+  "category": "text",
+  "permissions": [],
+  "topics": [
+   "title case",
+   "uppercase",
+   "lowercase",
+   "camelcase",
+   "snake_case",
+   "kebab",
+   "slug",
+   "mayúsculas",
+   "minúsculas",
+   "formato de título"
+  ],
+  "name_en": "Change text case",
+  "name_es": "Cambiar mayúsculas y formato",
+  "inputs": [
+   {
+    "name": "text",
+    "type": "string",
+    "required": true
+   },
+   {
+    "name": "to",
+    "type": "string",
+    "required": true,
+    "options": [
+     "title",
+     "sentence",
+     "upper",
+     "lower",
+     "camel",
+     "pascal",
+     "snake",
+     "kebab",
+     "constant",
+     "slug"
+    ]
+   }
+  ],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "case_convert",
+    "description": "Rewrites text as Title Case, sentence case, UPPER, lower, camelCase, PascalCase, snake_case, kebab-case, CONSTANT_CASE or a URL slug.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "text": {
+       "type": "string"
+      },
+      "to": {
+       "type": "string",
+       "enum": [
+        "title",
+        "sentence",
+        "upper",
+        "lower",
+        "camel",
+        "pascal",
+        "snake",
+        "kebab",
+        "constant",
+        "slug"
+       ]
+      }
+     },
+     "required": [
+      "text",
+      "to"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "cast_targets",
+  "risk": "low",
+  "high_when": null,
+  "category": "network",
+  "permissions": [
+   "local.network"
+  ],
+  "topics": [
+   "airplay",
+   "chromecast",
+   "cast",
+   "speaker",
+   "tv",
+   "sonos",
+   "altavoz",
+   "tele",
+   "enviar a la tele"
+  ],
+  "name_en": "Speakers and TVs",
+  "name_es": "Altavoces y teles",
+  "inputs": [
+   {
+    "name": "seconds",
+    "type": "integer",
+    "description": "How long to listen, 1 to 10",
+    "default": 4
+   }
+  ],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "cast_targets",
+    "description": "Finds the AirPlay, Chromecast, Sonos and Spotify Connect speakers and TVs you can play to.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "seconds": {
+       "type": "integer",
+       "description": "How long to listen, 1 to 10",
+       "default": 4
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "charge_before_you_go",
+  "risk": "medium",
+  "high_when": null,
+  "category": "productivity",
+  "permissions": [
+   "system.info",
+   "calendar",
+   "ui"
+  ],
+  "topics": [
+   "charge",
+   "charge my phone",
+   "battery before meeting",
+   "cargar",
+   "cargar el móvil",
+   "batería antes de salir"
+  ],
+  "name_en": "Charge before you go",
+  "name_es": "Carga antes de salir",
+  "inputs": [
+   {
+    "name": "hours",
+    "type": "integer",
+    "description": "How far ahead to look, in hours (1 to 48)",
+    "default": 6
+   },
+   {
+    "name": "below",
+    "type": "integer",
+    "description": "Battery level that counts as low",
+    "default": 40
+   }
+  ],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "charge_before_you_go",
+    "description": "When the battery is low and you have an event coming up, reminds you to charge before you leave.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "hours": {
+       "type": "integer",
+       "description": "How far ahead to look, in hours (1 to 48)",
+       "default": 6
+      },
+      "below": {
+       "type": "integer",
+       "description": "Battery level that counts as low",
+       "default": 40
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "clipboard_place_eta",
+  "risk": "medium",
+  "high_when": null,
+  "category": "travel",
+  "permissions": [
+   "clipboard",
+   "location"
+  ],
+  "topics": [
+   "how far",
+   "copied address",
+   "maps link",
+   "how long to get there",
+   "a cuánto está",
+   "dirección copiada",
+   "cuánto tardo"
+  ],
+  "name_en": "How far is the copied place?",
+  "name_es": "¿A cuánto está el sitio copiado?",
+  "inputs": [
+   {
+    "name": "transport",
+    "type": "string",
+    "default": "automobile"
+   }
+  ],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "clipboard_place_eta",
+    "description": "Reads a Maps link or address you copied and says how long it takes to get there by car from where you are.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "transport": {
+       "type": "string",
+       "default": "automobile"
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "clipboard_to_reminder",
+  "risk": "medium",
+  "high_when": null,
+  "category": "productivity",
+  "permissions": [
+   "clipboard",
+   "reminders"
+  ],
+  "topics": [
+   "remind me of this",
+   "save for later",
+   "clipboard reminder",
+   "recuérdame esto",
+   "guardar para luego",
+   "recordatorio del portapapeles"
+  ],
+  "name_en": "Clipboard to reminder",
+  "name_es": "Portapapeles a recordatorio",
+  "inputs": [
+   {
+    "name": "due",
+    "type": "string",
+    "description": "2027-01-15T18:00"
+   }
+  ],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "clipboard_to_reminder",
+    "description": "Turns what you copied into a reminder, with a due time if you give one, after you confirm.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "due": {
+       "type": "string",
+       "description": "2027-01-15T18:00"
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "color_convert",
+  "risk": "low",
+  "high_when": null,
+  "category": "developer",
+  "permissions": [],
+  "topics": [
+   "hex color",
+   "rgb",
+   "hsl",
+   "hsv",
+   "color code",
+   "código de color",
+   "color en hex",
+   "convertir color"
+  ],
+  "name_en": "Convert colors",
+  "name_es": "Convertir colores",
+  "inputs": [
+   {
+    "name": "color",
+    "type": "string",
+    "required": true,
+    "description": "Like #FF5125, rgb(255, 81, 37), hsl(12, 100%, 57%)"
+   }
+  ],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "color_convert",
+    "description": "Converts a color between hex, RGB, HSL and HSV.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "color": {
+       "type": "string",
+       "description": "Like #FF5125, rgb(255, 81, 37), hsl(12, 100%, 57%)"
+      }
+     },
+     "required": [
+      "color"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "commute_time",
+  "risk": "low",
+  "high_when": null,
+  "category": "travel",
+  "permissions": [
+   "location"
+  ],
+  "topics": [
+   "commute",
+   "how long to get home",
+   "to work",
+   "traffic home",
+   "cuánto tardo a casa",
+   "al trabajo",
+   "atasco",
+   "volver a casa"
+  ],
+  "name_en": "Commute time",
+  "name_es": "Tiempo al trabajo o a casa",
+  "inputs": [
+   {
+    "name": "to",
+    "type": "string",
+    "default": "home",
+    "options": [
+     "home",
+     "work"
+    ]
+   },
+   {
+    "name": "setHere",
+    "type": "string",
+    "default": "",
+    "options": [
+     "",
+     "home",
+     "work"
+    ]
+   }
+  ],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "commute_time",
+    "description": "Tells you how long it takes to get home or to work from here, by car and by public transport.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "to": {
+       "type": "string",
+       "enum": [
+        "home",
+        "work"
+       ],
+       "default": "home"
+      },
+      "setHere": {
+       "type": "string",
+       "enum": [
+        "home",
+        "work"
+       ]
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "contrast_check",
+  "risk": "low",
+  "high_when": null,
+  "category": "developer",
+  "permissions": [],
+  "topics": [
+   "contrast",
+   "accessibility",
+   "wcag",
+   "readable",
+   "contraste",
+   "accesibilidad",
+   "legible"
+  ],
+  "name_en": "Color contrast check",
+  "name_es": "Comprobar contraste de color",
+  "inputs": [
+   {
+    "name": "foreground",
+    "type": "string",
+    "required": true,
+    "description": "Text color"
+   },
+   {
+    "name": "background",
+    "type": "string",
+    "required": true,
+    "description": "Background color"
+   }
+  ],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "contrast_check",
+    "description": "Checks the contrast ratio of text on a background against WCAG 2 AA and AAA.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "foreground": {
+       "type": "string",
+       "description": "Text color"
+      },
+      "background": {
+       "type": "string",
+       "description": "Background color"
+      }
+     },
+     "required": [
+      "foreground",
+      "background"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "copy_my_address",
+  "risk": "medium",
+  "high_when": null,
+  "category": "travel",
+  "permissions": [
+   "location",
+   "clipboard"
+  ],
+  "topics": [
+   "copy my address",
+   "copy location",
+   "paste my address",
+   "send my location",
+   "copia mi dirección",
+   "copiar ubicación",
+   "pegar mi dirección",
+   "mi ubicación"
+  ],
+  "name_en": "Copy my address",
+  "name_es": "Copiar mi dirección",
+  "inputs": [],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "copy_my_address",
+    "description": "Copies the address you're at, to paste in a message or a ride app.",
+    "parameters": {
+     "type": "object",
+     "properties": {}
+    }
+   }
+  }
+ },
+ {
+  "id": "currency_convert",
+  "risk": "low",
+  "high_when": null,
+  "category": "units",
+  "permissions": [
+   "network"
+  ],
+  "topics": [
+   "exchange rate",
+   "currency",
+   "in euros",
+   "in dollars",
+   "how many dollars",
+   "tipo de cambio",
+   "moneda",
+   "en euros",
+   "en dólares",
+   "en pesos",
+   "divisa"
+  ],
+  "name_en": "Convert currency",
+  "name_es": "Convertir moneda",
+  "inputs": [
+   {
+    "name": "amount",
+    "type": "number",
+    "default": 1
+   },
+   {
+    "name": "from",
+    "type": "string",
+    "required": true,
+    "description": "Currency code like USD, or a name like dollars"
+   },
+   {
+    "name": "to",
+    "type": "string",
+    "required": true,
+    "description": "One code or several, comma separated"
+   }
+  ],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "currency_convert",
+    "description": "Converts money between currencies at today's European Central Bank rates.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "amount": {
+       "type": "number",
+       "default": 1
+      },
+      "from": {
+       "type": "string",
+       "description": "Currency code like USD, or a name like dollars"
+      },
+      "to": {
+       "type": "string",
+       "description": "One code or several, comma separated"
+      }
+     },
+     "required": [
+      "from",
+      "to"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "date_diff",
+  "risk": "low",
+  "high_when": null,
+  "category": "time",
+  "permissions": [],
+  "topics": [
+   "days until",
+   "days between",
+   "how many days",
+   "weeks until",
+   "business days",
+   "cuántos días",
+   "días hasta",
+   "días entre",
+   "días hábiles",
+   "semanas hasta"
+  ],
+  "name_en": "Days between dates",
+  "name_es": "Días entre fechas",
+  "inputs": [
+   {
+    "name": "from",
+    "type": "string",
+    "required": true,
+    "description": "A date like 2026-12-04, or today"
+   },
+   {
+    "name": "to",
+    "type": "string",
+    "description": "Second date"
+   },
+   {
+    "name": "add_days",
+    "type": "number",
+    "description": "Days to add to from instead"
+   }
+  ],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "date_diff",
+    "description": "Counts the days, weeks and working days between two dates, or adds days to a date.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "from": {
+       "type": "string",
+       "description": "A date like 2026-12-04, or today"
+      },
+      "to": {
+       "type": "string",
+       "description": "Second date"
+      },
+      "add_days": {
+       "type": "number",
+       "description": "Days to add to from instead"
+      }
+     },
+     "required": [
+      "from"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "device_status",
+  "risk": "low",
+  "high_when": null,
+  "category": "system",
+  "permissions": [
+   "system.info"
+  ],
+  "topics": [
+   "iphone status",
+   "phone status",
+   "how is my phone",
+   "estado del iphone",
+   "estado del móvil",
+   "cómo está mi móvil"
+  ],
+  "name_en": "iPhone status",
+  "name_es": "Estado del iPhone",
+  "inputs": [],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "device_status",
+    "description": "Battery, storage, network and temperature of your iPhone in one look.",
+    "parameters": {
+     "type": "object",
+     "properties": {}
+    }
+   }
+  }
+ },
+ {
+  "id": "elevation_here",
+  "risk": "low",
+  "high_when": null,
+  "category": "travel",
+  "permissions": [
+   "motion",
+   "location"
+  ],
+  "topics": [
+   "altitude",
+   "elevation",
+   "how high",
+   "air pressure",
+   "altitud",
+   "a qué altura",
+   "presión atmosférica",
+   "metros sobre el mar"
+  ],
+  "name_en": "Altitude here",
+  "name_es": "Altitud aquí",
+  "inputs": [],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "elevation_here",
+    "description": "Tells your altitude above sea level and the air pressure, from GPS and the barometer.",
+    "parameters": {
+     "type": "object",
+     "properties": {}
+    }
+   }
+  }
+ },
+ {
+  "id": "find_printer",
+  "risk": "low",
+  "high_when": null,
+  "category": "network",
+  "permissions": [
+   "local.network"
+  ],
+  "topics": [
+   "printer",
+   "print",
+   "airprint",
+   "scanner",
+   "impresora",
+   "imprimir",
+   "escáner"
+  ],
+  "name_en": "Find a printer",
+  "name_es": "Buscar impresora",
+  "inputs": [
+   {
+    "name": "seconds",
+    "type": "integer",
+    "description": "How long to listen, 1 to 10",
+    "default": 4
+   }
+  ],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "find_printer",
+    "description": "Finds AirPrint printers and scanners on your Wi-Fi.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "seconds": {
+       "type": "integer",
+       "description": "How long to listen, 1 to 10",
+       "default": 4
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "flashlight",
+  "risk": "medium",
+  "high_when": null,
+  "category": "home",
+  "permissions": [
+   "ui"
+  ],
+  "topics": [
+   "flashlight",
+   "torch",
+   "light",
+   "linterna",
+   "luz",
+   "enciende la linterna"
+  ],
+  "name_en": "Flashlight",
+  "name_es": "Linterna",
+  "inputs": [
+   {
+    "name": "on",
+    "type": "boolean",
+    "description": "On or off",
+    "default": true
+   },
+   {
+    "name": "level",
+    "type": "number",
+    "description": "Brightness, 0.1 to 1",
+    "default": 1
+   }
+  ],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "flashlight",
+    "description": "Turns the iPhone's flashlight on or off, at the brightness you want.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "on": {
+       "type": "boolean",
+       "description": "On or off",
+       "default": true
+      },
+      "level": {
+       "type": "number",
+       "description": "Brightness, 0.1 to 1",
+       "default": 1
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "floors_climbed",
+  "risk": "low",
+  "high_when": null,
+  "category": "health",
+  "permissions": [
+   "motion"
+  ],
+  "topics": [
+   "floors",
+   "stairs",
+   "climbed",
+   "pisos",
+   "escaleras",
+   "subido"
+  ],
+  "name_en": "Floors climbed",
+  "name_es": "Pisos subidos",
+  "inputs": [],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "floors_climbed",
+    "description": "How many floors you've climbed and gone down today, from the barometer.",
+    "parameters": {
+     "type": "object",
+     "properties": {}
+    }
+   }
+  }
+ },
+ {
+  "id": "focus_timer",
+  "risk": "medium",
+  "high_when": null,
+  "category": "time",
+  "permissions": [
+   "ui"
+  ],
+  "topics": [
+   "focus",
+   "pomodoro",
+   "focus timer",
+   "concentración",
+   "pomodoro",
+   "temporizador de concentración"
+  ],
+  "name_en": "Focus timer",
+  "name_es": "Temporizador de concentración",
+  "inputs": [
+   {
+    "name": "minutes",
+    "type": "integer",
+    "description": "Focus minutes, 1 to 180",
+    "default": 25
+   },
+   {
+    "name": "breakMinutes",
+    "type": "integer",
+    "description": "Break minutes",
+    "default": 5
+   }
+  ],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "focus_timer",
+    "description": "Starts a focus session (25 minutes by default) and taps you with a notification when it's time for a break.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "minutes": {
+       "type": "integer",
+       "description": "Focus minutes, 1 to 180",
+       "default": 25
+      },
+      "breakMinutes": {
+       "type": "integer",
+       "description": "Break minutes",
+       "default": 5
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "home_servers",
+  "risk": "low",
+  "high_when": null,
+  "category": "network",
+  "permissions": [
+   "local.network"
+  ],
+  "topics": [
+   "nas",
+   "server",
+   "ssh",
+   "raspberry pi",
+   "file share",
+   "router",
+   "servidor",
+   "carpeta compartida"
+  ],
+  "name_en": "Computers and servers",
+  "name_es": "Ordenadores y servidores",
+  "inputs": [
+   {
+    "name": "seconds",
+    "type": "integer",
+    "description": "How long to listen, 1 to 10",
+    "default": 4
+   }
+  ],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "home_servers",
+    "description": "Finds file shares, SSH servers and web pages on your Wi-Fi, like a NAS, a Raspberry Pi or the router.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "seconds": {
+       "type": "integer",
+       "description": "How long to listen, 1 to 10",
+       "default": 4
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "iphone_battery_tips",
+  "risk": "low",
+  "high_when": null,
+  "category": "system",
+  "permissions": [
+   "system.info"
+  ],
+  "topics": [
+   "battery",
+   "battery life",
+   "low battery",
+   "low power mode",
+   "batería",
+   "poca batería",
+   "modo de bajo consumo",
+   "dura la batería"
+  ],
+  "name_en": "iPhone battery tips",
+  "name_es": "Consejos de batería del iPhone",
+  "inputs": [],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "iphone_battery_tips",
+    "description": "Checks the iPhone's charge, Low Power Mode, heat and network, and says what will make the battery last.",
+    "parameters": {
+     "type": "object",
+     "properties": {}
+    }
+   }
+  }
+ },
+ {
+  "id": "iphone_storage_check",
+  "risk": "low",
+  "high_when": null,
+  "category": "system",
+  "permissions": [],
+  "topics": [
+   "storage",
+   "iphone full",
+   "free up space",
+   "almacenamiento",
+   "iphone lleno",
+   "liberar espacio"
+  ],
+  "name_en": "iPhone storage check",
+  "name_es": "Revisar almacenamiento del iPhone",
+  "inputs": [
+   {
+    "name": "minimumGB",
+    "type": "number",
+    "description": "Free space below which it warns",
+    "default": 10
+   }
+  ],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "iphone_storage_check",
+    "description": "Says how much space your iPhone has left and where to free some up.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "minimumGB": {
+       "type": "number",
+       "description": "Free space below which it warns",
+       "default": 10
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "json_format",
+  "risk": "low",
+  "high_when": null,
+  "category": "developer",
+  "permissions": [],
+  "topics": [
+   "json",
+   "pretty print",
+   "minify",
+   "validate json",
+   "formatear json",
+   "json válido"
+  ],
+  "name_en": "Format JSON",
+  "name_es": "Formatear JSON",
+  "inputs": [
+   {
+    "name": "text",
+    "type": "string",
+    "required": true
+   },
+   {
+    "name": "mode",
+    "type": "string",
+    "default": "pretty",
+    "options": [
+     "pretty",
+     "minify",
+     "validate"
+    ]
+   },
+   {
+    "name": "indent",
+    "type": "integer",
+    "default": 2
+   }
+  ],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "json_format",
+    "description": "Pretty prints, minifies or validates JSON, saying the line and column of any error.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "text": {
+       "type": "string"
+      },
+      "mode": {
+       "type": "string",
+       "enum": [
+        "pretty",
+        "minify",
+        "validate"
+       ],
+       "default": "pretty"
+      },
+      "indent": {
+       "type": "integer",
+       "default": 2
+      }
+     },
+     "required": [
+      "text"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "leave_by_alert",
+  "risk": "medium",
+  "high_when": null,
+  "category": "travel",
+  "permissions": [
+   "location",
+   "ui"
+  ],
+  "topics": [
+   "when should I leave",
+   "leave by",
+   "get there by",
+   "arrive at",
+   "cuándo salgo",
+   "a qué hora salir",
+   "llegar a las",
+   "llegar a tiempo"
+  ],
+  "name_en": "Leave-by alert",
+  "name_es": "Aviso de salida",
+  "inputs": [
+   {
+    "name": "place",
+    "type": "string",
+    "required": true
+   },
+   {
+    "name": "arriveBy",
+    "type": "string",
+    "default": "",
+    "description": "HH:MM today, or ISO date"
+   },
+   {
+    "name": "inMinutes",
+    "type": "integer",
+    "description": "Arrive in this many minutes instead"
+   },
+   {
+    "name": "transport",
+    "type": "string",
+    "default": "automobile",
+    "options": [
+     "automobile",
+     "transit",
+     "walking"
+    ]
+   },
+   {
+    "name": "buffer",
+    "type": "integer",
+    "default": 10
+   }
+  ],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "leave_by_alert",
+    "description": "Works out when to leave to arrive on time, with traffic, and sends a time-sensitive alert then.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "place": {
+       "type": "string"
+      },
+      "arriveBy": {
+       "type": "string",
+       "description": "HH:MM today, or ISO date"
+      },
+      "inMinutes": {
+       "type": "integer",
+       "description": "Arrive in this many minutes instead"
+      },
+      "transport": {
+       "type": "string",
+       "enum": [
+        "automobile",
+        "transit",
+        "walking"
+       ],
+       "default": "automobile"
+      },
+      "buffer": {
+       "type": "integer",
+       "default": 10
+      }
+     },
+     "required": [
+      "place"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "loan_calculator",
+  "risk": "low",
+  "high_when": null,
+  "category": "math",
+  "permissions": [],
+  "topics": [
+   "loan",
+   "mortgage",
+   "monthly payment",
+   "interest rate",
+   "amortization",
+   "préstamo",
+   "hipoteca",
+   "cuota mensual",
+   "tasa de interés",
+   "amortización"
+  ],
+  "name_en": "Loan and mortgage calculator",
+  "name_es": "Calculadora de préstamos e hipotecas",
+  "inputs": [
+   {
+    "name": "principal",
+    "type": "number",
+    "required": true,
+    "description": "Amount borrowed"
+   },
+   {
+    "name": "annual_rate",
+    "type": "number",
+    "required": true,
+    "description": "Yearly interest rate in percent"
+   },
+   {
+    "name": "years",
+    "type": "number",
+    "required": true
+   },
+   {
+    "name": "rows",
+    "type": "integer",
+    "description": "Months of the schedule to show",
+    "default": 3
+   }
+  ],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "loan_calculator",
+    "description": "Works out the monthly payment, the total interest and the first months of the schedule for a loan or mortgage.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "principal": {
+       "type": "number",
+       "description": "Amount borrowed"
+      },
+      "annual_rate": {
+       "type": "number",
+       "description": "Yearly interest rate in percent"
+      },
+      "years": {
+       "type": "number"
+      },
+      "rows": {
+       "type": "integer",
+       "description": "Months of the schedule to show",
+       "default": 3
+      }
+     },
+     "required": [
+      "principal",
+      "annual_rate",
+      "years"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "low_power_shortcut",
+  "risk": "medium",
+  "high_when": null,
+  "category": "system",
+  "permissions": [
+   "system.info",
+   "shortcuts"
+  ],
+  "topics": [
+   "low power mode",
+   "save battery",
+   "battery saver",
+   "modo de bajo consumo",
+   "ahorrar batería",
+   "ahorro de batería"
+  ],
+  "name_en": "Low Power Mode shortcut",
+  "name_es": "Atajo de bajo consumo",
+  "inputs": [
+   {
+    "name": "shortcut",
+    "type": "string",
+    "description": "The name of your shortcut that sets Low Power Mode",
+    "default": "Low Power Mode"
+   },
+   {
+    "name": "turn",
+    "type": "string",
+    "description": "on or off",
+    "default": "on",
+    "options": [
+     "on",
+     "off"
+    ]
+   }
+  ],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "low_power_shortcut",
+    "description": "Runs your own shortcut that turns Low Power Mode on or off, since iOS doesn't let apps change it.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "shortcut": {
+       "type": "string",
+       "description": "The name of your shortcut that sets Low Power Mode",
+       "default": "Low Power Mode"
+      },
+      "turn": {
+       "type": "string",
+       "description": "on or off",
+       "enum": [
+        "on",
+        "off"
+       ],
+       "default": "on"
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "markdown_table",
+  "risk": "low",
+  "high_when": null,
+  "category": "text",
+  "permissions": [],
+  "topics": [
+   "markdown table",
+   "csv",
+   "table",
+   "tabla markdown",
+   "convertir csv",
+   "tabla"
+  ],
+  "name_en": "CSV to Markdown table",
+  "name_es": "CSV a tabla Markdown",
+  "inputs": [
+   {
+    "name": "text",
+    "type": "string",
+    "required": true
+   },
+   {
+    "name": "header",
+    "type": "boolean",
+    "default": true
+   }
+  ],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "markdown_table",
+    "description": "Turns CSV or tab separated text into a Markdown table, quotes and all.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "text": {
+       "type": "string"
+      },
+      "header": {
+       "type": "boolean",
+       "default": true
+      }
+     },
+     "required": [
+      "text"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "meet_halfway",
+  "risk": "low",
+  "high_when": null,
+  "category": "travel",
+  "permissions": [
+   "location"
+  ],
+  "topics": [
+   "meet halfway",
+   "meet in the middle",
+   "halfway between",
+   "midpoint",
+   "a medio camino",
+   "quedar en medio",
+   "punto intermedio",
+   "entre los dos"
+  ],
+  "name_en": "Meet halfway",
+  "name_es": "Quedar a medio camino",
+  "inputs": [
+   {
+    "name": "place",
+    "type": "string",
+    "required": true
+   },
+   {
+    "name": "what",
+    "type": "string",
+    "default": "coffee"
+   }
+  ],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "meet_halfway",
+    "description": "Finds a café or other spot halfway between you and a place, so both of you travel the same.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "place": {
+       "type": "string"
+      },
+      "what": {
+       "type": "string",
+       "default": "coffee"
+      }
+     },
+     "required": [
+      "place"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "meeting_checkin",
+  "risk": "medium",
+  "high_when": null,
+  "category": "productivity",
+  "permissions": [
+   "calendar",
+   "location",
+   "ui"
+  ],
+  "topics": [
+   "next meeting",
+   "meeting location",
+   "get to my meeting",
+   "check in",
+   "próxima reunión",
+   "dónde es la reunión",
+   "llegar a la reunión",
+   "cita"
+  ],
+  "name_en": "Meeting check-in",
+  "name_es": "Llegada a la reunión",
+  "inputs": [
+   {
+    "name": "hours",
+    "type": "integer",
+    "default": 36
+   }
+  ],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "meeting_checkin",
+    "description": "Finds your next meeting with a place, tells you when to leave, and checks you in when you arrive.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "hours": {
+       "type": "integer",
+       "default": 36
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "move_reminder",
+  "risk": "medium",
+  "high_when": null,
+  "category": "health",
+  "permissions": [
+   "motion",
+   "ui"
+  ],
+  "topics": [
+   "move",
+   "walk reminder",
+   "sitting too long",
+   "get up",
+   "moverme",
+   "recordatorio para andar",
+   "mucho rato sentado"
+  ],
+  "name_en": "Move reminder",
+  "name_es": "Recordatorio para moverte",
+  "inputs": [
+   {
+    "name": "goal",
+    "type": "integer",
+    "description": "Daily step goal",
+    "default": 8000
+   },
+   {
+    "name": "minutes",
+    "type": "integer",
+    "description": "Minutes from now for the nudge",
+    "default": 30
+   }
+  ],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "move_reminder",
+    "description": "If you're behind on steps for this time of day, schedules a nudge to take a short walk.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "goal": {
+       "type": "integer",
+       "description": "Daily step goal",
+       "default": 8000
+      },
+      "minutes": {
+       "type": "integer",
+       "description": "Minutes from now for the nudge",
+       "default": 30
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "nearby_devices",
+  "risk": "low",
+  "high_when": null,
+  "category": "network",
+  "permissions": [
+   "local.network"
+  ],
+  "topics": [
+   "devices on my wifi",
+   "what's on my network",
+   "nearby devices",
+   "dispositivos en mi wifi",
+   "qué hay en mi red",
+   "dispositivos cercanos"
+  ],
+  "name_en": "Devices on this Wi-Fi",
+  "name_es": "Dispositivos en este wifi",
+  "inputs": [
+   {
+    "name": "seconds",
+    "type": "integer",
+    "description": "How long to listen, 1 to 10",
+    "default": 4
+   }
+  ],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "nearby_devices",
+    "description": "Lists the printers, speakers, TVs, hubs and computers that announce themselves on the Wi-Fi you're on.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "seconds": {
+       "type": "integer",
+       "description": "How long to listen, 1 to 10",
+       "default": 4
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "nearby_finder",
+  "risk": "low",
+  "high_when": null,
+  "category": "travel",
+  "permissions": [
+   "location"
+  ],
+  "topics": [
+   "near me",
+   "nearby",
+   "closest",
+   "find a pharmacy",
+   "find a cafe",
+   "cerca de mí",
+   "cerca",
+   "el más cercano",
+   "busca una farmacia"
+  ],
+  "name_en": "Find nearby",
+  "name_es": "Buscar cerca",
+  "inputs": [
+   {
+    "name": "query",
+    "type": "string",
+    "required": true
+   },
+   {
+    "name": "limit",
+    "type": "integer",
+    "default": 5
+   }
+  ],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "nearby_finder",
+    "description": "Finds places of a kind near you, like a pharmacy, a café or a charger, with how long to walk.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "query": {
+       "type": "string"
+      },
+      "limit": {
+       "type": "integer",
+       "default": 5
+      }
+     },
+     "required": [
+      "query"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "network_check_iphone",
+  "risk": "low",
+  "high_when": null,
+  "category": "network",
+  "permissions": [
+   "system.info"
+  ],
+  "topics": [
+   "no internet",
+   "wifi",
+   "cellular",
+   "low data mode",
+   "sin internet",
+   "datos móviles",
+   "modo de datos reducidos"
+  ],
+  "name_en": "iPhone network check",
+  "name_es": "Revisar la red del iPhone",
+  "inputs": [],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "network_check_iphone",
+    "description": "Says whether you're on Wi-Fi or cellular, whether Low Data Mode is on, and what to try when it's offline.",
+    "parameters": {
+     "type": "object",
+     "properties": {}
+    }
+   }
+  }
+ },
+ {
+  "id": "nfc_read_tag",
+  "risk": "low",
+  "high_when": null,
+  "category": "productivity",
+  "permissions": [
+   "nfc"
+  ],
+  "topics": [
+   "nfc",
+   "nfc tag",
+   "read tag",
+   "etiqueta nfc",
+   "leer etiqueta",
+   "tag nfc"
+  ],
+  "name_en": "Read an NFC tag",
+  "name_es": "Leer una etiqueta NFC",
+  "inputs": [],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "nfc_read_tag",
+    "description": "Reads an NFC tag you hold to your iPhone and says what's on it.",
+    "parameters": {
+     "type": "object",
+     "properties": {}
+    }
+   }
+  }
+ },
+ {
+  "id": "nfc_tag_action",
+  "risk": "medium",
+  "high_when": null,
+  "category": "productivity",
+  "permissions": [
+   "nfc",
+   "open.apps"
+  ],
+  "topics": [
+   "tap tag",
+   "nfc action",
+   "run tag",
+   "etiqueta nfc",
+   "acción nfc",
+   "ejecutar etiqueta"
+  ],
+  "name_en": "Run an NFC tag",
+  "name_es": "Ejecutar una etiqueta NFC",
+  "inputs": [
+   {
+    "name": "label",
+    "type": "string",
+    "description": "To assign: the tag's text label"
+   },
+   {
+    "name": "action",
+    "type": "string",
+    "description": "To assign: the link or shortcuts:// action for that label"
+   }
+  ],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "nfc_tag_action",
+    "description": "Reads an NFC tag and does what it's set up for: a shortcut, a link or an action you assigned to its label.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "label": {
+       "type": "string",
+       "description": "To assign: the tag's text label"
+      },
+      "action": {
+       "type": "string",
+       "description": "To assign: the link or shortcuts:// action for that label"
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "nfc_tag_setup",
+  "risk": "high",
+  "high_when": null,
+  "category": "productivity",
+  "permissions": [
+   "nfc.write"
+  ],
+  "topics": [
+   "write nfc",
+   "nfc tag",
+   "nfc automation",
+   "program tag",
+   "escribir nfc",
+   "etiqueta nfc",
+   "automatización nfc"
+  ],
+  "name_en": "Set up an NFC tag",
+  "name_es": "Configurar una etiqueta NFC",
+  "inputs": [
+   {
+    "name": "action",
+    "type": "string",
+    "description": "What the tag does: a link, shortcut or tool",
+    "default": "shortcut",
+    "options": [
+     "link",
+     "shortcut",
+     "tool"
+    ]
+   },
+   {
+    "name": "value",
+    "type": "string",
+    "required": true,
+    "description": "The https link, the shortcut's name or the Duo tool id"
+   },
+   {
+    "name": "label",
+    "type": "string",
+    "description": "A short name written as text on the tag, like desk or car"
+   }
+  ],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "nfc_tag_setup",
+    "description": "Writes a link, a shortcut or a Duo tool onto an NFC tag, so tapping it does that. Asks for Face ID first. Risk: high (it sends, shares, calls, deletes, adds a contact or writes a tag). Say exactly what you will do and get the user's yes before calling it.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "action": {
+       "type": "string",
+       "description": "What the tag does: a link, shortcut or tool",
+       "enum": [
+        "link",
+        "shortcut",
+        "tool"
+       ],
+       "default": "shortcut"
+      },
+      "value": {
+       "type": "string",
+       "description": "The https link, the shortcut's name or the Duo tool id"
+      },
+      "label": {
+       "type": "string",
+       "description": "A short name written as text on the tag, like desk or car"
+      }
+     },
+     "required": [
+      "value"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "number_to_words",
+  "risk": "low",
+  "high_when": null,
+  "category": "text",
+  "permissions": [],
+  "topics": [
+   "in words",
+   "spell out",
+   "write out the number",
+   "en letras",
+   "escribir el número",
+   "con letras"
+  ],
+  "name_en": "Number in words",
+  "name_es": "Número en letras",
+  "inputs": [
+   {
+    "name": "number",
+    "type": "number",
+    "required": true
+   },
+   {
+    "name": "language",
+    "type": "string",
+    "default": "",
+    "options": [
+     "",
+     "en",
+     "es"
+    ]
+   }
+  ],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "number_to_words",
+    "description": "Writes a number out in words in English or Spanish, as for a check or a contract.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "number": {
+       "type": "number"
+      },
+      "language": {
+       "type": "string",
+       "enum": [
+        "en",
+        "es"
+       ]
+      }
+     },
+     "required": [
+      "number"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "open_deep_link",
+  "risk": "medium",
+  "high_when": null,
+  "category": "productivity",
+  "permissions": [
+   "open.apps"
+  ],
+  "topics": [
+   "open link",
+   "open app",
+   "deep link",
+   "open in maps",
+   "abrir enlace",
+   "abrir app",
+   "abrir en mapas"
+  ],
+  "name_en": "Open a link or app",
+  "name_es": "Abrir un enlace o una app",
+  "inputs": [
+   {
+    "name": "url",
+    "type": "string",
+    "required": true
+   }
+  ],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "open_deep_link",
+    "description": "Opens a web link, Maps, Spotify or another app's link; calls and messages are asked first.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "url": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "url"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "open_in_maps",
+  "risk": "medium",
+  "high_when": null,
+  "category": "travel",
+  "permissions": [
+   "location",
+   "open.apps"
+  ],
+  "topics": [
+   "open in maps",
+   "directions to",
+   "navigate to",
+   "take me to",
+   "abrir en mapas",
+   "cómo llego a",
+   "llévame a",
+   "ruta a"
+  ],
+  "name_en": "Open in Maps",
+  "name_es": "Abrir en Mapas",
+  "inputs": [
+   {
+    "name": "place",
+    "type": "string",
+    "required": true
+   },
+   {
+    "name": "app",
+    "type": "string",
+    "default": "apple",
+    "options": [
+     "apple",
+     "google",
+     "waze"
+    ]
+   }
+  ],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "open_in_maps",
+    "description": "Opens a place in Apple Maps, Google Maps or Waze, ready for directions.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "place": {
+       "type": "string"
+      },
+      "app": {
+       "type": "string",
+       "enum": [
+        "apple",
+        "google",
+        "waze"
+       ],
+       "default": "apple"
+      }
+     },
+     "required": [
+      "place"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "park_here",
+  "risk": "medium",
+  "high_when": null,
+  "category": "travel",
+  "permissions": [
+   "location"
+  ],
+  "topics": [
+   "parked",
+   "park here",
+   "where I parked",
+   "parking",
+   "aparqué",
+   "he aparcado",
+   "aparcamiento",
+   "dónde dejé el coche"
+  ],
+  "name_en": "Remember where I parked",
+  "name_es": "Recordar dónde aparqué",
+  "inputs": [
+   {
+    "name": "note",
+    "type": "string",
+    "default": ""
+   },
+   {
+    "name": "level",
+    "type": "string",
+    "default": ""
+   }
+  ],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "park_here",
+    "description": "Saves where your car is now, with a note or level, and reminds you when you're back near it.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "note": {
+       "type": "string"
+      },
+      "level": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "passphrase_generator",
+  "risk": "low",
+  "high_when": null,
+  "category": "privacy",
+  "permissions": [],
+  "topics": [
+   "passphrase",
+   "memorable password",
+   "diceware",
+   "frase de contraseña",
+   "contraseña fácil de recordar"
+  ],
+  "name_en": "Passphrase generator",
+  "name_es": "Generador de frases de contraseña",
+  "inputs": [
+   {
+    "name": "words",
+    "type": "integer",
+    "default": 5
+   },
+   {
+    "name": "separator",
+    "type": "string",
+    "default": "-"
+   },
+   {
+    "name": "capitalize",
+    "type": "boolean",
+    "default": false
+   },
+   {
+    "name": "add_number",
+    "type": "boolean",
+    "default": false
+   }
+  ],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "passphrase_generator",
+    "description": "Makes an easy to type passphrase of random common words, 9 bits of entropy per word.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "words": {
+       "type": "integer",
+       "default": 5
+      },
+      "separator": {
+       "type": "string",
+       "default": "-"
+      },
+      "capitalize": {
+       "type": "boolean",
+       "default": false
+      },
+      "add_number": {
+       "type": "boolean",
+       "default": false
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "password_generator",
+  "risk": "low",
+  "high_when": null,
+  "category": "privacy",
+  "permissions": [],
+  "topics": [
+   "password",
+   "strong password",
+   "generate a password",
+   "contraseña",
+   "clave segura",
+   "genera una contraseña"
+  ],
+  "name_en": "Password generator",
+  "name_es": "Generador de contraseñas",
+  "inputs": [
+   {
+    "name": "length",
+    "type": "integer",
+    "default": 20
+   },
+   {
+    "name": "uppercase",
+    "type": "boolean",
+    "default": true
+   },
+   {
+    "name": "digits",
+    "type": "boolean",
+    "default": true
+   },
+   {
+    "name": "symbols",
+    "type": "boolean",
+    "default": true
+   },
+   {
+    "name": "avoid_similar",
+    "type": "boolean",
+    "description": "Leave out I l 1 O 0 o",
+    "default": true
+   }
+  ],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "password_generator",
+    "description": "Makes a strong random password from the Mac's secure random generator, with the characters you choose.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "length": {
+       "type": "integer",
+       "default": 20
+      },
+      "uppercase": {
+       "type": "boolean",
+       "default": true
+      },
+      "digits": {
+       "type": "boolean",
+       "default": true
+      },
+      "symbols": {
+       "type": "boolean",
+       "default": true
+      },
+      "avoid_similar": {
+       "type": "boolean",
+       "description": "Leave out I l 1 O 0 o",
+       "default": true
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "percentage_calc",
+  "risk": "low",
+  "high_when": null,
+  "category": "math",
+  "permissions": [],
+  "topics": [
+   "percent",
+   "percentage",
+   "% of",
+   "percent change",
+   "discount",
+   "porcentaje",
+   "por ciento",
+   "descuento",
+   "cuánto subió"
+  ],
+  "name_en": "Percentages",
+  "name_es": "Porcentajes",
+  "inputs": [
+   {
+    "name": "mode",
+    "type": "string",
+    "required": true,
+    "description": "of: a% of b; change: from a to b; what: a is what % of b",
+    "options": [
+     "of",
+     "change",
+     "what"
+    ]
+   },
+   {
+    "name": "a",
+    "type": "number",
+    "required": true
+   },
+   {
+    "name": "b",
+    "type": "number",
+    "required": true
+   }
+  ],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "percentage_calc",
+    "description": "Works out x% of a number, the percent change from one number to another, or what percent one number is of another.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "mode": {
+       "type": "string",
+       "description": "of: a% of b; change: from a to b; what: a is what % of b",
+       "enum": [
+        "of",
+        "change",
+        "what"
+       ]
+      },
+      "a": {
+       "type": "number"
+      },
+      "b": {
+       "type": "number"
+      }
+     },
+     "required": [
+      "mode",
+      "a",
+      "b"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "photo_qr_read",
+  "risk": "low",
+  "high_when": null,
+  "category": "productivity",
+  "permissions": [
+   "photos.pick",
+   "files.read"
+  ],
+  "topics": [
+   "qr in photo",
+   "qr screenshot",
+   "read qr from image",
+   "qr de una foto",
+   "qr de la captura",
+   "leer qr de imagen"
+  ],
+  "name_en": "Code in a photo",
+  "name_es": "Código de una foto",
+  "inputs": [],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "photo_qr_read",
+    "description": "Finds QR codes and barcodes in a photo or screenshot you pick and says what they are.",
+    "parameters": {
+     "type": "object",
+     "properties": {}
+    }
+   }
+  }
+ },
+ {
+  "id": "photo_text_extract",
+  "risk": "medium",
+  "high_when": null,
+  "category": "text",
+  "permissions": [
+   "photos.pick",
+   "files.read",
+   "clipboard"
+  ],
+  "topics": [
+   "text from photo",
+   "photo text",
+   "extract text",
+   "screenshot text",
+   "texto de una foto",
+   "sacar texto",
+   "texto de la captura"
+  ],
+  "name_en": "Text from a photo",
+  "name_es": "Texto de una foto",
+  "inputs": [
+   {
+    "name": "copy",
+    "type": "boolean",
+    "default": true
+   }
+  ],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "photo_text_extract",
+    "description": "Reads the text in a photo you pick and copies it to the clipboard.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "copy": {
+       "type": "boolean",
+       "default": true
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "place_reminders",
+  "risk": "low",
+  "high_when": "remove",
+  "category": "productivity",
+  "permissions": [
+   "location"
+  ],
+  "topics": [
+   "place reminders",
+   "location reminders",
+   "remove reminder",
+   "geofence",
+   "recordatorios de lugar",
+   "quitar recordatorio",
+   "avisos por ubicación",
+   "recordatorios por sitio"
+  ],
+  "name_en": "Place reminders",
+  "name_es": "Recordatorios de lugar",
+  "inputs": [
+   {
+    "name": "remove",
+    "type": "string",
+    "default": "",
+    "description": "Id of the one to remove"
+   }
+  ],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "place_reminders",
+    "description": "Lists the reminders tied to places and removes one after Face ID. Removing or cancelling one is high risk: confirm with the user first.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "remove": {
+       "type": "string",
+       "description": "Id of the one to remove"
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "qr_scan",
+  "risk": "medium",
+  "high_when": null,
+  "category": "productivity",
+  "permissions": [
+   "camera",
+   "open.apps"
+  ],
+  "topics": [
+   "qr",
+   "qr code",
+   "barcode",
+   "scan code",
+   "código qr",
+   "código de barras",
+   "escanear código"
+  ],
+  "name_en": "Scan a QR code",
+  "name_es": "Escanear un código QR",
+  "inputs": [
+   {
+    "name": "open",
+    "type": "boolean",
+    "default": false,
+    "description": "Open it when it's a web link"
+   }
+  ],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "qr_scan",
+    "description": "Scans a QR code or barcode and says what it is (a link, a Wi-Fi network, a contact, a place), and opens a link if you ask.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "open": {
+       "type": "boolean",
+       "description": "Open it when it's a web link",
+       "default": false
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "random_pick",
+  "risk": "low",
+  "high_when": null,
+  "category": "productivity",
+  "permissions": [],
+  "topics": [
+   "flip a coin",
+   "roll a die",
+   "roll dice",
+   "pick one",
+   "random number",
+   "draw lots",
+   "cara o cruz",
+   "tira un dado",
+   "lanza una moneda",
+   "elige uno",
+   "número al azar",
+   "sorteo"
+  ],
+  "name_en": "Coin, dice and random picks",
+  "name_es": "Moneda, dados y sorteos",
+  "inputs": [
+   {
+    "name": "mode",
+    "type": "string",
+    "default": "coin",
+    "options": [
+     "coin",
+     "dice",
+     "pick",
+     "number"
+    ]
+   },
+   {
+    "name": "dice",
+    "type": "string",
+    "default": "1d6"
+   },
+   {
+    "name": "items",
+    "type": "string",
+    "description": "Choices separated by commas or new lines"
+   },
+   {
+    "name": "count",
+    "type": "integer",
+    "default": 1
+   },
+   {
+    "name": "min",
+    "type": "number",
+    "default": 1
+   },
+   {
+    "name": "max",
+    "type": "number",
+    "default": 100
+   }
+  ],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "random_pick",
+    "description": "Flips a coin, rolls dice like 2d6, picks from a list or a number in a range, fairly.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "mode": {
+       "type": "string",
+       "enum": [
+        "coin",
+        "dice",
+        "pick",
+        "number"
+       ],
+       "default": "coin"
+      },
+      "dice": {
+       "type": "string",
+       "default": "1d6"
+      },
+      "items": {
+       "type": "string",
+       "description": "Choices separated by commas or new lines"
+      },
+      "count": {
+       "type": "integer",
+       "default": 1
+      },
+      "min": {
+       "type": "number",
+       "default": 1
+      },
+      "max": {
+       "type": "number",
+       "default": 100
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "read_aloud",
+  "risk": "medium",
+  "high_when": null,
+  "category": "productivity",
+  "permissions": [
+   "ui",
+   "clipboard"
+  ],
+  "topics": [
+   "read aloud",
+   "read this to me",
+   "speak",
+   "text to speech",
+   "léelo en voz alta",
+   "lee esto",
+   "leer en voz alta"
+  ],
+  "name_en": "Read aloud",
+  "name_es": "Leer en voz alta",
+  "inputs": [
+   {
+    "name": "text",
+    "type": "string",
+    "description": "What to read; the clipboard when empty"
+   },
+   {
+    "name": "language",
+    "type": "string",
+    "description": "Voice language, like en-US or es-ES"
+   }
+  ],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "read_aloud",
+    "description": "Reads text out loud, or what you copied when you don't give any.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "text": {
+       "type": "string",
+       "description": "What to read; the clipboard when empty"
+      },
+      "language": {
+       "type": "string",
+       "description": "Voice language, like en-US or es-ES"
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "receipt_to_expense",
+  "risk": "medium",
+  "high_when": null,
+  "category": "money",
+  "permissions": [
+   "camera",
+   "files.write",
+   "share"
+  ],
+  "topics": [
+   "receipt",
+   "expense",
+   "expenses",
+   "scan receipt",
+   "ticket",
+   "gasto",
+   "gastos",
+   "factura",
+   "recibo"
+  ],
+  "name_en": "Receipt to expense",
+  "name_es": "Ticket a gasto",
+  "inputs": [
+   {
+    "name": "action",
+    "type": "string",
+    "default": "scan",
+    "description": "scan, summary or export"
+   },
+   {
+    "name": "month",
+    "type": "string",
+    "description": "yyyy-mm for summary"
+   }
+  ],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "receipt_to_expense",
+    "description": "Scans a receipt, reads the shop, date and total, and keeps it in your expense log on this iPhone; also sums a month or exports a CSV.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "action": {
+       "type": "string",
+       "description": "scan, summary or export",
+       "default": "scan"
+      },
+      "month": {
+       "type": "string",
+       "description": "yyyy-mm for summary"
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "regex_test",
+  "risk": "low",
+  "high_when": null,
+  "category": "developer",
+  "permissions": [],
+  "topics": [
+   "regex",
+   "regular expression",
+   "regexp",
+   "expresión regular"
+  ],
+  "name_en": "Test a regular expression",
+  "name_es": "Probar una expresión regular",
+  "inputs": [
+   {
+    "name": "pattern",
+    "type": "string",
+    "required": true
+   },
+   {
+    "name": "text",
+    "type": "string",
+    "required": true
+   },
+   {
+    "name": "flags",
+    "type": "string",
+    "default": "g"
+   }
+  ],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "regex_test",
+    "description": "Runs a regular expression on text and lists every match with its groups.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "pattern": {
+       "type": "string"
+      },
+      "text": {
+       "type": "string"
+      },
+      "flags": {
+       "type": "string",
+       "default": "g"
+      }
+     },
+     "required": [
+      "pattern",
+      "text"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "remind_me_at_home",
+  "risk": "medium",
+  "high_when": null,
+  "category": "home",
+  "permissions": [
+   "location",
+   "location.always"
+  ],
+  "topics": [
+   "when I get home",
+   "remind me at home",
+   "at home",
+   "when I'm home",
+   "cuando llegue a casa",
+   "en casa",
+   "recuérdamelo en casa",
+   "al llegar a casa"
+  ],
+  "name_en": "Remind me when I get home",
+  "name_es": "Recuérdamelo al llegar a casa",
+  "inputs": [
+   {
+    "name": "text",
+    "type": "string",
+    "required": true
+   },
+   {
+    "name": "setHomeHere",
+    "type": "boolean",
+    "default": false
+   }
+  ],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "remind_me_at_home",
+    "description": "Sets a reminder that pops up when you arrive home; home is learned from where you spend the night or saved by you.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "text": {
+       "type": "string"
+      },
+      "setHomeHere": {
+       "type": "boolean",
+       "default": false
+      }
+     },
+     "required": [
+      "text"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "remind_me_at_place",
+  "risk": "medium",
+  "high_when": null,
+  "category": "productivity",
+  "permissions": [
+   "location"
+  ],
+  "topics": [
+   "when I get to",
+   "when I arrive at",
+   "remind me at",
+   "remind me there",
+   "cuando llegue a",
+   "al llegar a",
+   "recuérdamelo en",
+   "recuérdamelo allí"
+  ],
+  "name_en": "Remind me when I get there",
+  "name_es": "Recuérdamelo al llegar allí",
+  "inputs": [
+   {
+    "name": "place",
+    "type": "string",
+    "required": true
+   },
+   {
+    "name": "text",
+    "type": "string",
+    "required": true
+   }
+  ],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "remind_me_at_place",
+    "description": "Sets a reminder that pops up when you arrive at a place you name, like the supermarket or the pharmacy.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "place": {
+       "type": "string"
+      },
+      "text": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "place",
+      "text"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "remind_me_when_leaving",
+  "risk": "medium",
+  "high_when": null,
+  "category": "productivity",
+  "permissions": [
+   "location"
+  ],
+  "topics": [
+   "when I leave",
+   "before I leave",
+   "remind me when leaving",
+   "on my way out",
+   "cuando salga",
+   "al salir",
+   "antes de irme",
+   "recuérdamelo al irme"
+  ],
+  "name_en": "Remind me when I leave",
+  "name_es": "Recuérdamelo al salir",
+  "inputs": [
+   {
+    "name": "text",
+    "type": "string",
+    "required": true
+   },
+   {
+    "name": "radius",
+    "type": "integer",
+    "default": 150
+   }
+  ],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "remind_me_when_leaving",
+    "description": "Sets a reminder that pops up when you leave the place you're at now.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "text": {
+       "type": "string"
+      },
+      "radius": {
+       "type": "integer",
+       "default": 150
+      }
+     },
+     "required": [
+      "text"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "resting_heart_trend",
+  "risk": "low",
+  "high_when": null,
+  "category": "health",
+  "permissions": [
+   "health"
+  ],
+  "topics": [
+   "resting heart rate",
+   "heart rate",
+   "pulse",
+   "pulso en reposo",
+   "frecuencia cardiaca",
+   "pulso"
+  ],
+  "name_en": "Resting heart rate",
+  "name_es": "Pulso en reposo",
+  "inputs": [
+   {
+    "name": "days",
+    "type": "integer",
+    "description": "Days to look at, 2 to 30",
+    "default": 7
+   }
+  ],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "resting_heart_trend",
+    "description": "Your resting heart rate from Health over the last days and whether it's going up or down. Read only, not medical advice.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "days": {
+       "type": "integer",
+       "description": "Days to look at, 2 to 30",
+       "default": 7
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "roman_numerals",
+  "risk": "low",
+  "high_when": null,
+  "category": "math",
+  "permissions": [],
+  "topics": [
+   "roman numeral",
+   "roman numerals",
+   "números romanos",
+   "en romanos"
+  ],
+  "name_en": "Roman numerals",
+  "name_es": "Números romanos",
+  "inputs": [
+   {
+    "name": "value",
+    "type": "string",
+    "required": true,
+    "description": "A number like 2026 or numerals like MMXXVI"
+   }
+  ],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "roman_numerals",
+    "description": "Converts numbers to Roman numerals and back, 1 to 3999.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "value": {
+       "type": "string",
+       "description": "A number like 2026 or numerals like MMXXVI"
+      }
+     },
+     "required": [
+      "value"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "run_shortcut",
+  "risk": "medium",
+  "high_when": null,
+  "category": "productivity",
+  "permissions": [
+   "shortcuts"
+  ],
+  "topics": [
+   "shortcut",
+   "shortcuts",
+   "run shortcut",
+   "automation",
+   "atajo",
+   "atajos",
+   "ejecutar atajo",
+   "automatización"
+  ],
+  "name_en": "Run a shortcut",
+  "name_es": "Ejecutar un atajo",
+  "inputs": [
+   {
+    "name": "name",
+    "type": "string",
+    "required": true
+   },
+   {
+    "name": "input",
+    "type": "string"
+   }
+  ],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "run_shortcut",
+    "description": "Runs one of your Shortcuts by name, with text if you give it; it's how Duo changes settings iOS keeps from apps, like Low Power Mode or Focus.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "name": {
+       "type": "string"
+      },
+      "input": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "name"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "scan_business_card",
+  "risk": "high",
+  "high_when": null,
+  "category": "productivity",
+  "permissions": [
+   "camera",
+   "photos.pick",
+   "files.read",
+   "contacts.write"
+  ],
+  "topics": [
+   "business card",
+   "scan card",
+   "add contact from card",
+   "tarjeta de visita",
+   "escanear tarjeta",
+   "añadir contacto"
+  ],
+  "name_en": "Scan a business card",
+  "name_es": "Escanear una tarjeta de visita",
+  "inputs": [
+   {
+    "name": "fromPhoto",
+    "type": "boolean",
+    "default": false,
+    "description": "Read a photo you pick instead of the camera"
+   }
+  ],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "scan_business_card",
+    "description": "Reads a business card with the camera (or from a photo you pick) and adds the person to Contacts after you check it and confirm with Face ID. Risk: high (it sends, shares, calls, deletes, adds a contact or writes a tag). Say exactly what you will do and get the user's yes before calling it.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "fromPhoto": {
+       "type": "boolean",
+       "description": "Read a photo you pick instead of the camera",
+       "default": false
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "scan_document_pdf",
+  "risk": "medium",
+  "high_when": null,
+  "category": "documents",
+  "permissions": [
+   "camera",
+   "share"
+  ],
+  "topics": [
+   "scan",
+   "scan document",
+   "pdf",
+   "scanner",
+   "escanear",
+   "escanear documento",
+   "escáner"
+  ],
+  "name_en": "Scan to PDF",
+  "name_es": "Escanear a PDF",
+  "inputs": [
+   {
+    "name": "share",
+    "type": "boolean",
+    "default": false
+   }
+  ],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "scan_document_pdf",
+    "description": "Scans paper pages with the camera into a PDF with its text, and shares it if you want.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "share": {
+       "type": "boolean",
+       "default": false
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "scan_event_to_calendar",
+  "risk": "medium",
+  "high_when": null,
+  "category": "productivity",
+  "permissions": [
+   "camera",
+   "calendar.write"
+  ],
+  "topics": [
+   "poster",
+   "ticket",
+   "invitation",
+   "add event",
+   "save the date",
+   "cartel",
+   "entrada",
+   "invitación",
+   "añadir evento"
+  ],
+  "name_en": "Scan an event to Calendar",
+  "name_es": "Escanear un evento al calendario",
+  "inputs": [
+   {
+    "name": "text",
+    "type": "string",
+    "description": "Text to read instead of scanning"
+   },
+   {
+    "name": "minutes",
+    "type": "integer",
+    "default": 120
+   }
+  ],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "scan_event_to_calendar",
+    "description": "Reads a poster, ticket or invitation with the camera, finds the date, time and title, and adds the event after you confirm.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "text": {
+       "type": "string",
+       "description": "Text to read instead of scanning"
+      },
+      "minutes": {
+       "type": "integer",
+       "default": 120
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "scan_to_reminders",
+  "risk": "medium",
+  "high_when": null,
+  "category": "productivity",
+  "permissions": [
+   "camera",
+   "reminders"
+  ],
+  "topics": [
+   "scan list",
+   "to do list",
+   "shopping list",
+   "whiteboard",
+   "escanear lista",
+   "lista de la compra",
+   "lista de tareas",
+   "pizarra"
+  ],
+  "name_en": "Scan a list to Reminders",
+  "name_es": "Escanear una lista a Recordatorios",
+  "inputs": [
+   {
+    "name": "list",
+    "type": "string",
+    "description": "Reminders list name"
+   }
+  ],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "scan_to_reminders",
+    "description": "Scans a handwritten or printed list and adds each line as a reminder, after you see them and say yes.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "list": {
+       "type": "string",
+       "description": "Reminders list name"
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "scan_to_text",
+  "risk": "medium",
+  "high_when": null,
+  "category": "text",
+  "permissions": [
+   "camera",
+   "clipboard"
+  ],
+  "topics": [
+   "copy text",
+   "live text",
+   "text from camera",
+   "ocr",
+   "copiar texto",
+   "texto de la cámara",
+   "texto en vivo"
+  ],
+  "name_en": "Copy text from the camera",
+  "name_es": "Copiar texto con la cámara",
+  "inputs": [],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "scan_to_text",
+    "description": "Points the camera at printed text, lets you tap the part you want, and copies it to the clipboard.",
+    "parameters": {
+     "type": "object",
+     "properties": {}
+    }
+   }
+  }
+ },
+ {
+  "id": "scheduled_reminders",
+  "risk": "medium",
+  "high_when": "cancel",
+  "category": "time",
+  "permissions": [
+   "ui"
+  ],
+  "topics": [
+   "my reminders",
+   "scheduled notifications",
+   "cancel reminder",
+   "mis avisos",
+   "avisos programados",
+   "cancelar aviso"
+  ],
+  "name_en": "Duo's scheduled reminders",
+  "name_es": "Avisos programados de Duo",
+  "inputs": [
+   {
+    "name": "cancel",
+    "type": "string",
+    "description": "The id of a reminder to cancel"
+   }
+  ],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "scheduled_reminders",
+    "description": "Lists the reminders Duo's tools scheduled on this iPhone, and cancels one when you say which. Removing or cancelling one is high risk: confirm with the user first.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "cancel": {
+       "type": "string",
+       "description": "The id of a reminder to cancel"
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "share_my_eta",
+  "risk": "high",
+  "high_when": null,
+  "category": "travel",
+  "permissions": [
+   "location",
+   "share"
+  ],
+  "topics": [
+   "share my eta",
+   "tell them when I arrive",
+   "on my way",
+   "running late",
+   "comparte mi llegada",
+   "voy de camino",
+   "llego tarde",
+   "cuándo llego"
+  ],
+  "name_en": "Share my ETA",
+  "name_es": "Compartir mi hora de llegada",
+  "inputs": [
+   {
+    "name": "place",
+    "type": "string",
+    "required": true
+   },
+   {
+    "name": "transport",
+    "type": "string",
+    "default": "automobile",
+    "options": [
+     "automobile",
+     "transit",
+     "walking"
+    ]
+   }
+  ],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "share_my_eta",
+    "description": "Tells someone when you'll arrive somewhere, through the share sheet, after Face ID. Risk: high (it sends, shares, calls, deletes, adds a contact or writes a tag). Say exactly what you will do and get the user's yes before calling it.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "place": {
+       "type": "string"
+      },
+      "transport": {
+       "type": "string",
+       "enum": [
+        "automobile",
+        "transit",
+        "walking"
+       ],
+       "default": "automobile"
+      }
+     },
+     "required": [
+      "place"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "share_text",
+  "risk": "high",
+  "high_when": null,
+  "category": "productivity",
+  "permissions": [
+   "share"
+  ],
+  "topics": [
+   "share",
+   "send this",
+   "share link",
+   "compartir",
+   "enviar esto",
+   "compartir enlace"
+  ],
+  "name_en": "Share",
+  "name_es": "Compartir",
+  "inputs": [
+   {
+    "name": "text",
+    "type": "string"
+   },
+   {
+    "name": "url",
+    "type": "string"
+   }
+  ],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "share_text",
+    "description": "Opens the share sheet with text or a link, after you confirm with Face ID. Risk: high (it sends, shares, calls, deletes, adds a contact or writes a tag). Say exactly what you will do and get the user's yes before calling it.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "text": {
+       "type": "string"
+      },
+      "url": {
+       "type": "string"
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "sleep_summary",
+  "risk": "low",
+  "high_when": null,
+  "category": "health",
+  "permissions": [
+   "health"
+  ],
+  "topics": [
+   "sleep",
+   "how did i sleep",
+   "hours of sleep",
+   "sueño",
+   "cómo he dormido",
+   "horas de sueño"
+  ],
+  "name_en": "Sleep summary",
+  "name_es": "Resumen de sueño",
+  "inputs": [
+   {
+    "name": "days",
+    "type": "integer",
+    "description": "Nights to look at, 1 to 30",
+    "default": 7
+   }
+  ],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "sleep_summary",
+    "description": "Your hours of sleep each night this week from Health, your average and your shortest night. Read only.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "days": {
+       "type": "integer",
+       "description": "Nights to look at, 1 to 30",
+       "default": 7
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "smart_home_hubs",
+  "risk": "low",
+  "high_when": null,
+  "category": "home",
+  "permissions": [
+   "local.network"
+  ],
+  "topics": [
+   "homekit",
+   "matter",
+   "hue",
+   "smart home",
+   "casa inteligente",
+   "domótica",
+   "bombillas"
+  ],
+  "name_en": "Smart home on this Wi-Fi",
+  "name_es": "Casa inteligente en este wifi",
+  "inputs": [
+   {
+    "name": "seconds",
+    "type": "integer",
+    "description": "How long to listen, 1 to 10",
+    "default": 4
+   }
+  ],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "smart_home_hubs",
+    "description": "Finds HomeKit, Matter and Philips Hue devices and bridges on your Wi-Fi.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "seconds": {
+       "type": "integer",
+       "description": "How long to listen, 1 to 10",
+       "default": 4
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "speed_now",
+  "risk": "low",
+  "high_when": null,
+  "category": "travel",
+  "permissions": [
+   "location"
+  ],
+  "topics": [
+   "how fast",
+   "my speed",
+   "km/h",
+   "speed",
+   "a qué velocidad",
+   "mi velocidad",
+   "velocidad actual",
+   "kilómetros por hora"
+  ],
+  "name_en": "How fast am I going?",
+  "name_es": "¿A qué velocidad voy?",
+  "inputs": [],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "speed_now",
+    "description": "Tells your current speed from GPS, in km/h.",
+    "parameters": {
+     "type": "object",
+     "properties": {}
+    }
+   }
+  }
+ },
+ {
+  "id": "start_place_tracking",
+  "risk": "medium",
+  "high_when": null,
+  "category": "productivity",
+  "permissions": [
+   "location.always"
+  ],
+  "topics": [
+   "track my places",
+   "place tracking",
+   "location history",
+   "stop tracking",
+   "seguimiento de lugares",
+   "historial de ubicaciones",
+   "dejar de seguir",
+   "rastrear sitios"
+  ],
+  "name_en": "Place tracking",
+  "name_es": "Seguimiento de lugares",
+  "inputs": [
+   {
+    "name": "on",
+    "type": "boolean",
+    "default": true
+   }
+  ],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "start_place_tracking",
+    "description": "Turns on or off noting the places you stay at, in the background; it stays on this iPhone.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "on": {
+       "type": "boolean",
+       "default": true
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "step_summary",
+  "risk": "low",
+  "high_when": null,
+  "category": "health",
+  "permissions": [
+   "motion"
+  ],
+  "topics": [
+   "steps",
+   "how many steps",
+   "step count",
+   "walked today",
+   "pasos",
+   "cuántos pasos",
+   "he andado hoy"
+  ],
+  "name_en": "Step summary",
+  "name_es": "Resumen de pasos",
+  "inputs": [
+   {
+    "name": "goal",
+    "type": "integer",
+    "description": "Daily step goal",
+    "default": 8000
+   }
+  ],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "step_summary",
+    "description": "Your steps today against your goal and your average this week.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "goal": {
+       "type": "integer",
+       "description": "Daily step goal",
+       "default": 8000
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "system_overview",
+  "risk": "low",
+  "high_when": null,
+  "category": "system",
+  "permissions": [
+   "system.info"
+  ],
+  "topics": [
+   "system info",
+   "how much memory",
+   "ram",
+   "uptime",
+   "mac running hot",
+   "información del sistema",
+   "cuánta memoria",
+   "memoria ram",
+   "tiempo encendido"
+  ],
+  "name_en": "Mac overview",
+  "name_es": "Resumen del Mac",
+  "inputs": [
+   {
+    "name": "section",
+    "type": "string",
+    "default": "all",
+    "options": [
+     "all",
+     "memory",
+     "uptime"
+    ]
+   }
+  ],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "system_overview",
+    "description": "Shows memory in use, processor cores, temperature state, uptime and macOS version at a glance.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "section": {
+       "type": "string",
+       "enum": [
+        "all",
+        "memory",
+        "uptime"
+       ],
+       "default": "all"
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "text_contact",
+  "risk": "high",
+  "high_when": null,
+  "category": "productivity",
+  "permissions": [
+   "contacts",
+   "open.apps"
+  ],
+  "topics": [
+   "text",
+   "message",
+   "sms",
+   "imessage",
+   "send a message",
+   "mensaje",
+   "escribe a",
+   "manda un mensaje"
+  ],
+  "name_en": "Message a contact",
+  "name_es": "Escribir a un contacto",
+  "inputs": [
+   {
+    "name": "name",
+    "type": "string",
+    "required": true
+   },
+   {
+    "name": "message",
+    "type": "string",
+    "default": ""
+   }
+  ],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "text_contact",
+    "description": "Finds someone in your contacts and opens Messages with your text ready; you press send. Risk: high (it sends, shares, calls, deletes, adds a contact or writes a tag). Say exactly what you will do and get the user's yes before calling it.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "name": {
+       "type": "string"
+      },
+      "message": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "name"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "timer",
+  "risk": "medium",
+  "high_when": null,
+  "category": "productivity",
+  "permissions": [
+   "ui"
+  ],
+  "topics": [
+   "timer",
+   "remind me in",
+   "countdown",
+   "set a timer",
+   "temporizador",
+   "avísame en",
+   "cuenta atrás",
+   "pon un temporizador"
+  ],
+  "name_en": "Timer",
+  "name_es": "Temporizador",
+  "inputs": [
+   {
+    "name": "duration",
+    "type": "string",
+    "required": true,
+    "description": "Like 10 min, 1h30, 90s"
+   },
+   {
+    "name": "label",
+    "type": "string",
+    "default": ""
+   }
+  ],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "timer",
+    "description": "Sets a timer that notifies you when it's done, from words like 10 min, 1h30 or 90s.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "duration": {
+       "type": "string",
+       "description": "Like 10 min, 1h30, 90s"
+      },
+      "label": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "duration"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "timezone_convert",
+  "risk": "low",
+  "high_when": null,
+  "category": "time",
+  "permissions": [],
+  "topics": [
+   "time zone",
+   "what time is it in",
+   "timezone",
+   "time in",
+   "zona horaria",
+   "qué hora es en",
+   "hora en",
+   "diferencia horaria"
+  ],
+  "name_en": "Convert time zones",
+  "name_es": "Convertir zonas horarias",
+  "inputs": [
+   {
+    "name": "time",
+    "type": "string",
+    "description": "Like 15:00, 3pm or now",
+    "default": "now"
+   },
+   {
+    "name": "date",
+    "type": "string",
+    "description": "YYYY-MM-DD; today when missing"
+   },
+   {
+    "name": "from",
+    "type": "string",
+    "description": "City or zone of that time; here when empty",
+    "default": ""
+   },
+   {
+    "name": "to",
+    "type": "string",
+    "required": true,
+    "description": "Cities or zones, comma separated"
+   }
+  ],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "timezone_convert",
+    "description": "Says what time it is, or will be, in other cities and time zones, with daylight saving time.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "time": {
+       "type": "string",
+       "description": "Like 15:00, 3pm or now",
+       "default": "now"
+      },
+      "date": {
+       "type": "string",
+       "description": "YYYY-MM-DD; today when missing"
+      },
+      "from": {
+       "type": "string",
+       "description": "City or zone of that time; here when empty"
+      },
+      "to": {
+       "type": "string",
+       "description": "Cities or zones, comma separated"
+      }
+     },
+     "required": [
+      "to"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "tip_split",
+  "risk": "low",
+  "high_when": null,
+  "category": "math",
+  "permissions": [],
+  "topics": [
+   "tip",
+   "split the bill",
+   "split the check",
+   "each pay",
+   "propina",
+   "dividir la cuenta",
+   "cuánto paga cada uno",
+   "pagar a medias"
+  ],
+  "name_en": "Tip and split",
+  "name_es": "Propina y división",
+  "inputs": [
+   {
+    "name": "bill",
+    "type": "number",
+    "required": true
+   },
+   {
+    "name": "tip_percent",
+    "type": "number",
+    "default": 15
+   },
+   {
+    "name": "people",
+    "type": "integer",
+    "default": 1
+   },
+   {
+    "name": "round_up",
+    "type": "boolean",
+    "description": "Round each share up to a whole amount",
+    "default": false
+   }
+  ],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "tip_split",
+    "description": "Adds the tip to a bill and splits it between people, rounding up each share if you like.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "bill": {
+       "type": "number"
+      },
+      "tip_percent": {
+       "type": "number",
+       "default": 15
+      },
+      "people": {
+       "type": "integer",
+       "default": 1
+      },
+      "round_up": {
+       "type": "boolean",
+       "description": "Round each share up to a whole amount",
+       "default": false
+      }
+     },
+     "required": [
+      "bill"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "today_agenda_phone",
+  "risk": "low",
+  "high_when": null,
+  "category": "productivity",
+  "permissions": [
+   "calendar"
+  ],
+  "topics": [
+   "agenda",
+   "my day",
+   "what's next",
+   "calendar today",
+   "schedule",
+   "mi día",
+   "agenda de hoy",
+   "qué tengo hoy",
+   "próximo evento"
+  ],
+  "name_en": "My day",
+  "name_es": "Mi día",
+  "inputs": [
+   {
+    "name": "days",
+    "type": "integer",
+    "default": 2,
+    "description": "1 to 7"
+   }
+  ],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "today_agenda_phone",
+    "description": "Sums up today's and tomorrow's events from your calendar: how many, what's next and your longest free stretch.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "days": {
+       "type": "integer",
+       "description": "1 to 7",
+       "default": 2
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "translate_text",
+  "risk": "low",
+  "high_when": null,
+  "category": "text",
+  "permissions": [
+   "model"
+  ],
+  "topics": [
+   "translate",
+   "translation",
+   "in english",
+   "in spanish",
+   "traducir",
+   "traduce",
+   "traducción",
+   "en inglés",
+   "en español"
+  ],
+  "name_en": "Translate",
+  "name_es": "Traducir",
+  "inputs": [
+   {
+    "name": "text",
+    "type": "string",
+    "required": true
+   },
+   {
+    "name": "to",
+    "type": "string",
+    "default": "English",
+    "description": "Target language, like Spanish or French"
+   }
+  ],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "translate_text",
+    "description": "Translates text into another language with Duo's model, keeping the tone and formatting.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "text": {
+       "type": "string"
+      },
+      "to": {
+       "type": "string",
+       "description": "Target language, like Spanish or French",
+       "default": "English"
+      }
+     },
+     "required": [
+      "text"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "travel_day_pack",
+  "risk": "medium",
+  "high_when": null,
+  "category": "travel",
+  "permissions": [
+   "calendar",
+   "reminders",
+   "location",
+   "system.info",
+   "ui"
+  ],
+  "topics": [
+   "flight today",
+   "travel day",
+   "going to the airport",
+   "packing list",
+   "vuelo hoy",
+   "día de viaje",
+   "ir al aeropuerto",
+   "maleta"
+  ],
+  "name_en": "Travel day pack",
+  "name_es": "Kit para el día del viaje",
+  "inputs": [
+   {
+    "name": "departsInMinutes",
+    "type": "integer",
+    "description": "Flight leaves in this many minutes, when it's not in the calendar"
+   },
+   {
+    "name": "airport",
+    "type": "string",
+    "default": "airport"
+   },
+   {
+    "name": "items",
+    "type": "string",
+    "default": "Passport, Phone charger, Headphones, Boarding pass"
+   }
+  ],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "travel_day_pack",
+    "description": "For a flight: when to leave for the airport, an alert then, a battery check and a packing list in Reminders, after one Face ID.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "departsInMinutes": {
+       "type": "integer",
+       "description": "Flight leaves in this many minutes, when it's not in the calendar"
+      },
+      "airport": {
+       "type": "string",
+       "default": "airport"
+      },
+      "items": {
+       "type": "string",
+       "default": "Passport, Phone charger, Headphones, Boarding pass"
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "trip_local_time",
+  "risk": "low",
+  "high_when": null,
+  "category": "time",
+  "permissions": [
+   "location"
+  ],
+  "topics": [
+   "time difference",
+   "local time",
+   "jet lag",
+   "what time is it at home",
+   "diferencia horaria",
+   "hora local",
+   "hora en casa",
+   "desfase horario"
+  ],
+  "name_en": "Local time here",
+  "name_es": "Hora local aquí",
+  "inputs": [
+   {
+    "name": "homeZone",
+    "type": "string",
+    "default": "Europe/Madrid",
+    "description": "Home time zone, like America/New_York"
+   }
+  ],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "trip_local_time",
+    "description": "Says the local time where you are and how far it is from home's time zone.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "homeZone": {
+       "type": "string",
+       "description": "Home time zone, like America/New_York",
+       "default": "Europe/Madrid"
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "unit_convert",
+  "risk": "low",
+  "high_when": null,
+  "category": "units",
+  "permissions": [],
+  "topics": [
+   "convert",
+   "in km",
+   "in miles",
+   "fahrenheit",
+   "celsius",
+   "pounds",
+   "kilos",
+   "ounces",
+   "feet",
+   "inches",
+   "convertir",
+   "en kilómetros",
+   "en millas",
+   "libras",
+   "pulgadas",
+   "pies"
+  ],
+  "name_en": "Convert units",
+  "name_es": "Convertir unidades",
+  "inputs": [
+   {
+    "name": "value",
+    "type": "number",
+    "required": true
+   },
+   {
+    "name": "from",
+    "type": "string",
+    "required": true,
+    "description": "Unit like mi, kg, °F, mph, GB"
+   },
+   {
+    "name": "to",
+    "type": "string",
+    "required": true
+   }
+  ],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "unit_convert",
+    "description": "Converts length, weight, volume, temperature, speed, area, data, time, energy and pressure, exactly.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "value": {
+       "type": "number"
+      },
+      "from": {
+       "type": "string",
+       "description": "Unit like mi, kg, °F, mph, GB"
+      },
+      "to": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "value",
+      "from",
+      "to"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "url_clean",
+  "risk": "low",
+  "high_when": null,
+  "category": "privacy",
+  "permissions": [],
+  "topics": [
+   "tracking",
+   "clean link",
+   "utm",
+   "remove tracking",
+   "limpiar enlace",
+   "rastreo",
+   "quitar rastreo"
+  ],
+  "name_en": "Clean a link",
+  "name_es": "Limpiar un enlace",
+  "inputs": [
+   {
+    "name": "url",
+    "type": "string",
+    "required": true,
+    "description": "A link, or text with links"
+   }
+  ],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "url_clean",
+    "description": "Removes tracking tags (utm_, fbclid, gclid and others) from links, keeping the parts that matter.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "url": {
+       "type": "string",
+       "description": "A link, or text with links"
+      }
+     },
+     "required": [
+      "url"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "uuid_generator",
+  "risk": "low",
+  "high_when": null,
+  "category": "developer",
+  "permissions": [],
+  "topics": [
+   "uuid",
+   "guid",
+   "unique id",
+   "identificador único"
+  ],
+  "name_en": "UUID generator",
+  "name_es": "Generador de UUID",
+  "inputs": [
+   {
+    "name": "count",
+    "type": "integer",
+    "default": 1
+   },
+   {
+    "name": "uppercase",
+    "type": "boolean",
+    "default": false
+   }
+  ],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "uuid_generator",
+    "description": "Makes random version 4 UUIDs from the Mac's secure random generator.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "count": {
+       "type": "integer",
+       "default": 1
+      },
+      "uppercase": {
+       "type": "boolean",
+       "default": false
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "visit_timeline",
+  "risk": "medium",
+  "high_when": null,
+  "category": "productivity",
+  "permissions": [
+   "location.always"
+  ],
+  "topics": [
+   "where was I",
+   "places today",
+   "my day",
+   "timeline",
+   "dónde he estado",
+   "sitios de hoy",
+   "mi día",
+   "cronología"
+  ],
+  "name_en": "Where was I today?",
+  "name_es": "¿Dónde he estado hoy?",
+  "inputs": [
+   {
+    "name": "hours",
+    "type": "integer",
+    "default": 24
+   }
+  ],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "visit_timeline",
+    "description": "Lists the places you stayed at and for how long, from place tracking kept on this iPhone.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "hours": {
+       "type": "integer",
+       "default": 24
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "walk_time_to",
+  "risk": "low",
+  "high_when": null,
+  "category": "travel",
+  "permissions": [
+   "location"
+  ],
+  "topics": [
+   "walk to",
+   "how far on foot",
+   "walking time",
+   "minutes walking",
+   "andando hasta",
+   "a pie",
+   "cuánto se tarda andando",
+   "caminar hasta"
+  ],
+  "name_en": "Walking time",
+  "name_es": "Tiempo andando",
+  "inputs": [
+   {
+    "name": "place",
+    "type": "string",
+    "required": true
+   }
+  ],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "walk_time_to",
+    "description": "Says how long it takes to walk somewhere from here.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "place": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "place"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "weekly_activity",
+  "risk": "low",
+  "high_when": null,
+  "category": "health",
+  "permissions": [
+   "motion"
+  ],
+  "topics": [
+   "weekly steps",
+   "this week",
+   "activity this week",
+   "pasos de la semana",
+   "esta semana",
+   "actividad semanal"
+  ],
+  "name_en": "Weekly steps",
+  "name_es": "Pasos de la semana",
+  "inputs": [],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "weekly_activity",
+    "description": "Your steps for each of the last 7 days, your best day, your average and whether you're moving more or less.",
+    "parameters": {
+     "type": "object",
+     "properties": {}
+    }
+   }
+  }
+ },
+ {
+  "id": "where_am_i",
+  "risk": "low",
+  "high_when": null,
+  "category": "travel",
+  "permissions": [
+   "location"
+  ],
+  "topics": [
+   "where am I",
+   "my address",
+   "what street",
+   "current location",
+   "dónde estoy",
+   "mi dirección",
+   "en qué calle",
+   "ubicación actual"
+  ],
+  "name_en": "Where am I?",
+  "name_es": "¿Dónde estoy?",
+  "inputs": [],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "where_am_i",
+    "description": "Says the street and town you're in, ready to tell a taxi or a friend, with a map link.",
+    "parameters": {
+     "type": "object",
+     "properties": {}
+    }
+   }
+  }
+ },
+ {
+  "id": "where_did_i_park",
+  "risk": "low",
+  "high_when": null,
+  "category": "travel",
+  "permissions": [
+   "location"
+  ],
+  "topics": [
+   "where did I park",
+   "where is my car",
+   "find my car",
+   "my car",
+   "dónde aparqué",
+   "dónde está mi coche",
+   "mi coche",
+   "encontrar el coche"
+  ],
+  "name_en": "Where did I park?",
+  "name_es": "¿Dónde aparqué?",
+  "inputs": [
+   {
+    "name": "save",
+    "type": "boolean",
+    "default": false,
+    "description": "Save the current spot instead of finding it"
+   }
+  ],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "where_did_i_park",
+    "description": "Finds the spot you saved for your car, how far it is and how long to walk there.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "save": {
+       "type": "boolean",
+       "description": "Save the current spot instead of finding it",
+       "default": false
+      }
+     }
+    }
+   }
+  }
+ },
+ {
+  "id": "whose_number",
+  "risk": "low",
+  "high_when": null,
+  "category": "productivity",
+  "permissions": [
+   "contacts"
+  ],
+  "topics": [
+   "whose number",
+   "who called",
+   "unknown number",
+   "de quién es este número",
+   "quién me ha llamado",
+   "número desconocido"
+  ],
+  "name_en": "Whose number is this?",
+  "name_es": "¿De quién es este número?",
+  "inputs": [
+   {
+    "name": "number",
+    "type": "string",
+    "required": true
+   }
+  ],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "whose_number",
+    "description": "Looks up a phone number in your contacts and says whose it is.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "number": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "number"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "id": "wifi_qr_password",
+  "risk": "medium",
+  "high_when": null,
+  "category": "home",
+  "permissions": [
+   "camera",
+   "clipboard"
+  ],
+  "topics": [
+   "wifi qr",
+   "wifi password",
+   "join wifi",
+   "qr wifi",
+   "contraseña wifi",
+   "clave wifi",
+   "unirse a la wifi"
+  ],
+  "name_en": "Wi-Fi password from a QR code",
+  "name_es": "Contraseña Wi-Fi de un QR",
+  "inputs": [],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "wifi_qr_password",
+    "description": "Scans a Wi-Fi QR code, shows the network's name and copies its password after you say yes; iOS joins networks only from Settings.",
+    "parameters": {
+     "type": "object",
+     "properties": {}
+    }
+   }
+  }
+ },
+ {
+  "id": "word_count",
+  "risk": "low",
+  "high_when": null,
+  "category": "text",
+  "permissions": [],
+  "topics": [
+   "word count",
+   "how many words",
+   "character count",
+   "reading time",
+   "cuántas palabras",
+   "contar palabras",
+   "número de caracteres",
+   "tiempo de lectura"
+  ],
+  "name_en": "Word count",
+  "name_es": "Contar palabras",
+  "inputs": [
+   {
+    "name": "text",
+    "type": "string",
+    "required": true
+   }
+  ],
+  "schema": {
+   "type": "function",
+   "function": {
+    "name": "word_count",
+    "description": "Counts words, characters, sentences and paragraphs, and how long the text takes to read and to say out loud.",
+    "parameters": {
+     "type": "object",
+     "properties": {
+      "text": {
+       "type": "string"
+      }
+     },
+     "required": [
+      "text"
+     ]
+    }
+   }
+  }
+ }
+]

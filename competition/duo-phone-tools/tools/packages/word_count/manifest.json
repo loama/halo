@@ -1,0 +1,67 @@
+{
+  "id": "word_count",
+  "version": "1.0.0",
+  "name": {
+    "en": "Word count",
+    "es": "Contar palabras"
+  },
+  "summary": {
+    "en": "Counts words, characters, sentences and paragraphs, and how long the text takes to read and to say out loud.",
+    "es": "Cuenta palabras, caracteres, frases y párrafos, y cuánto se tarda en leer y en decir en voz alta."
+  },
+  "category": "text",
+  "kind": "script",
+  "entry": "main.js",
+  "inputs": [
+    {
+      "name": "text",
+      "type": "string",
+      "required": true
+    }
+  ],
+  "permissions": [],
+  "triggers": [],
+  "topics": [
+    "word count",
+    "how many words",
+    "character count",
+    "reading time",
+    "cuántas palabras",
+    "contar palabras",
+    "número de caracteres",
+    "tiempo de lectura"
+  ],
+  "propose": {
+    "en": "Want the word count and reading time?",
+    "es": "¿Quieres el número de palabras y el tiempo de lectura?"
+  },
+  "examples": [
+    {
+      "input": {
+        "text": "Hello world. This is Duo!"
+      },
+      "contains": [
+        "5 words"
+      ],
+      "data": {
+        "words": 5,
+        "sentences": 2,
+        "characters": 25
+      }
+    },
+    {
+      "input": {
+        "text": "Uno dos tres.\n\nCuatro cinco, seis siete."
+      },
+      "data": {
+        "words": 7,
+        "paragraphs": 2,
+        "sentences": 2
+      }
+    }
+  ],
+  "platforms": [
+    "macos",
+    "ios"
+  ]
+}

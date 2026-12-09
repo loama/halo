@@ -1,0 +1,87 @@
+{
+  "id": "scan_document_pdf",
+  "version": "1.0.0",
+  "name": {
+    "en": "Scan to PDF",
+    "es": "Escanear a PDF"
+  },
+  "summary": {
+    "en": "Scans paper pages with the camera into a PDF with its text, and shares it if you want.",
+    "es": "Escanea páginas de papel con la cámara a un PDF con su texto y lo comparte si quieres."
+  },
+  "category": "documents",
+  "kind": "script",
+  "entry": "main.js",
+  "inputs": [
+    {
+      "name": "share",
+      "type": "boolean",
+      "default": false
+    }
+  ],
+  "permissions": [
+    "camera",
+    "share"
+  ],
+  "platforms": [
+    "ios"
+  ],
+  "topics": [
+    "scan",
+    "scan document",
+    "pdf",
+    "scanner",
+    "escanear",
+    "escanear documento",
+    "escáner"
+  ],
+  "propose": {
+    "en": "Want me to scan that into a PDF?",
+    "es": "¿Quieres que lo escanee a un PDF?"
+  },
+  "examples": [
+    {
+      "input": {},
+      "contains": [
+        "1 page",
+        "MERCADONA"
+      ],
+      "data": {
+        "pages": 1,
+        "shared": false
+      },
+      "fixtures": {
+        "@scan": "receipt"
+      }
+    },
+    {
+      "input": {
+        "share": true
+      },
+      "contains": [
+        "Didn't share"
+      ],
+      "data": {
+        "shared": false
+      },
+      "fixtures": {
+        "@scan": "plain",
+        "@faceID": "no"
+      }
+    },
+    {
+      "input": {
+        "share": true
+      },
+      "contains": [
+        "Shared"
+      ],
+      "data": {
+        "shared": true
+      },
+      "fixtures": {
+        "@scan": "plain"
+      }
+    }
+  ]
+}

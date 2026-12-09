@@ -1,0 +1,71 @@
+{
+  "id": "birthday_reminders",
+  "version": "1.0.0",
+  "name": {
+    "en": "Birthday reminders",
+    "es": "Recordatorios de cumpleaños"
+  },
+  "summary": {
+    "en": "Finds birthdays coming up in your contacts and adds a reminder on each day, after you confirm.",
+    "es": "Busca los cumpleaños que se acercan en tus contactos y añade un recordatorio para cada día, cuando lo confirmas."
+  },
+  "category": "productivity",
+  "kind": "script",
+  "entry": "main.js",
+  "inputs": [
+    {
+      "name": "days",
+      "type": "integer",
+      "default": 14,
+      "description": "0 to 31"
+    }
+  ],
+  "permissions": [
+    "contacts",
+    "reminders"
+  ],
+  "platforms": [
+    "ios"
+  ],
+  "topics": [
+    "birthdays",
+    "birthday",
+    "upcoming birthdays",
+    "cumpleaños",
+    "próximos cumpleaños"
+  ],
+  "propose": {
+    "en": "Want reminders for the birthdays coming up?",
+    "es": "¿Quieres recordatorios de los cumpleaños que vienen?"
+  },
+  "examples": [
+    {
+      "input": {},
+      "contains": [
+        "Bea Ruiz",
+        "Added 1"
+      ],
+      "data": {
+        "added": 1
+      }
+    },
+    {
+      "input": {},
+      "contains": [
+        "Didn't add"
+      ],
+      "data": {
+        "added": 0
+      },
+      "fixtures": {
+        "@confirm": "no"
+      }
+    },
+    {
+      "input": {
+        "days": 60
+      },
+      "error": "0 to 31"
+    }
+  ]
+}

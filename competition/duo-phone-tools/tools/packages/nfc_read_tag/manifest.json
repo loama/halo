@@ -1,0 +1,59 @@
+{
+  "id": "nfc_read_tag",
+  "version": "1.0.0",
+  "name": {
+    "en": "Read an NFC tag",
+    "es": "Leer una etiqueta NFC"
+  },
+  "summary": {
+    "en": "Reads an NFC tag you hold to your iPhone and says what's on it.",
+    "es": "Lee una etiqueta NFC que acercas al iPhone y te dice qué contiene."
+  },
+  "category": "productivity",
+  "kind": "script",
+  "entry": "main.js",
+  "inputs": [],
+  "permissions": [
+    "nfc"
+  ],
+  "platforms": [
+    "ios"
+  ],
+  "topics": [
+    "nfc",
+    "nfc tag",
+    "read tag",
+    "etiqueta nfc",
+    "leer etiqueta",
+    "tag nfc"
+  ],
+  "propose": {
+    "en": "Want me to read an NFC tag?",
+    "es": "¿Leo una etiqueta NFC?"
+  },
+  "examples": [
+    {
+      "input": {},
+      "contains": [
+        "https://with-duo.com/t/desk",
+        "desk"
+      ],
+      "data": {
+        "records": 2,
+        "writable": true
+      }
+    },
+    {
+      "input": {},
+      "contains": [
+        "can't read NFC"
+      ],
+      "data": {
+        "available": false
+      },
+      "fixtures": {
+        "@nfc": "no"
+      }
+    }
+  ]
+}

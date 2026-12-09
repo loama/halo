@@ -1,0 +1,74 @@
+{
+  "id": "open_deep_link",
+  "version": "1.0.0",
+  "name": {
+    "en": "Open a link or app",
+    "es": "Abrir un enlace o una app"
+  },
+  "summary": {
+    "en": "Opens a web link, Maps, Spotify or another app's link; calls and messages are asked first.",
+    "es": "Abre un enlace web, Mapas, Spotify o el enlace de otra app; las llamadas y los mensajes se preguntan antes."
+  },
+  "category": "productivity",
+  "kind": "script",
+  "entry": "main.js",
+  "inputs": [
+    {
+      "name": "url",
+      "type": "string",
+      "required": true
+    }
+  ],
+  "permissions": [
+    "open.apps"
+  ],
+  "platforms": [
+    "ios"
+  ],
+  "topics": [
+    "open link",
+    "open app",
+    "deep link",
+    "open in maps",
+    "abrir enlace",
+    "abrir app",
+    "abrir en mapas"
+  ],
+  "propose": {
+    "en": "Want me to open that for you?",
+    "es": "¿Quieres que te lo abra?"
+  },
+  "examples": [
+    {
+      "input": {
+        "url": "https://with-duo.com"
+      },
+      "contains": [
+        "Opened"
+      ],
+      "data": {
+        "opened": true
+      }
+    },
+    {
+      "input": {
+        "url": "tel:+34600000000"
+      },
+      "contains": [
+        "Didn't open"
+      ],
+      "data": {
+        "opened": false
+      },
+      "fixtures": {
+        "@confirm": "no"
+      }
+    },
+    {
+      "input": {
+        "url": "not a link"
+      },
+      "error": "link"
+    }
+  ]
+}

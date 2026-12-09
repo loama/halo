@@ -1,0 +1,77 @@
+{
+  "id": "translate_text",
+  "version": "1.0.0",
+  "name": {
+    "en": "Translate",
+    "es": "Traducir"
+  },
+  "summary": {
+    "en": "Translates text into another language with Duo's model, keeping the tone and formatting.",
+    "es": "Traduce un texto a otro idioma con el modelo de Duo, manteniendo el tono y el formato."
+  },
+  "category": "text",
+  "kind": "script",
+  "entry": "main.js",
+  "inputs": [
+    {
+      "name": "text",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "to",
+      "type": "string",
+      "default": "English",
+      "description": "Target language, like Spanish or French"
+    }
+  ],
+  "permissions": [
+    "model"
+  ],
+  "topics": [
+    "translate",
+    "translation",
+    "in english",
+    "in spanish",
+    "traducir",
+    "traduce",
+    "traducción",
+    "en inglés",
+    "en español"
+  ],
+  "propose": {
+    "en": "Want this translated?",
+    "es": "¿Quieres que lo traduzca?"
+  },
+  "examples": [
+    {
+      "input": {
+        "text": "Hola mundo",
+        "to": "English"
+      },
+      "contains": [
+        "MODEL: Hola mundo"
+      ],
+      "data": {
+        "to": "English"
+      }
+    },
+    {
+      "input": {
+        "text": "Where is the station?",
+        "to": "Spanish"
+      },
+      "contains": [
+        "MODEL: Where is the station?"
+      ],
+      "data": {
+        "to": "Spanish",
+        "characters": 21
+      }
+    }
+  ],
+  "platforms": [
+    "macos",
+    "ios"
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "id": "call_contact",
+  "version": "1.0.0",
+  "name": {
+    "en": "Call a contact",
+    "es": "Llamar a un contacto"
+  },
+  "summary": {
+    "en": "Finds someone in your contacts and starts a call after you confirm.",
+    "es": "Busca a alguien en tus contactos y empieza la llamada cuando lo confirmas."
+  },
+  "category": "productivity",
+  "kind": "script",
+  "entry": "main.js",
+  "inputs": [
+    {
+      "name": "name",
+      "type": "string",
+      "required": true
+    }
+  ],
+  "permissions": [
+    "contacts",
+    "open.apps"
+  ],
+  "platforms": [
+    "ios"
+  ],
+  "topics": [
+    "call",
+    "phone",
+    "ring",
+    "llamar",
+    "llama a",
+    "telefonear"
+  ],
+  "propose": {
+    "en": "Want me to call them?",
+    "es": "¿Quieres que le llame?"
+  },
+  "examples": [
+    {
+      "input": {
+        "name": "Bea"
+      },
+      "contains": [
+        "Calling Bea Ruiz"
+      ],
+      "data": {
+        "called": true
+      }
+    },
+    {
+      "input": {
+        "name": "Bea"
+      },
+      "contains": [
+        "Didn't call"
+      ],
+      "data": {
+        "called": false
+      },
+      "fixtures": {
+        "@confirm": "no"
+      }
+    },
+    {
+      "input": {
+        "name": "Zoe"
+      },
+      "contains": [
+        "couldn't find Zoe"
+      ],
+      "data": {
+        "called": false
+      }
+    }
+  ]
+}

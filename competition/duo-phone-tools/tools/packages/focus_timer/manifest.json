@@ -1,0 +1,72 @@
+{
+  "id": "focus_timer",
+  "version": "1.0.0",
+  "name": {
+    "en": "Focus timer",
+    "es": "Temporizador de concentración"
+  },
+  "summary": {
+    "en": "Starts a focus session (25 minutes by default) and taps you with a notification when it's time for a break.",
+    "es": "Empieza una sesión de concentración (25 minutos por defecto) y te avisa con una notificación cuando toca descansar."
+  },
+  "category": "time",
+  "kind": "script",
+  "entry": "main.js",
+  "inputs": [
+    {
+      "name": "minutes",
+      "type": "integer",
+      "description": "Focus minutes, 1 to 180",
+      "default": 25
+    },
+    {
+      "name": "breakMinutes",
+      "type": "integer",
+      "description": "Break minutes",
+      "default": 5
+    }
+  ],
+  "permissions": [
+    "ui"
+  ],
+  "platforms": [
+    "ios"
+  ],
+  "topics": [
+    "focus",
+    "pomodoro",
+    "focus timer",
+    "concentración",
+    "pomodoro",
+    "temporizador de concentración"
+  ],
+  "propose": {
+    "en": "Want to start a 25 minute focus session?",
+    "es": "¿Empezamos una sesión de concentración de 25 minutos?"
+  },
+  "examples": [
+    {
+      "input": {},
+      "contains": [
+        "25 minutes"
+      ],
+      "data": {
+        "minutes": 25,
+        "scheduled": true
+      }
+    },
+    {
+      "input": {
+        "minutes": 50,
+        "breakMinutes": 10
+      },
+      "contains": [
+        "50 minutes",
+        "10"
+      ],
+      "data": {
+        "minutes": 50
+      }
+    }
+  ]
+}

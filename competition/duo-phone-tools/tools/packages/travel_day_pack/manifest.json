@@ -1,0 +1,84 @@
+{
+ "id": "travel_day_pack",
+ "version": "1.0.0",
+ "name": {
+  "en": "Travel day pack",
+  "es": "Kit para el día del viaje"
+ },
+ "summary": {
+  "en": "For a flight: when to leave for the airport, an alert then, a battery check and a packing list in Reminders, after one Face ID.",
+  "es": "Para un vuelo: cuándo salir al aeropuerto, un aviso entonces, la batería y una lista para la maleta en Recordatorios, con un solo Face ID."
+ },
+ "category": "travel",
+ "kind": "script",
+ "entry": "main.js",
+ "inputs": [
+  {
+   "name": "departsInMinutes",
+   "type": "integer",
+   "description": "Flight leaves in this many minutes, when it's not in the calendar"
+  },
+  {
+   "name": "airport",
+   "type": "string",
+   "default": "airport"
+  },
+  {
+   "name": "items",
+   "type": "string",
+   "default": "Passport, Phone charger, Headphones, Boarding pass"
+  }
+ ],
+ "permissions": [
+  "calendar",
+  "reminders",
+  "location",
+  "system.info",
+  "ui"
+ ],
+ "platforms": [
+  "ios"
+ ],
+ "topics": [
+  "flight today",
+  "travel day",
+  "going to the airport",
+  "packing list",
+  "vuelo hoy",
+  "día de viaje",
+  "ir al aeropuerto",
+  "maleta"
+ ],
+ "propose": {
+  "en": "Want me to get your travel day ready?",
+  "es": "¿Quieres que te prepare el día del viaje?"
+ },
+ "examples": [
+  {
+   "input": {
+    "departsInMinutes": 300
+   },
+   "contains": [
+    "Leave for",
+    "Battery"
+   ]
+  },
+  {
+   "input": {
+    "departsInMinutes": 300
+   },
+   "fixtures": {
+    "@faceID": "no"
+   },
+   "contains": [
+    "nothing"
+   ]
+  },
+  {
+   "input": {},
+   "contains": [
+    "No flight"
+   ]
+  }
+ ]
+}

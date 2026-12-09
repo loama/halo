@@ -1,0 +1,80 @@
+{
+  "id": "regex_test",
+  "version": "1.0.0",
+  "name": {
+    "en": "Test a regular expression",
+    "es": "Probar una expresión regular"
+  },
+  "summary": {
+    "en": "Runs a regular expression on text and lists every match with its groups.",
+    "es": "Aplica una expresión regular a un texto y lista cada coincidencia con sus grupos."
+  },
+  "category": "developer",
+  "kind": "script",
+  "entry": "main.js",
+  "inputs": [
+    {
+      "name": "pattern",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "text",
+      "type": "string",
+      "required": true
+    },
+    {
+      "name": "flags",
+      "type": "string",
+      "default": "g"
+    }
+  ],
+  "permissions": [],
+  "triggers": [],
+  "topics": [
+    "regex",
+    "regular expression",
+    "regexp",
+    "expresión regular"
+  ],
+  "propose": {
+    "en": "Want me to test that regular expression?",
+    "es": "¿Pruebo esa expresión regular?"
+  },
+  "examples": [
+    {
+      "input": {
+        "pattern": "(\\d{4})-(\\d{2})",
+        "text": "Due 2026-12 and 2027-01"
+      },
+      "contains": [
+        "2 matches"
+      ],
+      "data": {
+        "count": 2,
+        "first": "2026-12"
+      }
+    },
+    {
+      "input": {
+        "pattern": "cat",
+        "text": "Concatenate CAT",
+        "flags": "gi"
+      },
+      "data": {
+        "count": 2
+      }
+    },
+    {
+      "input": {
+        "pattern": "(",
+        "text": "x"
+      },
+      "error": "pattern"
+    }
+  ],
+  "platforms": [
+    "macos",
+    "ios"
+  ]
+}

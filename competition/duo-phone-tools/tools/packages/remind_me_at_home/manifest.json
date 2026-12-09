@@ -1,0 +1,91 @@
+{
+ "id": "remind_me_at_home",
+ "version": "1.0.0",
+ "name": {
+  "en": "Remind me when I get home",
+  "es": "Recuérdamelo al llegar a casa"
+ },
+ "summary": {
+  "en": "Sets a reminder that pops up when you arrive home; home is learned from where you spend the night or saved by you.",
+  "es": "Pone un recordatorio que salta al llegar a casa; casa se aprende de dónde pasas la noche o la guardas tú."
+ },
+ "category": "home",
+ "kind": "script",
+ "entry": "main.js",
+ "inputs": [
+  {
+   "name": "text",
+   "type": "string",
+   "required": true
+  },
+  {
+   "name": "setHomeHere",
+   "type": "boolean",
+   "default": false
+  }
+ ],
+ "permissions": [
+  "location",
+  "location.always"
+ ],
+ "platforms": [
+  "ios"
+ ],
+ "topics": [
+  "when I get home",
+  "remind me at home",
+  "at home",
+  "when I'm home",
+  "cuando llegue a casa",
+  "en casa",
+  "recuérdamelo en casa",
+  "al llegar a casa"
+ ],
+ "propose": {
+  "en": "Want me to remind you when you get home?",
+  "es": "¿Quieres que te lo recuerde al llegar a casa?"
+ },
+ "examples": [
+  {
+   "input": {
+    "text": "Take out the trash"
+   },
+   "contains": [
+    "when you get home",
+    "Take out the trash"
+   ]
+  },
+  {
+   "input": {
+    "text": "Water the plants",
+    "setHomeHere": true
+   },
+   "contains": [
+    "Saved this place as home"
+   ]
+  },
+  {
+   "input": {
+    "text": "Call mum"
+   },
+   "fixtures": {
+    "@visits": "none"
+   },
+   "contains": [
+    "don't know where home is"
+   ]
+  },
+  {
+   "input": {
+    "text": "Call mum"
+   },
+   "fixtures": {
+    "@store.remind_me_at_home": "{\"home\":{\"lat\":40.4189,\"lon\":-3.6735}}",
+    "@confirm": "no"
+   },
+   "contains": [
+    "didn't set"
+   ]
+  }
+ ]
+}

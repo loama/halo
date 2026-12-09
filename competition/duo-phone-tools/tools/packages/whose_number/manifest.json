@@ -1,0 +1,59 @@
+{
+  "id": "whose_number",
+  "version": "1.0.0",
+  "name": {
+    "en": "Whose number is this?",
+    "es": "¿De quién es este número?"
+  },
+  "summary": {
+    "en": "Looks up a phone number in your contacts and says whose it is.",
+    "es": "Busca un número de teléfono en tus contactos y te dice de quién es."
+  },
+  "category": "productivity",
+  "kind": "script",
+  "entry": "main.js",
+  "inputs": [
+    {
+      "name": "number",
+      "type": "string",
+      "required": true
+    }
+  ],
+  "permissions": [
+    "contacts"
+  ],
+  "platforms": [
+    "ios"
+  ],
+  "topics": [
+    "whose number",
+    "who called",
+    "unknown number",
+    "de quién es este número",
+    "quién me ha llamado",
+    "número desconocido"
+  ],
+  "propose": {
+    "en": "Want me to check whose number that is?",
+    "es": "¿Quieres que mire de quién es ese número?"
+  },
+  "examples": [
+    {
+      "input": {
+        "number": "+34 699 111 222"
+      },
+      "contains": [
+        "isn't in your contacts"
+      ],
+      "data": {
+        "found": false
+      }
+    },
+    {
+      "input": {
+        "number": "hello"
+      },
+      "error": "doesn't look like a phone number"
+    }
+  ]
+}

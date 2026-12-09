@@ -1,0 +1,78 @@
+{
+  "id": "iphone_battery_tips",
+  "version": "1.0.0",
+  "name": {
+    "en": "iPhone battery tips",
+    "es": "Consejos de batería del iPhone"
+  },
+  "summary": {
+    "en": "Checks the iPhone's charge, Low Power Mode, heat and network, and says what will make the battery last.",
+    "es": "Mira la carga del iPhone, el modo de bajo consumo, el calor y la red, y te dice qué hará que la batería dure más."
+  },
+  "category": "system",
+  "kind": "script",
+  "entry": "main.js",
+  "inputs": [],
+  "permissions": [
+    "system.info"
+  ],
+  "platforms": [
+    "ios"
+  ],
+  "topics": [
+    "battery",
+    "battery life",
+    "low battery",
+    "low power mode",
+    "batería",
+    "poca batería",
+    "modo de bajo consumo",
+    "dura la batería"
+  ],
+  "propose": {
+    "en": "Want a few tips to make your battery last?",
+    "es": "¿Quieres unos consejos para que te dure la batería?"
+  },
+  "examples": [
+    {
+      "input": {},
+      "contains": [
+        "18%",
+        "Low Power Mode"
+      ],
+      "data": {
+        "percent": 18,
+        "charging": false
+      }
+    },
+    {
+      "input": {},
+      "contains": [
+        "15%",
+        "charging",
+        "warm"
+      ],
+      "data": {
+        "percent": 15,
+        "charging": true,
+        "hot": true
+      },
+      "fixtures": {
+        "@battery": "15 charging lowpower hot"
+      }
+    },
+    {
+      "input": {},
+      "contains": [
+        "cellular"
+      ],
+      "data": {
+        "cellular": true
+      },
+      "fixtures": {
+        "@battery": "60 unplugged",
+        "@network": "cellular"
+      }
+    }
+  ]
+}

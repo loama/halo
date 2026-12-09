@@ -1,0 +1,68 @@
+{
+  "id": "today_agenda_phone",
+  "version": "1.0.0",
+  "name": {
+    "en": "My day",
+    "es": "Mi día"
+  },
+  "summary": {
+    "en": "Sums up today's and tomorrow's events from your calendar: how many, what's next and your longest free stretch.",
+    "es": "Resume los eventos de hoy y mañana de tu calendario: cuántos hay, cuál es el siguiente y tu rato libre más largo."
+  },
+  "category": "productivity",
+  "kind": "script",
+  "entry": "main.js",
+  "inputs": [
+    {
+      "name": "days",
+      "type": "integer",
+      "default": 2,
+      "description": "1 to 7"
+    }
+  ],
+  "permissions": [
+    "calendar"
+  ],
+  "platforms": [
+    "ios"
+  ],
+  "topics": [
+    "agenda",
+    "my day",
+    "what's next",
+    "calendar today",
+    "schedule",
+    "mi día",
+    "agenda de hoy",
+    "qué tengo hoy",
+    "próximo evento"
+  ],
+  "propose": {
+    "en": "Want a quick look at your day?",
+    "es": "¿Quieres un repaso rápido de tu día?"
+  },
+  "examples": [
+    {
+      "input": {},
+      "contains": [
+        "Acme sync",
+        "2 events"
+      ],
+      "data": {
+        "count": 2,
+        "next": "Acme sync"
+      }
+    },
+    {
+      "input": {
+        "days": 1
+      },
+      "contains": [
+        "Nothing on your calendar"
+      ],
+      "data": {
+        "count": 0
+      }
+    }
+  ]
+}

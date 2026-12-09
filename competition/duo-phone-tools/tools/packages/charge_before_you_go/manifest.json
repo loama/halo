@@ -1,0 +1,88 @@
+{
+  "id": "charge_before_you_go",
+  "version": "1.0.0",
+  "name": {
+    "en": "Charge before you go",
+    "es": "Carga antes de salir"
+  },
+  "summary": {
+    "en": "When the battery is low and you have an event coming up, reminds you to charge before you leave.",
+    "es": "Si la batería está baja y tienes un evento pronto, te recuerda cargar antes de salir."
+  },
+  "category": "productivity",
+  "kind": "script",
+  "entry": "main.js",
+  "inputs": [
+    {
+      "name": "hours",
+      "type": "integer",
+      "description": "How far ahead to look, in hours (1 to 48)",
+      "default": 6
+    },
+    {
+      "name": "below",
+      "type": "integer",
+      "description": "Battery level that counts as low",
+      "default": 40
+    }
+  ],
+  "permissions": [
+    "system.info",
+    "calendar",
+    "ui"
+  ],
+  "platforms": [
+    "ios"
+  ],
+  "topics": [
+    "charge",
+    "charge my phone",
+    "battery before meeting",
+    "cargar",
+    "cargar el móvil",
+    "batería antes de salir"
+  ],
+  "propose": {
+    "en": "Your battery is low and you have something coming up. Want a reminder to charge first?",
+    "es": "Tienes poca batería y algo pronto. ¿Te recuerdo cargar antes?"
+  },
+  "examples": [
+    {
+      "input": {
+        "hours": 48
+      },
+      "contains": [
+        "Acme sync",
+        "remind you"
+      ],
+      "data": {
+        "scheduled": true
+      }
+    },
+    {
+      "input": {
+        "hours": 48
+      },
+      "contains": [
+        "enough"
+      ],
+      "data": {
+        "scheduled": false
+      },
+      "fixtures": {
+        "@battery": "80 unplugged"
+      }
+    },
+    {
+      "input": {
+        "hours": 1
+      },
+      "contains": [
+        "Nothing"
+      ],
+      "data": {
+        "scheduled": false
+      }
+    }
+  ]
+}

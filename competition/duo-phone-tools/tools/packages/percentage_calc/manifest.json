@@ -1,0 +1,105 @@
+{
+  "id": "percentage_calc",
+  "version": "1.0.0",
+  "name": {
+    "en": "Percentages",
+    "es": "Porcentajes"
+  },
+  "summary": {
+    "en": "Works out x% of a number, the percent change from one number to another, or what percent one number is of another.",
+    "es": "Calcula el x% de un número, el cambio porcentual de un número a otro, o qué porcentaje es un número de otro."
+  },
+  "category": "math",
+  "kind": "script",
+  "entry": "main.js",
+  "inputs": [
+    {
+      "name": "mode",
+      "type": "string",
+      "required": true,
+      "description": "of: a% of b; change: from a to b; what: a is what % of b",
+      "options": [
+        "of",
+        "change",
+        "what"
+      ]
+    },
+    {
+      "name": "a",
+      "type": "number",
+      "required": true
+    },
+    {
+      "name": "b",
+      "type": "number",
+      "required": true
+    }
+  ],
+  "permissions": [],
+  "triggers": [],
+  "topics": [
+    "percent",
+    "percentage",
+    "% of",
+    "percent change",
+    "discount",
+    "porcentaje",
+    "por ciento",
+    "descuento",
+    "cuánto subió"
+  ],
+  "propose": {
+    "en": "Want me to work out the percentage?",
+    "es": "¿Calculo el porcentaje?"
+  },
+  "examples": [
+    {
+      "input": {
+        "mode": "of",
+        "a": 15,
+        "b": 200
+      },
+      "contains": [
+        "15% of 200 is 30"
+      ],
+      "data": {
+        "result": 30
+      }
+    },
+    {
+      "input": {
+        "mode": "change",
+        "a": 80,
+        "b": 100
+      },
+      "contains": [
+        "up 25%"
+      ],
+      "data": {
+        "result": 25
+      }
+    },
+    {
+      "input": {
+        "mode": "what",
+        "a": 30,
+        "b": 120
+      },
+      "data": {
+        "result": 25
+      }
+    },
+    {
+      "input": {
+        "mode": "change",
+        "a": 0,
+        "b": 5
+      },
+      "error": "zero"
+    }
+  ],
+  "platforms": [
+    "macos",
+    "ios"
+  ]
+}

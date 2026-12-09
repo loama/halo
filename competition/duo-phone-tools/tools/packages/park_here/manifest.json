@@ -1,0 +1,83 @@
+{
+ "id": "park_here",
+ "version": "1.0.0",
+ "name": {
+  "en": "Remember where I parked",
+  "es": "Recordar dónde aparqué"
+ },
+ "summary": {
+  "en": "Saves where your car is now, with a note or level, and reminds you when you're back near it.",
+  "es": "Guarda dónde está tu coche ahora, con una nota o planta, y te avisa cuando vuelvas cerca."
+ },
+ "category": "travel",
+ "kind": "script",
+ "entry": "main.js",
+ "inputs": [
+  {
+   "name": "note",
+   "type": "string",
+   "default": ""
+  },
+  {
+   "name": "level",
+   "type": "string",
+   "default": ""
+  }
+ ],
+ "permissions": [
+  "location"
+ ],
+ "platforms": [
+  "ios"
+ ],
+ "topics": [
+  "parked",
+  "park here",
+  "where I parked",
+  "parking",
+  "aparqué",
+  "he aparcado",
+  "aparcamiento",
+  "dónde dejé el coche"
+ ],
+ "propose": {
+  "en": "Want me to remember where you parked?",
+  "es": "¿Quieres que recuerde dónde has aparcado?"
+ },
+ "examples": [
+  {
+   "input": {},
+   "contains": [
+    "Saved where you parked"
+   ]
+  },
+  {
+   "input": {
+    "note": "Blue pillar",
+    "level": "-2"
+   },
+   "contains": [
+    "level -2",
+    "Blue pillar"
+   ]
+  },
+  {
+   "input": {},
+   "fixtures": {
+    "@confirm": "no"
+   },
+   "contains": [
+    "didn't save"
+   ]
+  },
+  {
+   "input": {},
+   "fixtures": {
+    "@deny": "locationWhenInUse"
+   },
+   "contains": [
+    "can't"
+   ]
+  }
+ ]
+}

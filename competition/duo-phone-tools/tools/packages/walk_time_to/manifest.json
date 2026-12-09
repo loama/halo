@@ -1,0 +1,64 @@
+{
+ "id": "walk_time_to",
+ "version": "1.0.0",
+ "name": {
+  "en": "Walking time",
+  "es": "Tiempo andando"
+ },
+ "summary": {
+  "en": "Says how long it takes to walk somewhere from here.",
+  "es": "Dice cuánto se tarda andando a un sitio desde aquí."
+ },
+ "category": "travel",
+ "kind": "script",
+ "entry": "main.js",
+ "inputs": [
+  {
+   "name": "place",
+   "type": "string",
+   "required": true
+  }
+ ],
+ "permissions": [
+  "location"
+ ],
+ "platforms": [
+  "ios"
+ ],
+ "topics": [
+  "walk to",
+  "how far on foot",
+  "walking time",
+  "minutes walking",
+  "andando hasta",
+  "a pie",
+  "cuánto se tarda andando",
+  "caminar hasta"
+ ],
+ "propose": {
+  "en": "Want to know how long the walk is?",
+  "es": "¿Quieres saber cuánto se tarda andando?"
+ },
+ "examples": [
+  {
+   "input": {
+    "place": "coffee"
+   },
+   "contains": [
+    "on foot",
+    "Café Comercial"
+   ]
+  },
+  {
+   "input": {
+    "place": "coffee"
+   },
+   "fixtures": {
+    "@deny": "locationWhenInUse"
+   },
+   "contains": [
+    "can't"
+   ]
+  }
+ ]
+}

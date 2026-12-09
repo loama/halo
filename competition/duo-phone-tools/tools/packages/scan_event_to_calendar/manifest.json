@@ -1,0 +1,90 @@
+{
+  "id": "scan_event_to_calendar",
+  "version": "1.0.0",
+  "name": {
+    "en": "Scan an event to Calendar",
+    "es": "Escanear un evento al calendario"
+  },
+  "summary": {
+    "en": "Reads a poster, ticket or invitation with the camera, finds the date, time and title, and adds the event after you confirm.",
+    "es": "Lee un cartel, entrada o invitación con la cámara, busca la fecha, la hora y el título, y añade el evento cuando lo confirmas."
+  },
+  "category": "productivity",
+  "kind": "script",
+  "entry": "main.js",
+  "inputs": [
+    {
+      "name": "text",
+      "type": "string",
+      "description": "Text to read instead of scanning"
+    },
+    {
+      "name": "minutes",
+      "type": "integer",
+      "default": 120
+    }
+  ],
+  "permissions": [
+    "camera",
+    "calendar.write"
+  ],
+  "platforms": [
+    "ios"
+  ],
+  "topics": [
+    "poster",
+    "ticket",
+    "invitation",
+    "add event",
+    "save the date",
+    "cartel",
+    "entrada",
+    "invitación",
+    "añadir evento"
+  ],
+  "propose": {
+    "en": "Want me to read that and add it to your calendar?",
+    "es": "¿Quieres que lo lea y lo añada a tu calendario?"
+  },
+  "examples": [
+    {
+      "input": {
+        "text": "Concierto Rosalía\nWiZink Center\n20/06/2027 21:30"
+      },
+      "contains": [
+        "Added",
+        "Concierto Rosalía",
+        "2027-06-20T21:30"
+      ],
+      "data": {
+        "added": 1
+      }
+    },
+    {
+      "input": {
+        "text": "Team dinner\n2027-03-05 20:00"
+      },
+      "contains": [
+        "Didn't add"
+      ],
+      "data": {
+        "added": 0
+      },
+      "fixtures": {
+        "@confirm": "no"
+      }
+    },
+    {
+      "input": {},
+      "contains": [
+        "couldn't find a date"
+      ],
+      "data": {
+        "added": 0
+      },
+      "fixtures": {
+        "@scan": "flight"
+      }
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "id": "scan_to_reminders",
+  "version": "1.0.0",
+  "name": {
+    "en": "Scan a list to Reminders",
+    "es": "Escanear una lista a Recordatorios"
+  },
+  "summary": {
+    "en": "Scans a handwritten or printed list and adds each line as a reminder, after you see them and say yes.",
+    "es": "Escanea una lista escrita o impresa y añade cada línea como recordatorio, cuando las ves y dices que sí."
+  },
+  "category": "productivity",
+  "kind": "script",
+  "entry": "main.js",
+  "inputs": [
+    {
+      "name": "list",
+      "type": "string",
+      "description": "Reminders list name"
+    }
+  ],
+  "permissions": [
+    "camera",
+    "reminders"
+  ],
+  "platforms": [
+    "ios"
+  ],
+  "topics": [
+    "scan list",
+    "to do list",
+    "shopping list",
+    "whiteboard",
+    "escanear lista",
+    "lista de la compra",
+    "lista de tareas",
+    "pizarra"
+  ],
+  "propose": {
+    "en": "Want me to scan that list into Reminders?",
+    "es": "¿Quieres que escanee esa lista a Recordatorios?"
+  },
+  "examples": [
+    {
+      "input": {},
+      "contains": [
+        "Added 7 reminders"
+      ],
+      "data": {
+        "added": 7
+      },
+      "fixtures": {
+        "@scan": "flight"
+      }
+    },
+    {
+      "input": {},
+      "contains": [
+        "Didn't add"
+      ],
+      "data": {
+        "added": 0
+      },
+      "fixtures": {
+        "@scan": "plain",
+        "@confirm": "no"
+      }
+    },
+    {
+      "input": {
+        "list": "Shopping"
+      },
+      "contains": [
+        "Added 1 reminder",
+        "Shopping"
+      ],
+      "data": {
+        "added": 1
+      },
+      "fixtures": {
+        "@scan": "plain"
+      }
+    }
+  ]
+}

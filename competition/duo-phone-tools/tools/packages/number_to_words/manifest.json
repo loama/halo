@@ -1,0 +1,97 @@
+{
+  "id": "number_to_words",
+  "version": "1.0.0",
+  "name": {
+    "en": "Number in words",
+    "es": "Número en letras"
+  },
+  "summary": {
+    "en": "Writes a number out in words in English or Spanish, as for a check or a contract.",
+    "es": "Escribe un número en letras en inglés o español, como en un cheque o un contrato."
+  },
+  "category": "text",
+  "kind": "script",
+  "entry": "main.js",
+  "inputs": [
+    {
+      "name": "number",
+      "type": "number",
+      "required": true
+    },
+    {
+      "name": "language",
+      "type": "string",
+      "default": "",
+      "options": [
+        "",
+        "en",
+        "es"
+      ]
+    }
+  ],
+  "permissions": [],
+  "triggers": [],
+  "topics": [
+    "in words",
+    "spell out",
+    "write out the number",
+    "en letras",
+    "escribir el número",
+    "con letras"
+  ],
+  "propose": {
+    "en": "Want that number written out in words?",
+    "es": "¿Escribo ese número en letras?"
+  },
+  "examples": [
+    {
+      "input": {
+        "number": 1234,
+        "language": "en"
+      },
+      "data": {
+        "result": "one thousand two hundred thirty-four"
+      }
+    },
+    {
+      "input": {
+        "number": 1234,
+        "language": "es"
+      },
+      "data": {
+        "result": "mil doscientos treinta y cuatro"
+      }
+    },
+    {
+      "input": {
+        "number": 21,
+        "language": "es"
+      },
+      "data": {
+        "result": "veintiuno"
+      }
+    },
+    {
+      "input": {
+        "number": 2000001,
+        "language": "es"
+      },
+      "data": {
+        "result": "dos millones uno"
+      }
+    },
+    {
+      "input": {
+        "number": -15.5,
+        "language": "en"
+      },
+      "data": {
+        "result": "minus fifteen point five"
+      }
+    }
+  ],
+  "platforms": [
+    "macos",
+    "ios"
+  ]
+}

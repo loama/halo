@@ -1,0 +1,106 @@
+{
+  "id": "unit_convert",
+  "version": "1.0.0",
+  "name": {
+    "en": "Convert units",
+    "es": "Convertir unidades"
+  },
+  "summary": {
+    "en": "Converts length, weight, volume, temperature, speed, area, data, time, energy and pressure, exactly.",
+    "es": "Convierte longitud, peso, volumen, temperatura, velocidad, área, datos, tiempo, energía y presión, con exactitud."
+  },
+  "category": "units",
+  "kind": "script",
+  "entry": "main.js",
+  "inputs": [
+    {
+      "name": "value",
+      "type": "number",
+      "required": true
+    },
+    {
+      "name": "from",
+      "type": "string",
+      "required": true,
+      "description": "Unit like mi, kg, °F, mph, GB"
+    },
+    {
+      "name": "to",
+      "type": "string",
+      "required": true
+    }
+  ],
+  "permissions": [],
+  "triggers": [],
+  "topics": [
+    "convert",
+    "in km",
+    "in miles",
+    "fahrenheit",
+    "celsius",
+    "pounds",
+    "kilos",
+    "ounces",
+    "feet",
+    "inches",
+    "convertir",
+    "en kilómetros",
+    "en millas",
+    "libras",
+    "pulgadas",
+    "pies"
+  ],
+  "propose": {
+    "en": "Want the exact conversion?",
+    "es": "¿Quieres la conversión exacta?"
+  },
+  "examples": [
+    {
+      "input": {
+        "value": 10,
+        "from": "mi",
+        "to": "km"
+      },
+      "contains": [
+        "16.0934"
+      ],
+      "data": {
+        "result": 16.09344
+      }
+    },
+    {
+      "input": {
+        "value": 100,
+        "from": "°F",
+        "to": "C"
+      },
+      "contains": [
+        "37.7778"
+      ]
+    },
+    {
+      "input": {
+        "value": 2,
+        "from": "GB",
+        "to": "MB"
+      },
+      "data": {
+        "result": 2000
+      }
+    },
+    {
+      "input": {
+        "value": 3,
+        "from": "kg",
+        "to": "lb"
+      },
+      "contains": [
+        "6.6139"
+      ]
+    }
+  ],
+  "platforms": [
+    "macos",
+    "ios"
+  ]
+}

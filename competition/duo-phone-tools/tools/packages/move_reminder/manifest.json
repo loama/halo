@@ -1,0 +1,76 @@
+{
+  "id": "move_reminder",
+  "version": "1.0.0",
+  "name": {
+    "en": "Move reminder",
+    "es": "Recordatorio para moverte"
+  },
+  "summary": {
+    "en": "If you're behind on steps for this time of day, schedules a nudge to take a short walk.",
+    "es": "Si vas por detrás en pasos para esta hora, programa un aviso para dar un paseo corto."
+  },
+  "category": "health",
+  "kind": "script",
+  "entry": "main.js",
+  "inputs": [
+    {
+      "name": "goal",
+      "type": "integer",
+      "description": "Daily step goal",
+      "default": 8000
+    },
+    {
+      "name": "minutes",
+      "type": "integer",
+      "description": "Minutes from now for the nudge",
+      "default": 30
+    }
+  ],
+  "permissions": [
+    "motion",
+    "ui"
+  ],
+  "platforms": [
+    "ios"
+  ],
+  "topics": [
+    "move",
+    "walk reminder",
+    "sitting too long",
+    "get up",
+    "moverme",
+    "recordatorio para andar",
+    "mucho rato sentado"
+  ],
+  "propose": {
+    "en": "You're behind on steps today. Want a nudge to take a walk?",
+    "es": "Vas por detrás en pasos hoy. ¿Te aviso para dar un paseo?"
+  },
+  "examples": [
+    {
+      "input": {},
+      "contains": [
+        "walk",
+        "remind you"
+      ],
+      "data": {
+        "scheduled": true
+      },
+      "fixtures": {
+        "@steps": "0,0,0,0,0,0,0"
+      }
+    },
+    {
+      "input": {},
+      "contains": [
+        "on track"
+      ],
+      "data": {
+        "scheduled": false
+      },
+      "fixtures": {
+        "@steps": "0,0,0,0,0,0,20000"
+      }
+    }
+  ]
+}

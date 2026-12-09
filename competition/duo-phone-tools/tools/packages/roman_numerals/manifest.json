@@ -1,0 +1,63 @@
+{
+  "id": "roman_numerals",
+  "version": "1.0.0",
+  "name": {
+    "en": "Roman numerals",
+    "es": "Números romanos"
+  },
+  "summary": {
+    "en": "Converts numbers to Roman numerals and back, 1 to 3999.",
+    "es": "Convierte números a romanos y al revés, del 1 al 3999."
+  },
+  "category": "math",
+  "kind": "script",
+  "entry": "main.js",
+  "inputs": [
+    {
+      "name": "value",
+      "type": "string",
+      "required": true,
+      "description": "A number like 2026 or numerals like MMXXVI"
+    }
+  ],
+  "permissions": [],
+  "triggers": [],
+  "topics": [
+    "roman numeral",
+    "roman numerals",
+    "números romanos",
+    "en romanos"
+  ],
+  "propose": {
+    "en": "Want that in Roman numerals?",
+    "es": "¿Lo quieres en números romanos?"
+  },
+  "examples": [
+    {
+      "input": {
+        "value": "2026"
+      },
+      "data": {
+        "result": "MMXXVI"
+      }
+    },
+    {
+      "input": {
+        "value": "MCMXCIV"
+      },
+      "data": {
+        "result": 1994
+      }
+    },
+    {
+      "input": {
+        "value": "IIII"
+      },
+      "error": "numeral"
+    }
+  ],
+  "platforms": [
+    "macos",
+    "ios"
+  ]
+}

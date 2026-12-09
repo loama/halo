@@ -1,0 +1,75 @@
+{
+  "id": "contrast_check",
+  "version": "1.0.0",
+  "name": {
+    "en": "Color contrast check",
+    "es": "Comprobar contraste de color"
+  },
+  "summary": {
+    "en": "Checks the contrast ratio of text on a background against WCAG 2 AA and AAA.",
+    "es": "Comprueba el contraste de un texto sobre un fondo según WCAG 2 AA y AAA."
+  },
+  "category": "developer",
+  "kind": "script",
+  "entry": "main.js",
+  "inputs": [
+    {
+      "name": "foreground",
+      "type": "string",
+      "required": true,
+      "description": "Text color"
+    },
+    {
+      "name": "background",
+      "type": "string",
+      "required": true,
+      "description": "Background color"
+    }
+  ],
+  "permissions": [],
+  "triggers": [],
+  "topics": [
+    "contrast",
+    "accessibility",
+    "wcag",
+    "readable",
+    "contraste",
+    "accesibilidad",
+    "legible"
+  ],
+  "propose": {
+    "en": "Want me to check whether that text is readable enough?",
+    "es": "¿Compruebo si ese texto se lee bien?"
+  },
+  "examples": [
+    {
+      "input": {
+        "foreground": "#000000",
+        "background": "#FFFFFF"
+      },
+      "contains": [
+        "21:1"
+      ],
+      "data": {
+        "ratio": 21,
+        "aa": true,
+        "aaa": true
+      }
+    },
+    {
+      "input": {
+        "foreground": "#777777",
+        "background": "white"
+      },
+      "data": {
+        "ratio": 4.48,
+        "aa": false,
+        "aaLarge": true
+      }
+    }
+  ],
+  "platforms": [
+    "macos",
+    "ios"
+  ]
+}

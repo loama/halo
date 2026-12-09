@@ -1,0 +1,87 @@
+{
+  "id": "tip_split",
+  "version": "1.0.0",
+  "name": {
+    "en": "Tip and split",
+    "es": "Propina y división"
+  },
+  "summary": {
+    "en": "Adds the tip to a bill and splits it between people, rounding up each share if you like.",
+    "es": "Suma la propina a una cuenta y la divide entre personas, redondeando cada parte hacia arriba si quieres."
+  },
+  "category": "math",
+  "kind": "script",
+  "entry": "main.js",
+  "inputs": [
+    {
+      "name": "bill",
+      "type": "number",
+      "required": true
+    },
+    {
+      "name": "tip_percent",
+      "type": "number",
+      "default": 15
+    },
+    {
+      "name": "people",
+      "type": "integer",
+      "default": 1
+    },
+    {
+      "name": "round_up",
+      "type": "boolean",
+      "description": "Round each share up to a whole amount",
+      "default": false
+    }
+  ],
+  "permissions": [],
+  "triggers": [],
+  "topics": [
+    "tip",
+    "split the bill",
+    "split the check",
+    "each pay",
+    "propina",
+    "dividir la cuenta",
+    "cuánto paga cada uno",
+    "pagar a medias"
+  ],
+  "propose": {
+    "en": "Want me to work out the tip and each person's share?",
+    "es": "¿Calculo la propina y cuánto paga cada uno?"
+  },
+  "examples": [
+    {
+      "input": {
+        "bill": 120,
+        "tip_percent": 20,
+        "people": 4
+      },
+      "contains": [
+        "36.00 each"
+      ],
+      "data": {
+        "tip": 24,
+        "total": 144,
+        "each": 36
+      }
+    },
+    {
+      "input": {
+        "bill": 100,
+        "tip_percent": 10,
+        "people": 3,
+        "round_up": true
+      },
+      "data": {
+        "each": 37,
+        "total": 111
+      }
+    }
+  ],
+  "platforms": [
+    "macos",
+    "ios"
+  ]
+}

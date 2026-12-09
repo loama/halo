@@ -1,0 +1,101 @@
+{
+  "id": "nfc_tag_setup",
+  "version": "1.0.0",
+  "name": {
+    "en": "Set up an NFC tag",
+    "es": "Configurar una etiqueta NFC"
+  },
+  "summary": {
+    "en": "Writes a link, a shortcut or a Duo tool onto an NFC tag, so tapping it does that. Asks for Face ID first.",
+    "es": "Escribe en una etiqueta NFC un enlace, un atajo o una herramienta de Duo, para que al acercarla lo haga. Pide Face ID antes."
+  },
+  "category": "productivity",
+  "kind": "script",
+  "entry": "main.js",
+  "inputs": [
+    {
+      "name": "action",
+      "type": "string",
+      "description": "What the tag does: a link, shortcut or tool",
+      "default": "shortcut",
+      "options": [
+        "link",
+        "shortcut",
+        "tool"
+      ]
+    },
+    {
+      "name": "value",
+      "type": "string",
+      "required": true,
+      "description": "The https link, the shortcut's name or the Duo tool id"
+    },
+    {
+      "name": "label",
+      "type": "string",
+      "description": "A short name written as text on the tag, like desk or car"
+    }
+  ],
+  "permissions": [
+    "nfc.write"
+  ],
+  "platforms": [
+    "ios"
+  ],
+  "topics": [
+    "write nfc",
+    "nfc tag",
+    "nfc automation",
+    "program tag",
+    "escribir nfc",
+    "etiqueta nfc",
+    "automatización nfc"
+  ],
+  "propose": {
+    "en": "Want to turn an NFC tag into a button for this?",
+    "es": "¿Quieres convertir una etiqueta NFC en un botón para esto?"
+  },
+  "examples": [
+    {
+      "input": {
+        "action": "shortcut",
+        "value": "Focus",
+        "label": "desk"
+      },
+      "contains": [
+        "shortcuts://run-shortcut?name=Focus",
+        "desk"
+      ],
+      "data": {
+        "written": true
+      }
+    },
+    {
+      "input": {
+        "action": "link",
+        "value": "https://with-duo.com"
+      },
+      "contains": [
+        "didn't write"
+      ],
+      "data": {
+        "written": false
+      },
+      "fixtures": {
+        "@faceID": "no"
+      }
+    },
+    {
+      "input": {
+        "action": "link",
+        "value": "ftp://x"
+      },
+      "contains": [
+        "https"
+      ],
+      "data": {
+        "written": false
+      }
+    }
+  ]
+}
