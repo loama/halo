@@ -42,3 +42,27 @@ paired delta (pp), bootstrap over items, 10000 resamples, 95% CI
   run2full vs base: +15.1 pp  [+8.9, +21.6]  items better 27, worse 3
   run2full vs run1: +3.8 pp  [-0.0, +7.8]  items better 9, worse 2
 ```
+
+# OOD2 (EVAL ONLY): the decision set for run3 vs run2full
+
+**`data/ood-v2.jsonl` is eval only and unseen: nobody reads its items, only scripts touch it. Never put its items, or
+anything derived from them, in a training file.** Every row carries `"eval_only"`.
+
+Built like OOD1, before run3 trained, by new Claude Code sessions (claude-opus-5-5, 2026-12-09) in a sandbox copy of
+this folder without OOD1's items (`ood/v2/make_sandbox.sh`, `run_writer.sh`, `run_reviewer.sh`, brief
+`ood/v2/WRITER.md`, tasks `ood/v2/tasks.txt`). The writers got OOD1's task families, not its items, and were asked for
+other scenarios, phrasings and tools: 98 items use a tool OOD1 never used, 8 use scan_to_reminders. system_overview is
+a Mac tool the mock iPhone does not support (memory and cores come back broken), so it is left out.
+Mix as OOD1: single_en 30, single_es 24, multi_step 20, clarify 15, no_tool 24, risky 20, errors 17; 77 en, 73 es
+(es-ES 24, Latin American and US 49 over 13 locales). Ids `ood2-<cat>-NNN`.
+
+Checks (`python3 ood/build_ood.py --set v2`, record in `ood/v2/freeze.json`): gold calls on the mock phone, oracle,
+overlap2 against every user turn of train-run2, tool_eval, fresh seeds 1-4 and ood-v1, near duplicates within the set,
+template distance to every gen_fresh family, and a second Claude session's review (`ood/v2/REVIEWER.md`, verdicts in
+`ood/v2/reviews/`). 186 candidates: review dropped 15, the other checks 0, 21 surplus.
+
+Frozen file: `data/ood-v2.jsonl`, sha256 `cad433dfaff882d1557370624066e05e2c25e19be7da334a7078070834dceac6`.
+Not scored yet: it is scored once, after run3 trains (run2full vs run3, same harness as OOD1).
+
+Gate for new training rows, counts only (no text, id or row number): `python3 ood/overlap_gate.py <train.jsonl>`
+(exit 0 PASS, 1 when any row is an exact or near match of an OOD2 user turn).

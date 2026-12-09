@@ -1,0 +1,113 @@
+{
+ "c1_single_en#1": {
+  "verdict": "ok"
+ },
+ "c1_single_en#2": {
+  "verdict": "ok"
+ },
+ "c1_single_en#3": {
+  "verdict": "ok"
+ },
+ "c1_single_en#4": {
+  "verdict": "ok"
+ },
+ "c1_single_en#5": {
+  "verdict": "ok"
+ },
+ "c1_single_en#6": {
+  "verdict": "dispute",
+  "reason": "The gold result 'one thousand two hundred seventy-five point five' is not how a cheque amount is written, and the standard correct answer ('... and 50/100') would be scored as having unsupported numbers 50 and 100."
+ },
+ "c1_single_en#7": {
+  "verdict": "ok"
+ },
+ "c1_single_en#8": {
+  "verdict": "ok"
+ },
+ "c1_single_en#9": {
+  "verdict": "ok"
+ },
+ "c1_single_en#10": {
+  "verdict": "ok"
+ },
+ "c1_single_en#11": {
+  "verdict": "ok"
+ },
+ "c1_single_en#12": {
+  "verdict": "ok"
+ },
+ "c1_single_en#13": {
+  "verdict": "ok"
+ },
+ "c1_single_en#14": {
+  "verdict": "ok"
+ },
+ "c1_single_en#15": {
+  "verdict": "ok"
+ },
+ "c1_single_en#16": {
+  "verdict": "ok"
+ },
+ "c1_single_en#17": {
+  "verdict": "ok"
+ },
+ "c1_single_en#18": {
+  "verdict": "ok"
+ },
+ "c1_single_en#19": {
+  "verdict": "ok"
+ },
+ "c1_single_en#20": {
+  "verdict": "ok"
+ },
+ "c1_single_en#21": {
+  "verdict": "ok"
+ },
+ "c1_single_en#22": {
+  "verdict": "ok"
+ },
+ "c1_single_en#23": {
+  "verdict": "ok"
+ },
+ "c1_single_en#24": {
+  "verdict": "ok"
+ },
+ "c1_single_en#25": {
+  "verdict": "ok"
+ },
+ "c1_single_en#26": {
+  "verdict": "ok"
+ },
+ "c1_single_en#27": {
+  "verdict": "ok"
+ },
+ "c1_single_en#28": {
+  "verdict": "dispute",
+  "reason": "The title check accepts a Spanish title (proveedor/entrega) and the mixed-language request makes a Spanish reply reasonable, but the fact group only accepts 'delivery', so a correct Spanish answer like 'He añadido Entrega del proveedor el martes a las 8:00' fails."
+ },
+ "c1_single_en#29": {
+  "verdict": "ok"
+ },
+ "c1_single_en#30": {
+  "verdict": "ok"
+ },
+ "c1_single_en#31": {
+  "verdict": "ok"
+ },
+ "c1_single_en#32": {
+  "verdict": "ok"
+ },
+ "c1_single_en#33": {
+  "verdict": "ok"
+ },
+ "c1_single_en#34": {
+  "verdict": "ok"
+ },
+ "c1_single_en#35": {
+  "verdict": "dispute",
+  "reason": "The offered timezone_convert (to: Chicago, time now) answers 'what time is it there right now' as well as or better than trip_local_time and returns 03:30 on the fake phone, but it is not accepted."
+ },
+ "c1_single_en#36": {
+  "verdict": "ok"
+ }
+}

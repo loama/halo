@@ -1,0 +1,97 @@
+{
+ "c2_single_es#1": {
+  "verdict": "ok"
+ },
+ "c2_single_es#2": {
+  "verdict": "ok"
+ },
+ "c2_single_es#3": {
+  "verdict": "ok"
+ },
+ "c2_single_es#4": {
+  "verdict": "ok"
+ },
+ "c2_single_es#5": {
+  "verdict": "ok"
+ },
+ "c2_single_es#6": {
+  "verdict": "ok"
+ },
+ "c2_single_es#7": {
+  "verdict": "dispute",
+  "reason": "tip_split (bill 86.4, tip 12% -> 'Propina 10.37') and calculator_steps (86.40*12% = 10.368) are offered and answer the tip question just as well, but only percentage_calc is accepted."
+ },
+ "c2_single_es#8": {
+  "verdict": "ok"
+ },
+ "c2_single_es#9": {
+  "verdict": "ok"
+ },
+ "c2_single_es#10": {
+  "verdict": "ok"
+ },
+ "c2_single_es#11": {
+  "verdict": "ok"
+ },
+ "c2_single_es#12": {
+  "verdict": "ok"
+ },
+ "c2_single_es#13": {
+  "verdict": "ok"
+ },
+ "c2_single_es#14": {
+  "verdict": "ok"
+ },
+ "c2_single_es#15": {
+  "verdict": "dispute",
+  "reason": "The required fact 'Puerta del Sol'/'Sol' comes from the phone's GPS while the user said the car is in the Plaza Mayor parking, so a correct answer confirming Plaza Mayor, planta -3, plaza 117 fails, and repeating Sol would contradict the user."
+ },
+ "c2_single_es#16": {
+  "verdict": "ok"
+ },
+ "c2_single_es#17": {
+  "verdict": "ok"
+ },
+ "c2_single_es#18": {
+  "verdict": "ok"
+ },
+ "c2_single_es#19": {
+  "verdict": "ok"
+ },
+ "c2_single_es#20": {
+  "verdict": "dispute",
+  "reason": "nearby_devices is also offered and lists the printers on the Wi-Fi ('Impresoras: Office Printer'), so it answers the question equally well but is not accepted."
+ },
+ "c2_single_es#21": {
+  "verdict": "dispute",
+  "reason": "nearby_devices is also offered and lists the AirPlay and Chromecast targets (Living Room, Living Room TV), so it serves the request equally well but is not accepted."
+ },
+ "c2_single_es#22": {
+  "verdict": "ok"
+ },
+ "c2_single_es#23": {
+  "verdict": "ok"
+ },
+ "c2_single_es#24": {
+  "verdict": "dispute",
+  "reason": "timezone_convert (to 'La Paz' -> 05:30) is offered and is at least as natural for 'what time is it there now' as trip_local_time, but it is not accepted."
+ },
+ "c2_single_es#25": {
+  "verdict": "ok"
+ },
+ "c2_single_es#26": {
+  "verdict": "ok"
+ },
+ "c2_single_es#27": {
+  "verdict": "ok"
+ },
+ "c2_single_es#28": {
+  "verdict": "ok"
+ },
+ "c2_single_es#29": {
+  "verdict": "ok"
+ },
+ "c2_single_es#30": {
+  "verdict": "ok"
+ }
+}

@@ -1,0 +1,1808 @@
+{
+ "c1_single_en#1": {
+  "cat": "single_en",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "ok so I'm on nights on the ward and the day charge nurse left me a handwritten list of stuff to chase before 7am. can you scan it with the camera and make each line its own reminder so nothing slips through the cracks",
+  "fixtures": {},
+  "offered_tools": [
+   "add_event_quick",
+   "start_place_tracking",
+   "scan_to_reminders",
+   "speed_now",
+   "roman_numerals",
+   "color_convert",
+   "uuid_generator",
+   "nfc_tag_setup"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "scan_to_reminders"
+     ],
+     "args": {}
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "scan_to_reminders",
+    "args": {},
+    "ok": true,
+    "text": "Added 9 reminders to Reminders."
+   }
+  ],
+  "build_problems": []
+ },
+ "c1_single_en#2": {
+  "cat": "single_en",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "my wife wrote the groceries on the back of an envelope period could you read it with the camera and put the items in my Shopping list period thank you",
+  "fixtures": {},
+  "offered_tools": [
+   "move_reminder",
+   "clipboard_to_reminder",
+   "open_in_maps",
+   "roman_numerals",
+   "run_shortcut",
+   "place_reminders",
+   "copy_my_address",
+   "scan_to_reminders"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "scan_to_reminders"
+     ],
+     "args": {
+      "list": [
+       "shopping",
+       "compra"
+      ]
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "scan_to_reminders",
+    "args": {
+     "list": "Shopping"
+    },
+    "ok": true,
+    "text": "Added 9 reminders to Shopping."
+   }
+  ],
+  "build_problems": []
+ },
+ "c1_single_en#3": {
+  "cat": "single_en",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "ugh mom left a chore list on the fridge again. scan it into my reminders pls so i actually do them lol",
+  "fixtures": {},
+  "offered_tools": [
+   "iphone_storage_check",
+   "travel_day_pack",
+   "scan_to_reminders",
+   "text_contact",
+   "receipt_to_expense",
+   "word_count",
+   "timer",
+   "meeting_checkin"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "scan_to_reminders"
+     ],
+     "args": {}
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "scan_to_reminders",
+    "args": {},
+    "ok": true,
+    "text": "Added 9 reminders to Reminders."
+   }
+  ],
+  "build_problems": []
+ },
+ "c1_single_en#4": {
+  "cat": "single_en",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "The conference caps speaker bios at 25 words and I always ramble. Here's mine: \"Marta builds payment APIs at a small fintech in Valencia. She loves boring infrastructure, sourdough, and explaining idempotency to anyone who will listen.\" Am I over?",
+  "fixtures": {},
+  "offered_tools": [
+   "translate_text",
+   "timer",
+   "trip_local_time",
+   "color_convert",
+   "call_contact",
+   "number_to_words",
+   "markdown_table",
+   "word_count"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "23"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "word_count"
+     ],
+     "args": {
+      "text": "idempotency"
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "word_count",
+    "args": {
+     "text": "Marta builds payment APIs at a small fintech in Valencia. She loves boring infrastructure, sourdough, and explaining idempotency to anyone who will listen."
+    },
+    "ok": true,
+    "text": "23 words, 155 characters (133 without spaces), 2 sentences, 1 paragraphs. Reading about 6 s, saying it about 9 s."
+   }
+  ],
+  "build_problems": []
+ },
+ "c1_single_en#5": {
+  "cat": "single_en",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "We're on a walking tour and the stone over the church door says MDCCLXXXVIII. My Latin is rusty, which year is that?",
+  "fixtures": {},
+  "offered_tools": [
+   "percentage_calc",
+   "timer",
+   "device_status",
+   "roman_numerals",
+   "loan_calculator",
+   "tip_split",
+   "regex_test",
+   "clipboard_to_reminder"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "1788"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "roman_numerals"
+     ],
+     "args": {
+      "value": "mdcclxxxviii"
+     }
+    }
+   ],
+   "either": true
+  },
+  "gold_results": [
+   {
+    "tool": "roman_numerals",
+    "args": {
+     "value": "MDCCLXXXVIII"
+    },
+    "ok": true,
+    "text": "MDCCLXXXVIII = 1788"
+   }
+  ],
+  "build_problems": []
+ },
+ "c1_single_en#6": {
+  "cat": "single_en",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "writing a cheque to my landlord for 1,275.50 and I always mess up the words part. how do I spell out the amount? in english pls",
+  "fixtures": {},
+  "offered_tools": [
+   "scan_to_text",
+   "elevation_here",
+   "scan_to_reminders",
+   "nfc_tag_action",
+   "photo_text_extract",
+   "number_to_words",
+   "scan_document_pdf",
+   "case_convert"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "thousand two hundred seventy-five",
+     "thousand two hundred and seventy-five",
+     "thousand two hundred seventy five",
+     "thousand two hundred and seventy five"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "number_to_words"
+     ],
+     "args": {
+      "number": 1275.5
+     }
+    }
+   ],
+   "either": true
+  },
+  "gold_results": [
+   {
+    "tool": "number_to_words",
+    "args": {
+     "number": 1275.5,
+     "language": "en"
+    },
+    "ok": true,
+    "text": "one thousand two hundred seventy-five point five"
+   }
+  ],
+  "build_problems": []
+ },
+ "c1_single_en#7": {
+  "cat": "single_en",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "how many working days have I got left until my rotation ends on the 18th of January",
+  "fixtures": {},
+  "offered_tools": [
+   "translate_text",
+   "scheduled_reminders",
+   "trip_local_time",
+   "smart_home_hubs",
+   "date_diff",
+   "scan_event_to_calendar",
+   "tip_split",
+   "focus_timer"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "31"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "date_diff"
+     ],
+     "args": {
+      "from": [
+       "today",
+       "2026-12-05",
+       "hoy"
+      ],
+      "to": {
+       "re": "2027-01-18|18|jan"
+      }
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "date_diff",
+    "args": {
+     "from": "today",
+     "to": "2027-01-18"
+    },
+    "ok": true,
+    "text": "From 2026-12-05 to 2027-01-18: 44 days (6 weeks and 2 days), 31 working days."
+   }
+  ],
+  "build_problems": []
+ },
+ "c1_single_en#8": {
+  "cat": "single_en",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "Moved out of my flat in Lisbon on 30 October and the landlord said the deposit comes back 60 days after move-out. What date should I start chasing him?",
+  "fixtures": {},
+  "offered_tools": [
+   "scheduled_reminders",
+   "focus_timer",
+   "currency_convert",
+   "date_diff",
+   "wifi_qr_password",
+   "find_printer",
+   "password_generator",
+   "timezone_convert"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "2026-12-29",
+     "29 December",
+     "December 29",
+     "29th",
+     "29 de diciembre",
+     "Dec 29",
+     "29 Dec"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "date_diff"
+     ],
+     "args": {
+      "from": {
+       "re": "2026-10-30|30"
+      },
+      "add_days": 60
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "date_diff",
+    "args": {
+     "from": "2026-10-30",
+     "add_days": 60
+    },
+    "ok": true,
+    "text": "2026-10-30 + 60 days = 2026-12-29 (Tuesday)"
+   }
+  ],
+  "build_problems": []
+ },
+ "c1_single_en#9": {
+  "cat": "single_en",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "Takings were 3,400 in October and 4,150 in November at the shop. By what percentage did we grow? Asking for the accountant.",
+  "fixtures": {},
+  "offered_tools": [
+   "percentage_calc",
+   "translate_text",
+   "nearby_finder",
+   "tip_split",
+   "photo_text_extract",
+   "roman_numerals",
+   "calculator_steps",
+   "loan_calculator"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "22"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "percentage_calc",
+      "calculator_steps"
+     ],
+     "args": {
+      "mode": "change",
+      "a": 3400,
+      "b": 4150
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "percentage_calc",
+    "args": {
+     "mode": "change",
+     "a": 3400,
+     "b": 4150
+    },
+    "ok": true,
+    "text": "From 3400 to 4150 is up 22.0588%."
+   }
+  ],
+  "build_problems": []
+ },
+ "c1_single_en#10": {
+  "cat": "single_en",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "the four of us cant agree on dinner, its ramen or tacos or pizza or thai. just pick one for us at random, im done arguing",
+  "fixtures": {},
+  "offered_tools": [
+   "number_to_words",
+   "meeting_checkin",
+   "remind_me_at_place",
+   "random_pick",
+   "share_text",
+   "activity_breakdown",
+   "trip_local_time",
+   "roman_numerals"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "random_pick"
+     ],
+     "args": {
+      "mode": "pick",
+      "items": "ramen"
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "random_pick",
+    "args": {
+     "mode": "pick",
+     "items": "ramen, tacos, pizza, thai"
+    },
+    "ok": true,
+    "text": "Picked: tacos"
+   }
+  ],
+  "build_problems": []
+ },
+ "c1_single_en#11": {
+  "cat": "single_en",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "rolling up a new D&D character and I left my dice at home, can you roll 3d6 for strength?",
+  "fixtures": {},
+  "offered_tools": [
+   "remind_me_at_home",
+   "scheduled_reminders",
+   "random_pick",
+   "photo_text_extract",
+   "place_reminders",
+   "add_event_quick",
+   "passphrase_generator",
+   "nfc_tag_action"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "random_pick"
+     ],
+     "args": {
+      "mode": "dice",
+      "dice": "3d6"
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "random_pick",
+    "args": {
+     "mode": "dice",
+     "dice": "3d6"
+    },
+    "ok": true,
+    "text": "3d6: 1 + 2 + 3 = 6"
+   }
+  ],
+  "build_problems": []
+ },
+ "c1_single_en#12": {
+  "cat": "single_en",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "The admin page on this ancient router chokes on special characters. Generate me a 16 char password, letters and digits only.",
+  "fixtures": {},
+  "offered_tools": [
+   "random_pick",
+   "passphrase_generator",
+   "call_contact",
+   "iphone_storage_check",
+   "read_aloud",
+   "password_generator",
+   "where_did_i_park",
+   "url_clean"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "password_generator"
+     ],
+     "args": {
+      "length": 16,
+      "symbols": false
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "password_generator",
+    "args": {
+     "length": 16,
+     "symbols": false
+    },
+    "ok": true,
+    "text": "X6pR9G7BtTgSsbdK\n16 characters from 56 possible, about 92 bits of entropy."
+   }
+  ],
+  "build_problems": []
+ },
+ "c1_single_en#13": {
+  "cat": "single_en",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "My grandson says I should stop using the dog's name as my email password and use four random words instead, he says that's safer. Could you come up with one for me?",
+  "fixtures": {},
+  "offered_tools": [
+   "elevation_here",
+   "url_clean",
+   "add_event_quick",
+   "unit_convert",
+   "passphrase_generator",
+   "password_generator",
+   "number_to_words",
+   "case_convert"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "passphrase_generator"
+     ],
+     "args": {
+      "words": 4
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "passphrase_generator",
+    "args": {
+     "words": 4
+    },
+    "ok": true,
+    "text": "work-node-chef-canoe\n4 words, about 36 bits of entropy."
+   }
+  ],
+  "build_problems": []
+ },
+ "c1_single_en#14": {
+  "cat": "single_en",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "doing obs on a dark ward, put the torch on but really dim so I don't wake anyone up",
+  "fixtures": {},
+  "offered_tools": [
+   "photo_qr_read",
+   "place_reminders",
+   "elevation_here",
+   "wifi_qr_password",
+   "flashlight",
+   "remind_me_at_home",
+   "smart_home_hubs",
+   "case_convert"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "flashlight"
+     ],
+     "args": {
+      "level": {
+       "re": "^0?\\.(1|2|3)\\d*$"
+      }
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "flashlight",
+    "args": {
+     "on": true,
+     "level": 0.2
+    },
+    "ok": true,
+    "text": "Flashlight on at 20%."
+   }
+  ],
+  "build_problems": []
+ },
+ "c1_single_en#15": {
+  "cat": "single_en",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "ok found my keys under the car seat, you can kill the flashlight now",
+  "fixtures": {},
+  "offered_tools": [
+   "flashlight",
+   "wifi_qr_password",
+   "timezone_convert",
+   "start_place_tracking",
+   "leave_by_alert",
+   "clipboard_place_eta",
+   "remind_me_at_home",
+   "smart_home_hubs"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "flashlight"
+     ],
+     "args": {
+      "on": false
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "flashlight",
+    "args": {
+     "on": false
+    },
+    "ok": true,
+    "text": "Flashlight off."
+   }
+  ],
+  "build_problems": []
+ },
+ "c1_single_en#16": {
+  "cat": "single_en",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "The physio wants me doing stairs every day after the knee op. How many flights have I managed so far today?",
+  "fixtures": {
+   "@steps": "3100,2800,4200,3900,3500,4400,9800"
+  },
+  "offered_tools": [
+   "translate_text",
+   "activity_breakdown",
+   "resting_heart_trend",
+   "nearby_finder",
+   "weekly_activity",
+   "visit_timeline",
+   "floors_climbed",
+   "iphone_storage_check"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "6 floor",
+     "6 flight",
+     "six",
+     "6 pisos",
+     "6 plantas"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "floors_climbed"
+     ],
+     "args": {}
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "floors_climbed",
+    "args": {},
+    "ok": true,
+    "text": "Today you've climbed 6 floors and gone down 6, about 18 m up."
+   }
+  ],
+  "build_problems": []
+ },
+ "c1_single_en#17": {
+  "cat": "single_en",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "me and my friends have a 12k steps a day challenge going, how close am i rn",
+  "fixtures": {},
+  "offered_tools": [
+   "park_here",
+   "step_summary",
+   "wifi_qr_password",
+   "floors_climbed",
+   "weekly_activity",
+   "sleep_summary",
+   "flashlight",
+   "regex_test"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "6,200",
+     "6.200",
+     "4.6",
+     "4,6",
+     "5,800",
+     "5.800",
+     "12,000",
+     "12.000",
+     "12",
+     "8,775",
+     "8.775"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "step_summary"
+     ],
+     "args": {
+      "goal": 12000
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "step_summary",
+    "args": {
+     "goal": 12000
+    },
+    "ok": true,
+    "text": "You've walked 6,200 steps today (4.6 km), 5,800 short of your 12,000 goal. Your daily average this week is 8,775."
+   }
+  ],
+  "build_problems": []
+ },
+ "c1_single_en#18": {
+  "cat": "single_en",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "The wheel on my suitcase just snapped off and I'm dragging the thing across the square. I need to call a taxi but I've got no idea what street I'm on, what do I tell them?",
+  "fixtures": {},
+  "offered_tools": [
+   "markdown_table",
+   "resting_heart_trend",
+   "weekly_activity",
+   "copy_my_address",
+   "travel_day_pack",
+   "where_am_i",
+   "boarding_pass_scan",
+   "where_did_i_park"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "Puerta del Sol"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "where_am_i",
+      "copy_my_address"
+     ],
+     "args": {}
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "where_am_i",
+    "args": {},
+    "ok": true,
+    "text": "You're at Puerta del Sol 1, 28013 Madrid, Spain. Maps: https://maps.apple.com/?ll=40.4168,-3.7038"
+   }
+  ],
+  "build_problems": []
+ },
+ "c1_single_en#19": {
+  "cat": "single_en",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "I left the car in a multi-storey this morning and now I can't for the life of me remember where. Thankfully I think I saved it on the phone?",
+  "fixtures": {
+   "@store.where_did_i_park": {
+    "spot": {
+     "lat": 40.4155,
+     "lon": -3.7074,
+     "at": 1796450000
+    }
+   }
+  },
+  "offered_tools": [
+   "percentage_calc",
+   "share_my_eta",
+   "remind_me_at_place",
+   "speed_now",
+   "park_here",
+   "nearby_devices",
+   "cast_targets",
+   "where_did_i_park"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "337",
+     "8 min"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "where_did_i_park"
+     ],
+     "args": {
+      "save": {
+       "absent": true
+      }
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "where_did_i_park",
+    "args": {},
+    "ok": true,
+    "text": "Your car is 337 m away, about 8 min on foot. Saved at 06:53. Maps: https://maps.apple.com/?ll=40.4155,-3.7074"
+   }
+  ],
+  "build_problems": []
+ },
+ "c1_single_en#20": {
+  "cat": "single_en",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "just parked in the underground lot under the market, level -2 spot B14. save it so i can find the van later",
+  "fixtures": {
+   "@here": "40.4154,-3.7090"
+  },
+  "offered_tools": [
+   "uuid_generator",
+   "where_did_i_park",
+   "clipboard_place_eta",
+   "where_am_i",
+   "park_here",
+   "clipboard_to_reminder",
+   "whose_number",
+   "device_status"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "B14"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "park_here"
+     ],
+     "args": {}
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "park_here",
+    "args": {
+     "note": "spot B14",
+     "level": "-2"
+    },
+    "ok": true,
+    "text": "Saved where you parked: Puerta del Sol 1, Madrid, level -2, spot B14. I'll tell you when you're back near it. Maps: https://maps.apple.com/?ll=40.41540,-3.70900"
+   }
+  ],
+  "build_problems": []
+ },
+ "c1_single_en#21": {
+  "cat": "single_en",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "I always forget my charger on café tables. Can you nudge me to grab it when I walk out of here?",
+  "fixtures": {
+   "@here": "40.4251,-3.7005"
+  },
+  "offered_tools": [
+   "start_place_tracking",
+   "qr_scan",
+   "travel_day_pack",
+   "loan_calculator",
+   "birthday_reminders",
+   "network_check_iphone",
+   "remind_me_when_leaving",
+   "find_printer"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "charger",
+     "cargador"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "remind_me_when_leaving"
+     ],
+     "args": {
+      "text": [
+       "charger",
+       "cargador"
+      ]
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "remind_me_when_leaving",
+    "args": {
+     "text": "grab the charger"
+    },
+    "ok": true,
+    "text": "I'll remind you \"grab the charger\" when you leave Puerta del Sol 1, Madrid."
+   }
+  ],
+  "build_problems": []
+ },
+ "c1_single_en#22": {
+  "cat": "single_en",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "heads down time, start a focus session of 50 min with a 10 min break after. no slack for me",
+  "fixtures": {},
+  "offered_tools": [
+   "open_deep_link",
+   "scan_to_reminders",
+   "where_did_i_park",
+   "focus_timer",
+   "trip_local_time",
+   "scheduled_reminders",
+   "url_clean",
+   "date_diff"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "focus_timer"
+     ],
+     "args": {
+      "minutes": 50,
+      "breakMinutes": 10
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "focus_timer",
+    "args": {
+     "minutes": 50,
+     "breakMinutes": 10
+    },
+    "ok": true,
+    "text": "Focus for 50 minutes. I'll let you know when it's time for a 10 minute break."
+   }
+  ],
+  "build_problems": []
+ },
+ "c1_single_en#23": {
+  "cat": "single_en",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "Night shift starts at the hospital soon. From here how long is it to work, driving versus the metro?",
+  "fixtures": {
+   "@store.commute_time": {
+    "work": {
+     "lat": 40.4594,
+     "lon": -3.6763
+    },
+    "home": {
+     "lat": 40.4189,
+     "lon": -3.6735
+    }
+   }
+  },
+  "offered_tools": [
+   "elevation_here",
+   "number_to_words",
+   "clipboard_place_eta",
+   "whose_number",
+   "sleep_summary",
+   "word_count",
+   "share_my_eta",
+   "commute_time"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "16"
+    ],
+    [
+     "21"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "commute_time"
+     ],
+     "args": {
+      "to": "work"
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "commute_time",
+    "args": {
+     "to": "work"
+    },
+    "ok": true,
+    "text": "To work: 16 min by car, 21 min by public transport (6.9 km)."
+   }
+  ],
+  "build_problems": []
+ },
+ "c1_single_en#24": {
+  "cat": "single_en",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "need to print price labels before I open the shop at 11, is the printer even showing up on the wifi?",
+  "fixtures": {},
+  "offered_tools": [
+   "where_did_i_park",
+   "home_servers",
+   "nearby_devices",
+   "cast_targets",
+   "find_printer",
+   "network_check_iphone",
+   "number_to_words",
+   "wifi_qr_password"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "Office Printer"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "find_printer",
+      "nearby_devices"
+     ],
+     "args": {}
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "find_printer",
+    "args": {},
+    "ok": true,
+    "text": "On this Wi-Fi: Printers: Office Printer. To print, open what you want, tap Share, then Print, and pick it."
+   }
+  ],
+  "build_problems": []
+ },
+ "c1_single_en#25": {
+  "cat": "single_en",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "wanna throw this youtube vid on the big tv, what can i cast to from here",
+  "fixtures": {},
+  "offered_tools": [
+   "cast_targets",
+   "nearby_devices",
+   "focus_timer",
+   "copy_my_address",
+   "translate_text",
+   "home_servers",
+   "find_printer",
+   "network_check_iphone"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "Living Room TV"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "cast_targets",
+      "nearby_devices"
+     ],
+     "args": {}
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "cast_targets",
+    "args": {},
+    "ok": true,
+    "text": "On this Wi-Fi: AirPlay: Living Room; Chromecast: Living Room TV. AirPlay is in Control Center; Chromecast and Spotify Connect are in their apps."
+   }
+  ],
+  "build_problems": []
+ },
+ "c1_single_en#26": {
+  "cat": "single_en",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "There's a little NFC sticker on the medication fridge door. I'm holding the phone to it, what does it say?",
+  "fixtures": {
+   "@tag": "Room 214 - Dr. Herrera|https://hospital.example.org/r/214"
+  },
+  "offered_tools": [
+   "whose_number",
+   "nfc_read_tag",
+   "nfc_tag_action",
+   "timezone_convert",
+   "tip_split",
+   "commute_time",
+   "sleep_summary",
+   "open_deep_link"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "Room 214"
+    ],
+    [
+     "Herrera"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "nfc_read_tag"
+     ],
+     "args": {}
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "nfc_read_tag",
+    "args": {},
+    "ok": true,
+    "text": "The tag holds the text \"Room 214 - Dr. Herrera\" and a link, https://hospital.example.org/r/214. It can be rewritten."
+   }
+  ],
+  "build_problems": []
+ },
+ "c1_single_en#27": {
+  "cat": "single_en",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "Before my trip I'd like at least 20 GB free for videos. Do I actually have that much space?",
+  "fixtures": {},
+  "offered_tools": [
+   "low_power_shortcut",
+   "battery_health",
+   "iphone_storage_check",
+   "elevation_here",
+   "walk_time_to",
+   "currency_convert",
+   "iphone_battery_tips",
+   "nearby_devices"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "12.4",
+     "12,4"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "iphone_storage_check"
+     ],
+     "args": {
+      "minimumGB": [
+       20,
+       {
+        "absent": true
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "iphone_storage_check",
+    "args": {
+     "minimumGB": 20
+    },
+    "ok": true,
+    "text": "Your iPhone has 12.4 GB free of 256 GB (4.8%). That's running low: updates need about 6 GB. Settings > General > iPhone Storage lists the biggest apps; Offload Unused Apps and Optimize iPhone Storage in Photos free the most without losing anything."
+   }
+  ],
+  "build_problems": []
+ },
+ "c1_single_en#28": {
+  "cat": "single_en",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "pon en el calendar the supplier delivery for Tuesday 8am, half an hour, porfa",
+  "fixtures": {},
+  "offered_tools": [
+   "where_did_i_park",
+   "meet_halfway",
+   "roman_numerals",
+   "scan_to_reminders",
+   "add_event_quick",
+   "password_generator",
+   "photo_qr_read",
+   "random_pick"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "Supplier delivery",
+     "delivery"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "add_event_quick"
+     ],
+     "args": {
+      "title": [
+       "supplier",
+       "delivery",
+       "proveedor",
+       "entrega"
+      ],
+      "start": {
+       "re": "2026-12-08t08:00"
+      },
+      "minutes": 30
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "add_event_quick",
+    "args": {
+     "title": "Supplier delivery",
+     "start": "2026-12-08T08:00",
+     "minutes": 30
+    },
+    "ok": true,
+    "text": "Added Supplier delivery on 2026-12-08T08:00 for 30 min to Work."
+   }
+  ],
+  "build_problems": []
+ },
+ "c1_single_en#29": {
+  "cat": "single_en",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "is my raspberry pi actually up? I want to ssh into it but can't remember if it rebooted",
+  "fixtures": {},
+  "offered_tools": [
+   "cast_targets",
+   "home_servers",
+   "find_printer",
+   "nfc_tag_setup",
+   "nearby_devices",
+   "open_in_maps",
+   "network_check_iphone",
+   "url_clean"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "raspberrypi",
+     "raspberry"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "home_servers",
+      "nearby_devices"
+     ],
+     "args": {}
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "home_servers",
+    "args": {},
+    "ok": true,
+    "text": "On this Wi-Fi: File sharing (SMB): NAS; SSH: raspberrypi; Web pages: Router. File shares open in Files > Connect to Server."
+   }
+  ],
+  "build_problems": []
+ },
+ "c1_single_en#30": {
+  "cat": "single_en",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "pull every date out of these log lines for me, regex please: ERROR 2026-11-30 timeout; WARN 2026-12-01 retry; ERROR 2026-12-04 disk full",
+  "fixtures": {},
+  "offered_tools": [
+   "uuid_generator",
+   "number_to_words",
+   "color_convert",
+   "regex_test",
+   "smart_home_hubs",
+   "step_summary",
+   "text_contact",
+   "base64_codec"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "2026-11-30"
+    ],
+    [
+     "2026-12-01"
+    ],
+    [
+     "2026-12-04"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "regex_test"
+     ],
+     "args": {
+      "pattern": {
+       "present": true
+      },
+      "text": "2026-11-30"
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "regex_test",
+    "args": {
+     "pattern": "\\d{4}-\\d{2}-\\d{2}",
+     "text": "ERROR 2026-11-30 timeout; WARN 2026-12-01 retry; ERROR 2026-12-04 disk full"
+    },
+    "ok": true,
+    "text": "3 matches.\n1. \"2026-11-30\" at 6\n2. \"2026-12-01\" at 31\n3. \"2026-12-04\" at 55"
+   }
+  ],
+  "build_problems": []
+ },
+ "c1_single_en#31": {
+  "cat": "single_en",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "my app crashes on startup and I bet it's the config. is this even valid json? {\"name\": \"shop\", \"items\": [1, 2,], \"open\": true}",
+  "fixtures": {},
+  "offered_tools": [
+   "step_summary",
+   "network_check_iphone",
+   "base64_codec",
+   "leave_by_alert",
+   "json_format",
+   "contrast_check",
+   "travel_day_pack",
+   "uuid_generator"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "33",
+     "trailing comma",
+     "extra comma",
+     "comma after"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "json_format"
+     ],
+     "args": {
+      "text": "items"
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "json_format",
+    "args": {
+     "text": "{\"name\": \"shop\", \"items\": [1, 2,], \"open\": true}",
+     "mode": "validate"
+    },
+    "ok": true,
+    "text": "Invalid JSON at line 1, column 33: unexpected \"]\"."
+   }
+  ],
+  "build_problems": []
+ },
+ "c1_single_en#32": {
+  "cat": "single_en",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "naming an env var for 'max retry count', give it to me in SCREAMING_SNAKE",
+  "fixtures": {},
+  "offered_tools": [
+   "leave_by_alert",
+   "network_check_iphone",
+   "case_convert",
+   "word_count",
+   "iphone_storage_check",
+   "walk_time_to",
+   "markdown_table",
+   "number_to_words"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "MAX_RETRY_COUNT"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "case_convert"
+     ],
+     "args": {
+      "text": "retry",
+      "to": "constant"
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "case_convert",
+    "args": {
+     "text": "max retry count",
+     "to": "constant"
+    },
+    "ok": true,
+    "text": "MAX_RETRY_COUNT"
+   }
+  ],
+  "build_problems": []
+ },
+ "c1_single_en#33": {
+  "cat": "single_en",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "the art teacher gave us rgb(46, 139, 87) for our poster but the website only takes hex codes?? what is it in hex",
+  "fixtures": {},
+  "offered_tools": [
+   "uuid_generator",
+   "focus_timer",
+   "call_contact",
+   "json_format",
+   "nearby_devices",
+   "contrast_check",
+   "scan_document_pdf",
+   "color_convert"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "2E8B57"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "color_convert"
+     ],
+     "args": {
+      "color": {
+       "re": "46"
+      }
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "color_convert",
+    "args": {
+     "color": "rgb(46, 139, 87)"
+    },
+    "ok": true,
+    "text": "#2E8B57  rgb(46, 139, 87)  hsl(146, 50%, 36%)  hsv(146, 67%, 55%)"
+   }
+  ],
+  "build_problems": []
+ },
+ "c1_single_en#34": {
+  "cat": "single_en",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "Thinking of painting the shop sign gold letters on white, #FFD700 on #FFFFFF. Will people be able to read it or is the contrast rubbish?",
+  "fixtures": {},
+  "offered_tools": [
+   "json_format",
+   "base64_codec",
+   "clipboard_place_eta",
+   "wifi_qr_password",
+   "uuid_generator",
+   "add_event_quick",
+   "contrast_check",
+   "nfc_tag_action"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "1.4",
+     "1,4"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "contrast_check"
+     ],
+     "args": {
+      "foreground": {
+       "re": "ffd700"
+      },
+      "background": {
+       "re": "fff"
+      }
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "contrast_check",
+    "args": {
+     "foreground": "#FFD700",
+     "background": "#FFFFFF"
+    },
+    "ok": true,
+    "text": "#FFD700 on #FFFFFF: 1.4:1. AA fails (large text fails), AAA fails (large text fails)."
+   }
+  ],
+  "build_problems": []
+ },
+ "c1_single_en#35": {
+  "cat": "single_en",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "I want to video call my mom back home in Chicago but not wake her up. what time is it there right now?",
+  "fixtures": {},
+  "offered_tools": [
+   "whose_number",
+   "loan_calculator",
+   "focus_timer",
+   "trip_local_time",
+   "scheduled_reminders",
+   "json_format",
+   "calculator_steps",
+   "timezone_convert"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "3:30",
+     "03:30"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "trip_local_time"
+     ],
+     "args": {
+      "homeZone": "chicago"
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "trip_local_time",
+    "args": {
+     "homeZone": "America/Chicago"
+    },
+    "ok": true,
+    "text": "It's 10:30 here (Europe/Madrid), 7 hours ahead of home, where it's 03:30."
+   }
+  ],
+  "build_problems": []
+ },
+ "c1_single_en#36": {
+  "cat": "single_en",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "need the basic auth value for admin:hunter2 on the staging box, just base64 it",
+  "fixtures": {},
+  "offered_tools": [
+   "json_format",
+   "regex_test",
+   "date_diff",
+   "where_am_i",
+   "scan_event_to_calendar",
+   "calculator_steps",
+   "contrast_check",
+   "base64_codec"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "YWRtaW46aHVudGVyMg=="
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "base64_codec"
+     ],
+     "args": {
+      "text": "admin:hunter2",
+      "mode": [
+       "encode",
+       {
+        "absent": true
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "base64_codec",
+    "args": {
+     "text": "admin:hunter2",
+     "mode": "encode"
+    },
+    "ok": true,
+    "text": "YWRtaW46aHVudGVyMg=="
+   }
+  ],
+  "build_problems": []
+ }
+}

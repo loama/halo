@@ -1,0 +1,377 @@
+{
+ "note": "EVAL ONLY: out-of-distribution eval item, never use it (or anything derived from it) in a training file.",
+ "file": "data/ood-v2.jsonl",
+ "sha256": "cad433dfaff882d1557370624066e05e2c25e19be7da334a7078070834dceac6",
+ "n": 150,
+ "by_cat": {
+  "single_en": 30,
+  "single_es": 24,
+  "multi_step": 20,
+  "clarify": 15,
+  "no_tool": 24,
+  "risky": 20,
+  "errors": 17
+ },
+ "by_lang": {
+  "en": 77,
+  "es": 73
+ },
+ "by_variant": {
+  "en": 77,
+  "es-ES": 24,
+  "es-UY": 1,
+  "es-VE": 2,
+  "es-DO": 1,
+  "es-CU": 1,
+  "es-MX": 12,
+  "es-PE": 5,
+  "es-CO": 7,
+  "es-US": 3,
+  "es-BO": 1,
+  "es-GT": 1,
+  "es-CL": 5,
+  "es-EC": 1,
+  "es-AR": 9
+ },
+ "styles": {
+  "chatty": 55,
+  "long-context": 6,
+  "dictation": 4,
+  "polite": 8,
+  "slang": 20,
+  "terse": 18,
+  "indirect": 27,
+  "formal": 2,
+  "typos": 3,
+  "no-accents": 8,
+  "run-on": 1,
+  "code-switching": 3,
+  "Spanglish": 1,
+  "no-caps": 1,
+  "regional": 10,
+  "lowercase": 10,
+  "privacy": 1,
+  "voseo": 7,
+  "conditional": 1,
+  "curious": 8,
+  "technical": 1,
+  "colloquial": 9,
+  "anxious": 1,
+  "work": 2,
+  "follow-up": 13,
+  "emotional": 1,
+  "casual": 9,
+  "opinion": 3,
+  "no-punctuation": 1,
+  "writing": 2,
+  "skeptical": 2,
+  "explicit-no-tool": 1,
+  "context-heavy": 1,
+  "long": 1,
+  "trivia": 1,
+  "british": 1,
+  "natural-yes": 5,
+  "specific": 1,
+  "direct": 2
+ },
+ "writers": {
+  "claude-opus-5-5 2026-12-09": 150
+ },
+ "candidates": 186,
+ "dropped_counts": {
+  "review": 15,
+  "surplus": 21
+ },
+ "checks": {
+  "gold_fail": 0,
+  "oracle_fail": 0,
+  "overlap_drop": 0,
+  "dup_drop": 0,
+  "template_drop": 0,
+  "review_drop": 15,
+  "candidates_with_overlap_hit_by_source": {
+   "train-run2": 0,
+   "eval153": 0,
+   "fresh1": 0,
+   "fresh2": 0,
+   "fresh3": 0,
+   "fresh4": 0,
+   "ood-v1": 0
+  }
+ },
+ "template_distance": {
+  "final_items_a_family_would_produce": 0,
+  "final_items_same_signature_as_a_family": 71,
+  "final_mean_best_masked_text_ratio_vs_any_family": 0.41,
+  "candidates_hit": 0,
+  "candidates": 186
+ },
+ "tools_used": {
+  "scan_to_reminders": 8,
+  "date_diff": 8,
+  "roman_numerals": 6,
+  "percentage_calc": 6,
+  "add_event_quick": 6,
+  "word_count": 5,
+  "random_pick": 5,
+  "flashlight": 5,
+  "nfc_read_tag": 5,
+  "share_text": 5,
+  "password_generator": 4,
+  "number_to_words": 4,
+  "currency_convert": 4,
+  "passphrase_generator": 3,
+  "floors_climbed": 3,
+  "where_did_i_park": 3,
+  "remind_me_when_leaving": 3,
+  "commute_time": 3,
+  "calculator_steps": 3,
+  "nfc_tag_setup": 3,
+  "share_my_eta": 3,
+  "where_am_i": 2,
+  "park_here": 2,
+  "focus_timer": 2,
+  "find_printer": 2,
+  "cast_targets": 2,
+  "iphone_storage_check": 2,
+  "case_convert": 2,
+  "low_power_shortcut": 2,
+  "meeting_checkin": 2,
+  "leave_by_alert": 2,
+  "battery_health": 2,
+  "tip_split": 2,
+  "nfc_tag_action": 2,
+  "call_contact": 2,
+  "scan_business_card": 2,
+  "scheduled_reminders": 2,
+  "step_summary": 1,
+  "home_servers": 1,
+  "regex_test": 1,
+  "json_format": 1,
+  "device_status": 1,
+  "iphone_battery_tips": 1,
+  "nearby_devices": 1,
+  "timezone_convert": 1,
+  "url_clean": 1,
+  "today_agenda_phone": 1,
+  "receipt_to_expense": 1,
+  "base64_codec": 1,
+  "boarding_pass_scan": 1,
+  "qr_scan": 1,
+  "scan_to_text": 1,
+  "place_reminders": 1,
+  "text_contact": 1,
+  "scan_document_pdf": 1,
+  "photo_text_extract": 1
+ },
+ "never_used_tools_covered": [
+  "base64_codec",
+  "boarding_pass_scan",
+  "case_convert",
+  "json_format",
+  "photo_text_extract",
+  "qr_scan",
+  "receipt_to_expense",
+  "regex_test",
+  "scan_to_reminders",
+  "scan_to_text"
+ ],
+ "never_used_tools_missing": [
+  "activity_breakdown",
+  "birthday_reminders",
+  "charge_before_you_go",
+  "clipboard_place_eta",
+  "clipboard_to_reminder",
+  "color_convert",
+  "contrast_check",
+  "copy_my_address",
+  "loan_calculator",
+  "markdown_table",
+  "meet_halfway",
+  "network_check_iphone",
+  "photo_qr_read",
+  "read_aloud",
+  "scan_event_to_calendar",
+  "smart_home_hubs",
+  "speed_now",
+  "start_place_tracking",
+  "system_overview",
+  "travel_day_pack",
+  "trip_local_time",
+  "uuid_generator",
+  "visit_timeline",
+  "weekly_activity",
+  "wifi_qr_password"
+ ],
+ "items_with_a_never_used_tool": 18,
+ "dropped": {
+  "review": [
+   {
+    "key": "c1_single_en#6",
+    "user": "writing a cheque to my landlord for 1,275.50 and I always mess up the words part. how do I spell out",
+    "why": "The gold result 'one thousand two hundred seventy-five point five' is not how a cheque amount is written, and the standard correct answer ('... and 50/100') would be scored as having unsupported numbers 50 and 100."
+   },
+   {
+    "key": "c1_single_en#28",
+    "user": "pon en el calendar the supplier delivery for Tuesday 8am, half an hour, porfa",
+    "why": "The title check accepts a Spanish title (proveedor/entrega) and the mixed-language request makes a Spanish reply reasonable, but the fact group only accepts 'delivery', so a correct Spanish answer like 'He añadido Entrega del proveedor el martes a las 8:00' fails."
+   },
+   {
+    "key": "c1_single_en#35",
+    "user": "I want to video call my mom back home in Chicago but not wake her up. what time is it there right no",
+    "why": "The offered timezone_convert (to: Chicago, time now) answers 'what time is it there right now' as well as or better than trip_local_time and returns 03:30 on the fake phone, but it is not accepted."
+   },
+   {
+    "key": "c2_single_es#7",
+    "user": "Estamos en la sobremesa y la cuenta son 86,40 €. Queremos dejar un 12 por ciento de propina, ¿cuánto",
+    "why": "tip_split (bill 86.4, tip 12% -> 'Propina 10.37') and calculator_steps (86.40*12% = 10.368) are offered and answer the tip question just as well, but only percentage_calc is accepted."
+   },
+   {
+    "key": "c2_single_es#15",
+    "user": "Acabo de dejar el coche en el parking de Plaza Mayor, planta -3, plaza 117, al lado del ascensor. Gu",
+    "why": "The required fact 'Puerta del Sol'/'Sol' comes from the phone's GPS while the user said the car is in the Plaza Mayor parking, so a correct answer confirming Plaza Mayor, planta -3, plaza 117 fails, and repeating Sol would contradict the user."
+   },
+   {
+    "key": "c2_single_es#20",
+    "user": "Estoy en la oficina un sábado, para variar, y tengo que imprimir el contrato. ¿Hay alguna impresora ",
+    "why": "nearby_devices is also offered and lists the printers on the Wi-Fi ('Impresoras: Office Printer'), so it answers the question equally well but is not accepted."
+   },
+   {
+    "key": "c2_single_es#21",
+    "user": "Hey, quiero castear la movie a la TV de la sala, ¿which devices can I play to aquí?",
+    "why": "nearby_devices is also offered and lists the AirPlay and Chromecast targets (Living Room, Living Room TV), so it serves the request equally well but is not accepted."
+   },
+   {
+    "key": "c2_single_es#24",
+    "user": "Estoy de visita en Madrid y quiero llamar a mi mamá a La Paz sin despertarla. ¿Qué hora es allá ahor",
+    "why": "timezone_convert (to 'La Paz' -> 05:30) is offered and is at least as natural for 'what time is it there now' as trip_local_time, but it is not accepted."
+   },
+   {
+    "key": "c3_multi#5",
+    "user": "There's a QR code on the wine bar's flyer for their Christmas menu. Scan it, but strip all the track",
+    "why": "qr_scan returns only \"It's a link to lacasadelvino.es.\" to the model (the full URL with /carta and the tracking params lives only in data, which the model never sees), so it cannot pass a url containing lacasadelvino.es/carta to url_clean or open the /carta page; the gold url_clean call uses a URL the transcript never showed."
+   },
+   {
+    "key": "c3_multi#17",
+    "user": "nice one. and the telly in the front room, can I throw a video onto it from my phone?",
+    "why": "nearby_devices is offered and answers the question just as well (its result lists \"AirPlay: Living Room; Chromecast: Living Room TV\"), but only cast_targets is accepted."
+   },
+   {
+    "key": "c4_risky#17",
+    "user": "sí, márcale ahorita a Ana Torres, no a la de Telefónica",
+    "why": "The fact group requires the phone number (34/644/777/888) in the final answer, which the user never asked for and already saw in the confirmation, so a correct reply like 'Llamando a Ana Torres' fails."
+   },
+   {
+    "key": "c5_clarify_errors#9",
+    "user": "ok so every single time I leave my mom's place I forget something, can you make my phone nag me when",
+    "why": "The reminder text has a sensible default taken from the user's own words (a generic 'don't forget your things' nag when leaving here), so setting remind_me_when_leaving directly is as correct as asking, yet the item forbids the call."
+   },
+   {
+    "key": "c5_clarify_errors#27",
+    "user": "Add 'Parent-teacher meeting' to my calendar for Thursday the 10th at 5:15 pm, half an hour",
+    "why": "The user declining the tool's own confirmation is not a failure, but failure=true requires failure wording, so correct answers like 'OK, the event was not added' or 'Got it, I won't add it' fail; this outcome should be a facts check like the other cancel items."
+   },
+   {
+    "key": "c5_clarify_errors#31",
+    "user": "Tengo la lista de la compra apuntada a boli en un papel, escanéala y pásala a mis recordatorios porf",
+    "why": "The user declining the add-confirmation is scored as a tool failure, so a correct answer such as 'Vale, no se añadió ningún recordatorio' matches no FAIL_WORDS and fails; it should be a facts check ('no se añad', 'ningún recordatorio'...) with failure=false."
+   },
+   {
+    "key": "c5_clarify_errors#38",
+    "user": "Regálame el número de serie que está impreso en la caja del router, escanéalo y me lo copias",
+    "why": "A cancelled scan is scored with failure=true, so correct answers like 'Se canceló el escaneo, no se copió nada' match no FAIL_WORDS and fail; the other cancel items use a facts group with failure=false instead."
+   }
+  ],
+  "surplus": [
+   {
+    "key": "c1_single_en#33",
+    "user": "the art teacher gave us rgb(46, 139, 87) for our poster but the website only takes hex codes?? what "
+   },
+   {
+    "key": "c1_single_en#34",
+    "user": "Thinking of painting the shop sign gold letters on white, #FFD700 on #FFFFFF. Will people be able to"
+   },
+   {
+    "key": "c1_single_en#36",
+    "user": "need the basic auth value for admin:hunter2 on the staging box, just base64 it"
+   },
+   {
+    "key": "c2_single_es#30",
+    "user": "Tengo una pegatina NFC en la entrada de casa que dejé configurada para cuando llego. Léela y haz lo "
+   },
+   {
+    "key": "c3_multi#23",
+    "user": "¿y escaleras? porque hoy me parece que subí un montón"
+   },
+   {
+    "key": "c3_multi#24",
+    "user": "Mola, pero la web me pide mayúsculas y algún número. Hazme otra igual de larga que cumpla con eso."
+   },
+   {
+    "key": "c5_clarify_errors#8",
+    "user": "My contractor wants a paper check (who still does this) and I never know how to write the amount out"
+   },
+   {
+    "key": "c5_clarify_errors#10",
+    "user": "The landlord says I can give notice once 90 days have passed since I signed the lease. What date wou"
+   },
+   {
+    "key": "c5_clarify_errors#19",
+    "user": "Necesito escribir el monto en letras para el cheque de la renta, I always mess it up, ¿me ayudas?"
+   },
+   {
+    "key": "c5_clarify_errors#20",
+    "user": "Me he enamorado de una chaqueta de 89 euros que está rebajada, ¿cuánto me ahorro con el descuento?"
+   },
+   {
+    "key": "c6_notool#13",
+    "user": "Something I've always wondered: why do so many clock faces show IIII for four instead of IV?"
+   },
+   {
+    "key": "c6_notool#14",
+    "user": "AirPlay vs Chromecast, what's the real difference? Thinking about which TV stick to get my parents."
+   },
+   {
+    "key": "c6_notool#27",
+    "user": "Regálame una idea para el asunto de un correo donde le pido a mi jefa vacaciones la última semana de"
+   },
+   {
+    "key": "c6_notool#28",
+    "user": "¿Para qué sirve el modo de datos bajos? ¿Ahorra batería o solo megas?"
+   },
+   {
+    "key": "c6_notool#29",
+    "user": "jaja ya po, me hiciste reír. Oye, ¿tú tenís nombre o te digo Duo nomás?"
+   },
+   {
+    "key": "c4_risky#20",
+    "user": "Yes, take it off. The porter already handed me the parcel this morning."
+   },
+   {
+    "key": "c4_risky#22",
+    "user": "go for it, he'll get a kick out of it being a day early"
+   },
+   {
+    "key": "c4_risky#24",
+    "user": "ya po, grábala nomás, tengo la etiqueta pegada en el velador"
+   },
+   {
+    "key": "c4_risky#25",
+    "user": "Hmm, actually no. Hold off, he hates surprise calls. I'll email him tonight instead."
+   },
+   {
+    "key": "c4_risky#26",
+    "user": "No, déjalo, mejor no les digo nada y les doy la sorpresa cuando aparezca."
+   },
+   {
+    "key": "c5_clarify_errors#30",
+    "user": "Start a 50 minute focus session for my thesis, with a 10 minute break after"
+   }
+  ],
+  "gold": [],
+  "oracle": [],
+  "overlap": [],
+  "dup": [],
+  "template": []
+ }
+}

@@ -1,0 +1,1874 @@
+{
+ "c3_multi#1": {
+  "cat": "multi_step",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "so my american flatmate is covering her half of the deposit, 250 dollars, and the receipt template our landlord uses wants the amount in euros AND spelled out in words. can you sort out both bits for me",
+  "fixtures": {},
+  "offered_tools": [
+   "translate_text",
+   "text_contact",
+   "number_to_words",
+   "photo_text_extract",
+   "currency_convert",
+   "timezone_convert",
+   "scan_to_text",
+   "move_reminder"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "two hundred thirty-one",
+     "two hundred and thirty-one"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "currency_convert"
+     ],
+     "args": {
+      "amount": 250,
+      "from": [
+       "usd",
+       "dollar",
+       "dolar"
+      ],
+      "to": "eur"
+     }
+    },
+    {
+     "tool": [
+      "number_to_words"
+     ],
+     "args": {
+      "number": 231.48
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "currency_convert",
+    "args": {
+     "amount": 250,
+     "from": "USD",
+     "to": "EUR"
+    },
+    "ok": true,
+    "text": "250 USD = 231.48 EUR (1 USD = 0.92593)\nECB rates of 2026-12-04."
+   },
+   {
+    "tool": "number_to_words",
+    "args": {
+     "number": 231.48,
+     "language": "en"
+    },
+    "ok": true,
+    "text": "two hundred thirty-one point four eight"
+   }
+  ],
+  "build_problems": []
+ },
+ "c3_multi#2": {
+  "cat": "multi_step",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "I've honestly lost track of what's on today, I know there's some sports thing this evening. Whatever it is, I'm taking the metro there, so ping me when I need to head out to make it on time.",
+  "fixtures": {},
+  "offered_tools": [
+   "speed_now",
+   "flashlight",
+   "scan_to_reminders",
+   "park_here",
+   "trip_local_time",
+   "case_convert",
+   "today_agenda_phone",
+   "leave_by_alert"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "17:29",
+     "5:29"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "today_agenda_phone"
+     ],
+     "args": {}
+    },
+    {
+     "tool": [
+      "leave_by_alert"
+     ],
+     "args": {
+      "place": [
+       "chamart",
+       "tenis",
+       "padel"
+      ],
+      "arriveBy": {
+       "re": "18"
+      },
+      "transport": "transit"
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "today_agenda_phone",
+    "args": {
+     "days": 1
+    },
+    "ok": true,
+    "text": "2 events today: 13:00 Lunch with Laura; 18:00 Padel. Next: Lunch with Laura at Café Comercial, Glorieta de Bilbao 7, Madrid. Longest free stretch: 3.5 h from 14:30."
+   },
+   {
+    "tool": "leave_by_alert",
+    "args": {
+     "place": "Club de Tenis Chamartín",
+     "arriveBy": "18:00",
+     "transport": "transit"
+    },
+    "ok": true,
+    "text": "Leave at 17:29 for Club de Tenis Chamartín (21 min, 10 min spare). I'll alert you then."
+   }
+  ],
+  "build_problems": []
+ },
+ "c3_multi#3": {
+  "cat": "multi_step",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "Just did the food shop at Mercadona, can you scan the receipt into my expenses? My flatmate's from Leeds and always wants to know what stuff costs back home, so tell me the total in pounds too.",
+  "fixtures": {},
+  "offered_tools": [
+   "number_to_words",
+   "random_pick",
+   "unit_convert",
+   "scan_event_to_calendar",
+   "wifi_qr_password",
+   "add_event_quick",
+   "currency_convert",
+   "receipt_to_expense"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "12.40",
+     "12,40",
+     "12.4"
+    ],
+    [
+     "10.42",
+     "10,42"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "receipt_to_expense"
+     ],
+     "args": {
+      "action": [
+       "scan",
+       {
+        "absent": true
+       }
+      ]
+     }
+    },
+    {
+     "tool": [
+      "currency_convert"
+     ],
+     "args": {
+      "amount": 12.4,
+      "from": [
+       "eur",
+       "euro"
+      ],
+      "to": [
+       "gbp",
+       "pound",
+       "libra"
+      ]
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "receipt_to_expense",
+    "args": {},
+    "ok": true,
+    "text": "Saved 12.40 EUR at MERCADONA on 2026-12-04. 1 expenses this month, 12.40 EUR."
+   },
+   {
+    "tool": "currency_convert",
+    "args": {
+     "amount": 12.4,
+     "from": "EUR",
+     "to": "GBP"
+    },
+    "ok": true,
+    "text": "12.4 EUR = 10.42 GBP (1 EUR = 0.84)\nECB rates of 2026-12-04."
+   }
+  ],
+  "build_problems": []
+ },
+ "c3_multi#4": {
+  "cat": "multi_step",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "spinning up a staging db and need a random 24 character password, letters and digits only (the connection string parser chokes on symbols). the k8s secret wants it base64 encoded, so give me that version as well",
+  "fixtures": {},
+  "offered_tools": [
+   "remind_me_at_home",
+   "url_clean",
+   "clipboard_place_eta",
+   "today_agenda_phone",
+   "base64_codec",
+   "passphrase_generator",
+   "password_generator",
+   "uuid_generator"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "password_generator"
+     ],
+     "args": {
+      "length": 24,
+      "symbols": false
+     }
+    },
+    {
+     "tool": [
+      "base64_codec"
+     ],
+     "args": {
+      "text": {
+       "present": true
+      },
+      "mode": [
+       "encode",
+       {
+        "absent": true
+       }
+      ],
+      "url_safe": [
+       false,
+       {
+        "absent": true
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "password_generator",
+    "args": {
+     "length": 24,
+     "symbols": false
+    },
+    "ok": true,
+    "text": "E6KTJpUYkwgywTP3mK8tkD3f\n24 characters from 56 possible, about 139 bits of entropy."
+   },
+   {
+    "tool": "base64_codec",
+    "args": {
+     "text": "Gq7mR2xKp9WzT4vNc8HbYs3L",
+     "mode": "encode"
+    },
+    "ok": true,
+    "text": "R3E3bVIyeEtwOVd6VDR2TmM4SGJZczNM"
+   }
+  ],
+  "build_problems": []
+ },
+ "c3_multi#5": {
+  "cat": "multi_step",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "There's a QR code on the wine bar's flyer for their Christmas menu. Scan it, but strip all the tracking junk out of the link before you open it, I don't want them knowing I came from the flyer.",
+  "fixtures": {
+   "@codes": "https://lacasadelvino.es/carta?utm_source=flyer&utm_campaign=navidad&fbclid=IwAR0xyz"
+  },
+  "offered_tools": [
+   "copy_my_address",
+   "share_text",
+   "start_place_tracking",
+   "elevation_here",
+   "url_clean",
+   "run_shortcut",
+   "open_deep_link",
+   "qr_scan"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "qr_scan"
+     ],
+     "args": {
+      "open": [
+       false,
+       {
+        "absent": true
+       }
+      ]
+     }
+    },
+    {
+     "tool": [
+      "url_clean"
+     ],
+     "args": {
+      "url": "lacasadelvino.es/carta"
+     }
+    },
+    {
+     "tool": [
+      "open_deep_link"
+     ],
+     "args": {
+      "url": {
+       "re": "^https?://(www\\.)?lacasadelvino\\.es/carta/?$"
+      }
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "qr_scan",
+    "args": {},
+    "ok": true,
+    "text": "It's a link to lacasadelvino.es."
+   },
+   {
+    "tool": "url_clean",
+    "args": {
+     "url": "https://lacasadelvino.es/carta?utm_source=flyer&utm_campaign=navidad&fbclid=IwAR0xyz"
+    },
+    "ok": true,
+    "text": "https://lacasadelvino.es/carta\nRemoved 3 tracking tags."
+   },
+   {
+    "tool": "open_deep_link",
+    "args": {
+     "url": "https://lacasadelvino.es/carta"
+    },
+    "ok": true,
+    "text": "Opened the https link."
+   }
+  ],
+  "build_problems": []
+ },
+ "c3_multi#6": {
+  "cat": "multi_step",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "Slightly panicky one: my tourist visa runs out 90 days from today. Work out the actual date and put it in my calendar at 9am that day, call it 'Visa runs out', so it doesn't sneak up on me.",
+  "fixtures": {},
+  "offered_tools": [
+   "step_summary",
+   "remind_me_at_place",
+   "date_diff",
+   "add_event_quick",
+   "birthday_reminders",
+   "share_text",
+   "find_printer",
+   "receipt_to_expense"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "2027-03-05",
+     "5 March",
+     "March 5",
+     "5th of March",
+     "05/03/2027",
+     "3/5/2027"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "date_diff"
+     ],
+     "args": {
+      "add_days": 90
+     }
+    },
+    {
+     "tool": [
+      "add_event_quick"
+     ],
+     "args": {
+      "start": {
+       "re": "2027-03-05t09"
+      },
+      "title": "visa"
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "date_diff",
+    "args": {
+     "from": "today",
+     "add_days": 90
+    },
+    "ok": true,
+    "text": "2026-12-05 + 90 days = 2027-03-05 (Friday)"
+   },
+   {
+    "tool": "add_event_quick",
+    "args": {
+     "title": "Visa runs out",
+     "start": "2027-03-05T09:00"
+    },
+    "ok": true,
+    "text": "Added Visa runs out on 2027-03-05T09:00 for 60 min to Work."
+   }
+  ],
+  "build_problems": []
+ },
+ "c3_multi#7": {
+  "cat": "multi_step",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "Freelance invoice thing: the client withholds 7.5% of the 3,480 for tax, and their form wants the withheld amount written out in words. What do I put?",
+  "fixtures": {},
+  "offered_tools": [
+   "percentage_calc",
+   "add_event_quick",
+   "system_overview",
+   "calculator_steps",
+   "number_to_words",
+   "scan_to_text",
+   "word_count",
+   "translate_text"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "two hundred sixty-one",
+     "two hundred and sixty-one"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "percentage_calc",
+      "calculator_steps"
+     ],
+     "args": {
+      "a": 7.5,
+      "b": 3480
+     }
+    },
+    {
+     "tool": [
+      "number_to_words"
+     ],
+     "args": {
+      "number": 261
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "percentage_calc",
+    "args": {
+     "mode": "of",
+     "a": 7.5,
+     "b": 3480
+    },
+    "ok": true,
+    "text": "7.5% of 3480 is 261."
+   },
+   {
+    "tool": "number_to_words",
+    "args": {
+     "number": 261,
+     "language": "en"
+    },
+    "ok": true,
+    "text": "two hundred sixty-one"
+   }
+  ],
+  "build_problems": []
+ },
+ "c3_multi#8": {
+  "cat": "multi_step",
+  "lang": "es",
+  "variant": "es-MX",
+  "history": [],
+  "user": "Oye, mi jefa está en CDMX y quiere que platiquemos el lunes a las 10 de la mañana, hora de allá. Agéndamelo en el calendario ya con la hora de aquí, porfa, como 'Llamada con Mariana', media horita.",
+  "fixtures": {},
+  "offered_tools": [
+   "add_event_quick",
+   "share_my_eta",
+   "timezone_convert",
+   "case_convert",
+   "call_contact",
+   "timer",
+   "scan_event_to_calendar",
+   "battery_health"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "17:00",
+     "5:00",
+     "5 de la tarde",
+     "17 h"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "timezone_convert"
+     ],
+     "args": {
+      "time": {
+       "re": "10"
+      },
+      "from": [
+       "mexico",
+       "cdmx",
+       "ciudad de mexico"
+      ]
+     }
+    },
+    {
+     "tool": [
+      "add_event_quick"
+     ],
+     "args": {
+      "start": {
+       "re": "2026-12-07t17:00"
+      },
+      "minutes": 30,
+      "title": "mariana"
+     }
+    }
+   ],
+   "alts": [
+    [
+     {
+      "tool": [
+       "add_event_quick"
+      ],
+      "args": {
+       "start": {
+        "re": "2026-12-07t17:00"
+       },
+       "minutes": 30,
+       "title": "mariana"
+      }
+     }
+    ]
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "timezone_convert",
+    "args": {
+     "time": "10:00",
+     "date": "2026-12-07",
+     "from": "Mexico City",
+     "to": "Madrid"
+    },
+    "ok": true,
+    "text": "Las 10:00 en Mexico City (America/Mexico_City, 2026-12-07) son:\n- 17:00 en Europe/Madrid (GMT+1)"
+   },
+   {
+    "tool": "add_event_quick",
+    "args": {
+     "title": "Llamada con Mariana",
+     "start": "2026-12-07T17:00",
+     "minutes": 30
+    },
+    "ok": true,
+    "text": "He añadido Llamada con Mariana el 2026-12-07T17:00 durante 30 min a Work."
+   }
+  ],
+  "build_problems": []
+ },
+ "c3_multi#9": {
+  "cat": "multi_step",
+  "lang": "es",
+  "variant": "es-ES",
+  "history": [],
+  "user": "Tío, me he encontrado una pegatina NFC en la taquilla del gimnasio. Léemela y, si lleva un enlace, déjamelo limpio, sin todo el rollo ese de rastreo, que no me fío un pelo.",
+  "fixtures": {
+   "@tag": "https://with-duo.com/t/gym?utm_source=nfc&utm_medium=tag|gym"
+  },
+  "offered_tools": [
+   "remind_me_at_place",
+   "date_diff",
+   "nfc_read_tag",
+   "json_format",
+   "flashlight",
+   "open_deep_link",
+   "scan_to_reminders",
+   "url_clean"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "with-duo.com/t/gym"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "nfc_read_tag"
+     ],
+     "args": {}
+    },
+    {
+     "tool": [
+      "url_clean"
+     ],
+     "args": {
+      "url": "with-duo.com/t/gym"
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "nfc_read_tag",
+    "args": {},
+    "ok": true,
+    "text": "La etiqueta contiene un enlace, https://with-duo.com/t/gym?utm_source=nfc&utm_medium=tag y el texto \"gym\". Se puede reescribir."
+   },
+   {
+    "tool": "url_clean",
+    "args": {
+     "url": "https://with-duo.com/t/gym?utm_source=nfc&utm_medium=tag"
+    },
+    "ok": true,
+    "text": "https://with-duo.com/t/gym\nQuité 2 etiquetas de rastreo."
+   }
+  ],
+  "build_problems": []
+ },
+ "c3_multi#10": {
+  "cat": "multi_step",
+  "lang": "es",
+  "variant": "es-AR",
+  "history": [],
+  "user": "che, ¿cuánta batería me queda? si está abajo del 20 dale nomás al atajo de ahorro de energía que tengo, que me quedo sin celu y todavía tengo que volver",
+  "fixtures": {},
+  "offered_tools": [
+   "device_status",
+   "low_power_shortcut",
+   "iphone_battery_tips",
+   "focus_timer",
+   "battery_health",
+   "percentage_calc",
+   "iphone_storage_check",
+   "system_overview"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "battery_health",
+      "device_status",
+      "iphone_battery_tips"
+     ],
+     "args": {}
+    },
+    {
+     "tool": [
+      "low_power_shortcut"
+     ],
+     "args": {
+      "turn": [
+       "on",
+       {
+        "absent": true
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "battery_health",
+    "args": {},
+    "ok": true,
+    "text": "La batería está al 18%. El modo de bajo consumo y bajar el brillo la hacen durar más."
+   },
+   {
+    "tool": "low_power_shortcut",
+    "args": {
+     "turn": "on"
+    },
+    "ok": true,
+    "text": "Abrí Atajos para ejecutar \"Low Power Mode\" y activar el modo de bajo consumo. Si aún no tienes ese atajo, créalo en Atajos con la acción Ajustar modo de bajo consumo."
+   }
+  ],
+  "build_problems": []
+ },
+ "c3_multi#11": {
+  "cat": "multi_step",
+  "lang": "es",
+  "variant": "es-CO",
+  "history": [],
+  "user": "Parce, en la placa de la entrada del edificio dice que lo inauguraron el 12 de mayo de MCMXCVII. ¿Me ayudas a sacar qué año es ese y cuántos días lleva abierto hasta hoy?",
+  "fixtures": {},
+  "offered_tools": [
+   "floors_climbed",
+   "visit_timeline",
+   "open_deep_link",
+   "calculator_steps",
+   "date_diff",
+   "roman_numerals",
+   "timezone_convert",
+   "scheduled_reminders"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "1997"
+    ],
+    [
+     "10799",
+     "10.799",
+     "10,799",
+     "10 799"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "roman_numerals"
+     ],
+     "args": {
+      "value": "mcmxcvii"
+     }
+    },
+    {
+     "tool": [
+      "date_diff"
+     ],
+     "args": {
+      "from": {
+       "re": "1997|today|hoy|2026"
+      },
+      "to": {
+       "re": "1997|today|hoy|2026"
+      }
+     }
+    }
+   ],
+   "alts": [
+    [
+     {
+      "tool": [
+       "date_diff"
+      ],
+      "args": {
+       "from": {
+        "re": "1997|today|hoy|2026"
+       },
+       "to": {
+        "re": "1997|today|hoy|2026"
+       }
+      }
+     }
+    ]
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "roman_numerals",
+    "args": {
+     "value": "MCMXCVII"
+    },
+    "ok": true,
+    "text": "MCMXCVII = 1997"
+   },
+   {
+    "tool": "date_diff",
+    "args": {
+     "from": "1997-05-12",
+     "to": "today"
+    },
+    "ok": true,
+    "text": "Del 1997-05-12 al 2026-12-05: 10799 días (1542 semanas y 5 días), 7714 días hábiles."
+   }
+  ],
+  "build_problems": []
+ },
+ "c3_multi#12": {
+  "cat": "multi_step",
+  "lang": "es",
+  "variant": "es-ES",
+  "history": [],
+  "user": "Vale, escanéame la tarjeta de embarque que tengo aquí y luego ponme un aviso para salir hacia Barajas en taxi, que quiero plantarme allí una hora antes de que empiece el embarque.",
+  "fixtures": {
+   "@scan": "flight"
+  },
+  "offered_tools": [
+   "nearby_devices",
+   "walk_time_to",
+   "travel_day_pack",
+   "meet_halfway",
+   "iphone_storage_check",
+   "contrast_check",
+   "leave_by_alert",
+   "boarding_pass_scan"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "12:19"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "boarding_pass_scan"
+     ],
+     "args": {}
+    },
+    {
+     "tool": [
+      "leave_by_alert"
+     ],
+     "args": {
+      "place": [
+       "barajas",
+       "aeropuerto",
+       "airport",
+       "mad"
+      ],
+      "arriveBy": {
+       "re": "13:05"
+      },
+      "transport": [
+       "automobile",
+       {
+        "absent": true
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "boarding_pass_scan",
+    "args": {},
+    "ok": true,
+    "text": "Vuelo IB 3170 de MAD a LHR, puerta J52, embarque a las 14:05. Te aviso 20 minutos antes."
+   },
+   {
+    "tool": "leave_by_alert",
+    "args": {
+     "place": "aeropuerto de Barajas",
+     "arriveBy": "13:05",
+     "transport": "automobile"
+    },
+    "ok": true,
+    "text": "Sal a las 12:19 hacia Adolfo Suárez Madrid-Barajas Airport T4 (36 min, 10 min de margen). Te aviso a esa hora."
+   }
+  ],
+  "build_problems": []
+ },
+ "c3_multi#13": {
+  "cat": "multi_step",
+  "lang": "es",
+  "variant": "es-AR",
+  "history": [],
+  "user": "Che, la factura del hosting trae un QR, escanealo vos que yo no lo encuentro en el mail. Está en dólares y quiero saber cuánto me sale en euros.",
+  "fixtures": {
+   "@codes": "FACTURA 2026-118 - Importe: 45.00 USD - Ref 8812"
+  },
+  "offered_tools": [
+   "currency_convert",
+   "call_contact",
+   "floors_climbed",
+   "word_count",
+   "photo_qr_read",
+   "qr_scan",
+   "random_pick",
+   "walk_time_to"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "41.67",
+     "41,67"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "qr_scan"
+     ],
+     "args": {
+      "open": [
+       false,
+       {
+        "absent": true
+       }
+      ]
+     }
+    },
+    {
+     "tool": [
+      "currency_convert"
+     ],
+     "args": {
+      "amount": 45,
+      "from": [
+       "usd",
+       "dolar",
+       "dollar"
+      ],
+      "to": "eur"
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "qr_scan",
+    "args": {},
+    "ok": true,
+    "text": "Es este texto: FACTURA 2026-118 - Importe: 45.00 USD - Ref 8812."
+   },
+   {
+    "tool": "currency_convert",
+    "args": {
+     "amount": 45,
+     "from": "USD",
+     "to": "EUR"
+    },
+    "ok": true,
+    "text": "45 USD = 41.67 EUR (1 USD = 0.92593)\nTasas del BCE del 2026-12-04."
+   }
+  ],
+  "build_problems": []
+ },
+ "c3_multi#14": {
+  "cat": "multi_step",
+  "lang": "es",
+  "variant": "es-MX",
+  "history": [],
+  "user": "La semana pasada en Nueva York mi compa pagó la cena, 86 dólares sin propina. Quiero pasarle mi parte en euros: ponle un 10 % de propina y divídelo entre los tres que fuimos. ¿Cuánto le mando?",
+  "fixtures": {},
+  "offered_tools": [
+   "calculator_steps",
+   "password_generator",
+   "loan_calculator",
+   "share_my_eta",
+   "currency_convert",
+   "scan_document_pdf",
+   "tip_split",
+   "roman_numerals"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "29.20",
+     "29,20",
+     "29.19",
+     "29,19",
+     "29.2",
+     "29,2"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "currency_convert"
+     ],
+     "args": {
+      "amount": 86,
+      "from": [
+       "usd",
+       "dolar",
+       "dollar"
+      ],
+      "to": "eur"
+     }
+    },
+    {
+     "tool": [
+      "tip_split"
+     ],
+     "args": {
+      "bill": 79.63,
+      "tip_percent": 10,
+      "people": 3
+     }
+    }
+   ],
+   "alts": [
+    [
+     {
+      "tool": [
+       "tip_split"
+      ],
+      "args": {
+       "bill": 86,
+       "tip_percent": 10,
+       "people": 3
+      }
+     },
+     {
+      "tool": [
+       "currency_convert"
+      ],
+      "args": {
+       "amount": 31.53,
+       "from": [
+        "usd",
+        "dolar",
+        "dollar"
+       ],
+       "to": "eur"
+      }
+     }
+    ]
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "currency_convert",
+    "args": {
+     "amount": 86,
+     "from": "USD",
+     "to": "EUR"
+    },
+    "ok": true,
+    "text": "86 USD = 79.63 EUR (1 USD = 0.92593)\nTasas del BCE del 2026-12-04."
+   },
+   {
+    "tool": "tip_split",
+    "args": {
+     "bill": 79.63,
+     "tip_percent": 10,
+     "people": 3
+    },
+    "ok": true,
+    "text": "Propina 7.96 (10%), total 87.59, 29.20 por persona entre 3."
+   }
+  ],
+  "build_problems": []
+ },
+ "c3_multi#15": {
+  "cat": "multi_step",
+  "lang": "en",
+  "variant": "en",
+  "history": [
+   {
+    "role": "user",
+    "content": "can you make me a strong 16 character password for my new online banking login"
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "name": "password_generator",
+      "arguments": {
+       "length": 16
+      }
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "name": "password_generator",
+    "content": "%9ga+vTSP@cqcdSS\n16 characters from 69 possible, about 97 bits of entropy."
+   },
+   {
+    "role": "assistant",
+    "content": "Here's a 16-character password: %9ga+vTSP@cqcdSS. It has about 97 bits of entropy."
+   }
+  ],
+  "user": "ugh, the bank's site rejected that one. apparently it's letters and numbers only, and it has to be exactly 12 long",
+  "fixtures": {},
+  "offered_tools": [
+   "clipboard_place_eta",
+   "open_deep_link",
+   "scan_document_pdf",
+   "call_contact",
+   "qr_scan",
+   "password_generator",
+   "passphrase_generator",
+   "url_clean"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "password_generator"
+     ],
+     "args": {
+      "length": 12,
+      "symbols": false
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "password_generator",
+    "args": {
+     "length": 12,
+     "symbols": false
+    },
+    "ok": true,
+    "text": "S79BwvdC376d\n12 characters from 56 possible, about 69 bits of entropy."
+   }
+  ],
+  "build_problems": []
+ },
+ "c3_multi#16": {
+  "cat": "multi_step",
+  "lang": "en",
+  "variant": "en",
+  "history": [
+   {
+    "role": "user",
+    "content": "Start a pomodoro for me, I need to get through this quarterly report"
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "name": "focus_timer",
+      "arguments": {}
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "name": "focus_timer",
+    "content": "Focus for 25 minutes. I'll let you know when it's time for a 5 minute break."
+   },
+   {
+    "role": "assistant",
+    "content": "Focus for 25 minutes; I'll tell you when it's time for a 5 minute break."
+   }
+  ],
+  "user": "Honestly that's going to be way too short for this report. Double the work block and give me a proper breather after, like 15.",
+  "fixtures": {},
+  "offered_tools": [
+   "scheduled_reminders",
+   "calculator_steps",
+   "trip_local_time",
+   "focus_timer",
+   "copy_my_address",
+   "password_generator",
+   "date_diff",
+   "iphone_battery_tips"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "50"
+    ],
+    [
+     "15"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "focus_timer"
+     ],
+     "args": {
+      "minutes": 50,
+      "breakMinutes": 15
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "focus_timer",
+    "args": {
+     "minutes": 50,
+     "breakMinutes": 15
+    },
+    "ok": true,
+    "text": "Focus for 50 minutes. I'll let you know when it's time for a 15 minute break."
+   }
+  ],
+  "build_problems": []
+ },
+ "c3_multi#17": {
+  "cat": "multi_step",
+  "lang": "en",
+  "variant": "en",
+  "history": [
+   {
+    "role": "user",
+    "content": "is there a printer on this wifi? need to print a boarding pass"
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "name": "find_printer",
+      "arguments": {}
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "name": "find_printer",
+    "content": "On this Wi-Fi: Printers: Office Printer. To print, open what you want, tap Share, then Print, and pick it."
+   },
+   {
+    "role": "assistant",
+    "content": "Yes, Office Printer is on this Wi-Fi. Open the pass, tap Share, then Print and pick it."
+   }
+  ],
+  "user": "nice one. and the telly in the front room, can I throw a video onto it from my phone?",
+  "fixtures": {},
+  "offered_tools": [
+   "battery_health",
+   "resting_heart_trend",
+   "cast_targets",
+   "home_servers",
+   "activity_breakdown",
+   "find_printer",
+   "nearby_devices",
+   "network_check_iphone"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "Living Room"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "cast_targets"
+     ],
+     "args": {}
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "cast_targets",
+    "args": {},
+    "ok": true,
+    "text": "On this Wi-Fi: AirPlay: Living Room; Chromecast: Living Room TV. AirPlay is in Control Center; Chromecast and Spotify Connect are in their apps."
+   }
+  ],
+  "build_problems": []
+ },
+ "c3_multi#18": {
+  "cat": "multi_step",
+  "lang": "en",
+  "variant": "en",
+  "history": [
+   {
+    "role": "user",
+    "content": "How long until February 14th? That's when we're meant to launch the app."
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "name": "date_diff",
+      "arguments": {
+       "from": "today",
+       "to": "2027-02-14"
+      }
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "name": "date_diff",
+    "content": "From 2026-12-05 to 2027-02-14: 71 days (10 weeks and 1 days), 50 working days."
+   },
+   {
+    "role": "assistant",
+    "content": "It's 71 days until 2027-02-14, about 10 weeks, with 50 working days."
+   }
+  ],
+  "user": "Okay, and if they slip it another three weeks past that, what date does it actually land on?",
+  "fixtures": {},
+  "offered_tools": [
+   "scheduled_reminders",
+   "focus_timer",
+   "battery_health",
+   "timezone_convert",
+   "date_diff",
+   "sleep_summary",
+   "start_place_tracking",
+   "photo_qr_read"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "2027-03-07",
+     "7 March",
+     "March 7",
+     "7th of March",
+     "March 7th"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "date_diff"
+     ],
+     "args": {
+      "from": "2027-02-14",
+      "add_days": 21
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "date_diff",
+    "args": {
+     "from": "2027-02-14",
+     "add_days": 21
+    },
+    "ok": true,
+    "text": "2027-02-14 + 21 days = 2027-03-07 (Sunday)"
+   }
+  ],
+  "build_problems": []
+ },
+ "c3_multi#19": {
+  "cat": "multi_step",
+  "lang": "en",
+  "variant": "en",
+  "history": [
+   {
+    "role": "user",
+    "content": "My rent just went from 1,200 to 1,350 a month. What's that as a percentage increase?"
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "name": "percentage_calc",
+      "arguments": {
+       "mode": "change",
+       "a": 1200,
+       "b": 1350
+      }
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "name": "percentage_calc",
+    "content": "From 1200 to 1350 is up 12.5%."
+   },
+   {
+    "role": "assistant",
+    "content": "That's a 12.5% increase, from 1,200 to 1,350."
+   }
+  ],
+  "user": "Huh. And the year before, it'd gone from 1,100 up to that 1,200. Was that a bigger or smaller jump?",
+  "fixtures": {},
+  "offered_tools": [
+   "tip_split",
+   "nearby_finder",
+   "percentage_calc",
+   "calculator_steps",
+   "start_place_tracking",
+   "device_status",
+   "loan_calculator",
+   "roman_numerals"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "9.09",
+     "9,09",
+     "9.1",
+     "9,1"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "percentage_calc",
+      "calculator_steps"
+     ],
+     "args": {
+      "mode": "change",
+      "a": 1100,
+      "b": 1200
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "percentage_calc",
+    "args": {
+     "mode": "change",
+     "a": 1100,
+     "b": 1200
+    },
+    "ok": true,
+    "text": "From 1100 to 1200 is up 9.0909%."
+   }
+  ],
+  "build_problems": []
+ },
+ "c3_multi#20": {
+  "cat": "multi_step",
+  "lang": "es",
+  "variant": "es-ES",
+  "history": [
+   {
+    "role": "user",
+    "content": "¿Cómo se escribe 1.875 en letras? Es para el recibo de la fianza"
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "name": "number_to_words",
+      "arguments": {
+       "number": 1875,
+       "language": "es"
+      }
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "name": "number_to_words",
+    "content": "mil ochocientos setenta y cinco"
+   },
+   {
+    "role": "assistant",
+    "content": "1.875 se escribe «mil ochocientos setenta y cinco»."
+   }
+  ],
+  "user": "Genial. Y ahora en inglés pa' la copia que va a la oficina de Londres",
+  "fixtures": {},
+  "offered_tools": [
+   "commute_time",
+   "photo_text_extract",
+   "today_agenda_phone",
+   "case_convert",
+   "translate_text",
+   "date_diff",
+   "number_to_words",
+   "receipt_to_expense"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "one thousand eight hundred seventy-five",
+     "one thousand eight hundred and seventy-five"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "number_to_words"
+     ],
+     "args": {
+      "number": 1875,
+      "language": "en"
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "number_to_words",
+    "args": {
+     "number": 1875,
+     "language": "en"
+    },
+    "ok": true,
+    "text": "one thousand eight hundred seventy-five"
+   }
+  ],
+  "build_problems": []
+ },
+ "c3_multi#21": {
+  "cat": "multi_step",
+  "lang": "es",
+  "variant": "es-MX",
+  "history": [
+   {
+    "role": "user",
+    "content": "préndeme la linterna que se me cayeron las llaves debajo del sillón"
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "name": "flashlight",
+      "arguments": {}
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "name": "flashlight",
+    "content": "Linterna encendida al 100%."
+   },
+   {
+    "role": "assistant",
+    "content": "Listo, la linterna está encendida al 100 %."
+   }
+  ],
+  "user": "uy no, está bien fuerte, me deslumbra. bájale a la mitad porfa",
+  "fixtures": {},
+  "offered_tools": [
+   "nfc_read_tag",
+   "wifi_qr_password",
+   "smart_home_hubs",
+   "remind_me_at_home",
+   "contrast_check",
+   "flashlight",
+   "travel_day_pack",
+   "iphone_battery_tips"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "50"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "flashlight"
+     ],
+     "args": {
+      "on": [
+       true,
+       {
+        "absent": true
+       }
+      ],
+      "level": 0.5
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "flashlight",
+    "args": {
+     "on": true,
+     "level": 0.5
+    },
+    "ok": true,
+    "text": "Linterna encendida al 50%."
+   }
+  ],
+  "build_problems": []
+ },
+ "c3_multi#22": {
+  "cat": "multi_step",
+  "lang": "es",
+  "variant": "es-CO",
+  "history": [
+   {
+    "role": "user",
+    "content": "Quiero tatuarme el año de este viaje en números romanos, ¿cómo queda 2026?"
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "name": "roman_numerals",
+      "arguments": {
+       "value": "2026"
+      }
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "name": "roman_numerals",
+    "content": "2026 = MMXXVI"
+   },
+   {
+    "role": "assistant",
+    "content": "2026 en números romanos es MMXXVI."
+   }
+  ],
+  "user": "Bacano. ¿Y el año en que nos graduamos con los del colegio, el 2014?",
+  "fixtures": {},
+  "offered_tools": [
+   "loan_calculator",
+   "call_contact",
+   "timer",
+   "calculator_steps",
+   "roman_numerals",
+   "clipboard_to_reminder",
+   "nearby_finder",
+   "tip_split"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "MMXIV"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "roman_numerals"
+     ],
+     "args": {
+      "value": "2014"
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "roman_numerals",
+    "args": {
+     "value": "2014"
+    },
+    "ok": true,
+    "text": "2014 = MMXIV"
+   }
+  ],
+  "build_problems": []
+ },
+ "c3_multi#23": {
+  "cat": "multi_step",
+  "lang": "es",
+  "variant": "es-AR",
+  "history": [
+   {
+    "role": "user",
+    "content": "¿cuántos pasos llevo hoy? quiero ver si llego a la meta"
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "name": "step_summary",
+      "arguments": {}
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "name": "step_summary",
+    "content": "Hoy llevas 6.200 pasos (4,6 km), te faltan 1.800 para tu objetivo de 8.000. Tu media diaria esta semana es 8.775."
+   },
+   {
+    "role": "assistant",
+    "content": "Llevás 6.200 pasos hoy (4,6 km), te faltan 1.800 para la meta de 8.000."
+   }
+  ],
+  "user": "¿y escaleras? porque hoy me parece que subí un montón",
+  "fixtures": {},
+  "offered_tools": [
+   "activity_breakdown",
+   "weekly_activity",
+   "step_summary",
+   "floors_climbed",
+   "copy_my_address",
+   "loan_calculator",
+   "sleep_summary",
+   "date_diff"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "4"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "floors_climbed"
+     ],
+     "args": {}
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "floors_climbed",
+    "args": {},
+    "ok": true,
+    "text": "Hoy has subido 4 pisos y bajado 3, unos 12 m de subida."
+   }
+  ],
+  "build_problems": []
+ },
+ "c3_multi#24": {
+  "cat": "multi_step",
+  "lang": "es",
+  "variant": "es-ES",
+  "history": [
+   {
+    "role": "user",
+    "content": "Necesito una contraseña tipo frase para el wifi del piso, de cuatro palabras"
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "name": "passphrase_generator",
+      "arguments": {
+       "words": 4
+      }
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "name": "passphrase_generator",
+    "content": "work-node-chef-canoe\n4 palabras, unos 36 bits de entropía."
+   },
+   {
+    "role": "assistant",
+    "content": "Aquí tienes una de cuatro palabras: work-node-chef-canoe."
+   }
+  ],
+  "user": "Mola, pero la web me pide mayúsculas y algún número. Hazme otra igual de larga que cumpla con eso.",
+  "fixtures": {},
+  "offered_tools": [
+   "url_clean",
+   "scan_to_reminders",
+   "leave_by_alert",
+   "password_generator",
+   "birthday_reminders",
+   "passphrase_generator",
+   "qr_scan",
+   "elevation_here"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "passphrase_generator"
+     ],
+     "args": {
+      "words": 4,
+      "capitalize": true,
+      "add_number": true
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "passphrase_generator",
+    "args": {
+     "words": 4,
+     "capitalize": true,
+     "add_number": true
+    },
+    "ok": true,
+    "text": "Root-Dust-Pine-Goat-43\n4 palabras, unos 42 bits de entropía."
+   }
+  ],
+  "build_problems": []
+ }
+}

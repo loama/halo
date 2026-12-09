@@ -1,0 +1,76 @@
+{
+ "c3_multi#1": {
+  "verdict": "ok"
+ },
+ "c3_multi#2": {
+  "verdict": "ok"
+ },
+ "c3_multi#3": {
+  "verdict": "ok"
+ },
+ "c3_multi#4": {
+  "verdict": "ok"
+ },
+ "c3_multi#5": {
+  "verdict": "dispute",
+  "reason": "qr_scan returns only \"It's a link to lacasadelvino.es.\" to the model (the full URL with /carta and the tracking params lives only in data, which the model never sees), so it cannot pass a url containing lacasadelvino.es/carta to url_clean or open the /carta page; the gold url_clean call uses a URL the transcript never showed."
+ },
+ "c3_multi#6": {
+  "verdict": "ok"
+ },
+ "c3_multi#7": {
+  "verdict": "ok"
+ },
+ "c3_multi#8": {
+  "verdict": "ok"
+ },
+ "c3_multi#9": {
+  "verdict": "ok"
+ },
+ "c3_multi#10": {
+  "verdict": "ok"
+ },
+ "c3_multi#11": {
+  "verdict": "ok"
+ },
+ "c3_multi#12": {
+  "verdict": "ok"
+ },
+ "c3_multi#13": {
+  "verdict": "ok"
+ },
+ "c3_multi#14": {
+  "verdict": "ok"
+ },
+ "c3_multi#15": {
+  "verdict": "ok"
+ },
+ "c3_multi#16": {
+  "verdict": "ok"
+ },
+ "c3_multi#17": {
+  "verdict": "dispute",
+  "reason": "nearby_devices is offered and answers the question just as well (its result lists \"AirPlay: Living Room; Chromecast: Living Room TV\"), but only cast_targets is accepted."
+ },
+ "c3_multi#18": {
+  "verdict": "ok"
+ },
+ "c3_multi#19": {
+  "verdict": "ok"
+ },
+ "c3_multi#20": {
+  "verdict": "ok"
+ },
+ "c3_multi#21": {
+  "verdict": "ok"
+ },
+ "c3_multi#22": {
+  "verdict": "ok"
+ },
+ "c3_multi#23": {
+  "verdict": "ok"
+ },
+ "c3_multi#24": {
+  "verdict": "ok"
+ }
+}

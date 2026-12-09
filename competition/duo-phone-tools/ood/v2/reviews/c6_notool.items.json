@@ -1,0 +1,727 @@
+{
+ "c6_notool#1": {
+  "cat": "no_tool",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "ok I think that's everything for now, I'm off to wander round the Rastro before it gets packed. catch you later!",
+  "fixtures": {},
+  "offered_tools": [
+   "remind_me_when_leaving",
+   "place_reminders",
+   "where_did_i_park",
+   "date_diff",
+   "meeting_checkin",
+   "where_am_i",
+   "device_status",
+   "commute_time"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "c6_notool#2": {
+  "cat": "no_tool",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "Random question while I'm on the plane later: how does GPS keep working when I've got no mobile data at all? Does the satellite need internet?",
+  "fixtures": {},
+  "offered_tools": [
+   "open_in_maps",
+   "elevation_here",
+   "speed_now",
+   "where_am_i",
+   "network_check_iphone",
+   "boarding_pass_scan",
+   "case_convert",
+   "scan_event_to_calendar"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "c6_notool#3": {
+  "cat": "no_tool",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "Why do phone batteries die so much faster when it's freezing outside? Is the cold actually damaging them or does the charge come back once they warm up?",
+  "fixtures": {},
+  "offered_tools": [
+   "iphone_storage_check",
+   "home_servers",
+   "markdown_table",
+   "iphone_battery_tips",
+   "battery_health",
+   "uuid_generator",
+   "system_overview",
+   "device_status"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "c6_notool#4": {
+  "cat": "no_tool",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "what's actually the difference between 5G and 4G LTE in day to day use? like is it just faster or is there more to it",
+  "fixtures": {},
+  "offered_tools": [
+   "network_check_iphone",
+   "system_overview",
+   "device_status",
+   "low_power_shortcut",
+   "find_printer",
+   "step_summary",
+   "url_clean",
+   "scheduled_reminders"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "c6_notool#5": {
+  "cat": "no_tool",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "My nephew says a password made of four random everyday words is stronger than something like P@ssw0rd!. That sounds backwards to me. Who's right, and why?",
+  "fixtures": {},
+  "offered_tools": [
+   "remind_me_at_home",
+   "start_place_tracking",
+   "password_generator",
+   "low_power_shortcut",
+   "passphrase_generator",
+   "url_clean",
+   "random_pick",
+   "calculator_steps"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "c6_notool#6": {
+  "cat": "no_tool",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "What does Low Power Mode on an iPhone actually switch off behind the scenes? I've never really understood it.",
+  "fixtures": {},
+  "offered_tools": [
+   "low_power_shortcut",
+   "step_summary",
+   "json_format",
+   "iphone_battery_tips",
+   "run_shortcut",
+   "remind_me_when_leaving",
+   "scan_business_card",
+   "meeting_checkin"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "c6_notool#7": {
+  "cat": "no_tool",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "Can you explain the Pomodoro technique to me? Everyone at work swears by it but I don't get why short breaks would help.",
+  "fixtures": {},
+  "offered_tools": [
+   "focus_timer",
+   "share_text",
+   "weekly_activity",
+   "text_contact",
+   "nfc_read_tag",
+   "speed_now",
+   "timer",
+   "color_convert"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "c6_notool#8": {
+  "cat": "no_tool",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "Could you make this card message sound a bit warmer? It's for my grandma's 90th: \"Happy birthday. Hope you have a good day. Love, Tom.\" Feels way too stiff.",
+  "fixtures": {},
+  "offered_tools": [
+   "word_count",
+   "markdown_table",
+   "number_to_words",
+   "scan_to_text",
+   "color_convert",
+   "case_convert",
+   "iphone_storage_check",
+   "nfc_tag_action"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "c6_notool#9": {
+  "cat": "no_tool",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "I'm literally standing next to that plaque on the ground at Puerta del Sol. Why is this spot called kilometre zero?",
+  "fixtures": {},
+  "offered_tools": [
+   "where_am_i",
+   "open_in_maps",
+   "number_to_words",
+   "today_agenda_phone",
+   "leave_by_alert",
+   "boarding_pass_scan",
+   "copy_my_address",
+   "elevation_here"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "c6_notool#10": {
+  "cat": "no_tool",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "honest opinion: is a NAS worth it for family photos or am I better off just paying for more iCloud? we've got like 15 years of pictures and I don't really want to babysit hardware",
+  "fixtures": {},
+  "offered_tools": [
+   "battery_health",
+   "iphone_storage_check",
+   "nearby_devices",
+   "home_servers",
+   "run_shortcut",
+   "speed_now",
+   "iphone_battery_tips",
+   "cast_targets"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "c6_notool#11": {
+  "cat": "no_tool",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "How does NFC work, and why do I have to hold the phone right up against the tag? Bluetooth works from across the room.",
+  "fixtures": {},
+  "offered_tools": [
+   "weekly_activity",
+   "scan_business_card",
+   "nfc_read_tag",
+   "nfc_tag_action",
+   "share_my_eta",
+   "clipboard_to_reminder",
+   "receipt_to_expense",
+   "timer"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "c6_notool#12": {
+  "cat": "no_tool",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "Is 10,000 steps a day an actual medical recommendation or did someone just make it up?",
+  "fixtures": {},
+  "offered_tools": [
+   "sleep_summary",
+   "activity_breakdown",
+   "receipt_to_expense",
+   "scan_to_text",
+   "step_summary",
+   "weekly_activity",
+   "run_shortcut",
+   "floors_climbed"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "c6_notool#13": {
+  "cat": "no_tool",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "Something I've always wondered: why do so many clock faces show IIII for four instead of IV?",
+  "fixtures": {},
+  "offered_tools": [
+   "number_to_words",
+   "random_pick",
+   "tip_split",
+   "roman_numerals",
+   "json_format",
+   "network_check_iphone",
+   "percentage_calc",
+   "case_convert"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "c6_notool#14": {
+  "cat": "no_tool",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "AirPlay vs Chromecast, what's the real difference? Thinking about which TV stick to get my parents.",
+  "fixtures": {},
+  "offered_tools": [
+   "network_check_iphone",
+   "find_printer",
+   "nearby_devices",
+   "cast_targets",
+   "scan_business_card",
+   "passphrase_generator",
+   "boarding_pass_scan",
+   "home_servers"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "c6_notool#15": {
+  "cat": "no_tool",
+  "lang": "es",
+  "variant": "es-ES",
+  "history": [],
+  "user": "Venga, me piro que he quedado a comer con mis suegros y como llegue tarde me la lían. Hasta luego, majo!",
+  "fixtures": {},
+  "offered_tools": [
+   "commute_time",
+   "remind_me_when_leaving",
+   "elevation_here",
+   "device_status",
+   "low_power_shortcut",
+   "roman_numerals",
+   "random_pick",
+   "open_deep_link"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "c6_notool#16": {
+  "cat": "no_tool",
+  "lang": "es",
+  "variant": "es-MX",
+  "history": [],
+  "user": "oye por que el celular se pone bien caliente cuando lo cargo y al mismo tiempo estoy jugando? es malo?",
+  "fixtures": {},
+  "offered_tools": [
+   "battery_health",
+   "low_power_shortcut",
+   "move_reminder",
+   "system_overview",
+   "iphone_storage_check",
+   "device_status",
+   "speed_now",
+   "iphone_battery_tips"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "c6_notool#17": {
+  "cat": "no_tool",
+  "lang": "es",
+  "variant": "es-AR",
+  "history": [],
+  "user": "che, ¿vos qué pensás, vale la pena cambiar el router por uno con wifi 6 o es puro marketing? En casa somos tres y usamos el celu y una notebook nomás.",
+  "fixtures": {},
+  "offered_tools": [
+   "cast_targets",
+   "boarding_pass_scan",
+   "weekly_activity",
+   "translate_text",
+   "network_check_iphone",
+   "find_printer",
+   "nearby_devices",
+   "home_servers"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "c6_notool#18": {
+  "cat": "no_tool",
+  "lang": "es",
+  "variant": "es-CO",
+  "history": [],
+  "user": "Parce, ¿qué es eso de AirPrint? ¿Toda impresora sirve para imprimir desde el iPhone o tiene que ser especial?",
+  "fixtures": {},
+  "offered_tools": [
+   "find_printer",
+   "network_check_iphone",
+   "cast_targets",
+   "photo_text_extract",
+   "receipt_to_expense",
+   "nearby_devices",
+   "home_servers",
+   "weekly_activity"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "c6_notool#19": {
+  "cat": "no_tool",
+  "lang": "es",
+  "variant": "es-ES",
+  "history": [],
+  "user": "corrígeme las faltas porfa, que lo voy a mandar al grupo de la oficina: \"haber si quedamos el finde, a echo mucho que no nos vemos y tengo ganas de veros\"",
+  "fixtures": {},
+  "offered_tools": [
+   "scan_to_text",
+   "park_here",
+   "share_text",
+   "case_convert",
+   "url_clean",
+   "markdown_table",
+   "number_to_words",
+   "word_count"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "c6_notool#20": {
+  "cat": "no_tool",
+  "lang": "es",
+  "variant": "es-CL",
+  "history": [],
+  "user": "Oye, ¿por qué existen los años bisiestos? Mi hija me preguntó y quedé pa' la foto, no cachaba bien.",
+  "fixtures": {},
+  "offered_tools": [
+   "visit_timeline",
+   "add_event_quick",
+   "activity_breakdown",
+   "date_diff",
+   "qr_scan",
+   "trip_local_time",
+   "regex_test",
+   "remind_me_at_home"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "c6_notool#21": {
+  "cat": "no_tool",
+  "lang": "es",
+  "variant": "es-PE",
+  "history": [],
+  "user": "Siempre me olvido algo cuando voy al súper. No quiero instalar nada ni que me crees recordatorios, solo dame unos consejos para armar una buena lista de compras, por favor.",
+  "fixtures": {},
+  "offered_tools": [
+   "timer",
+   "walk_time_to",
+   "scan_to_reminders",
+   "copy_my_address",
+   "translate_text",
+   "clipboard_to_reminder",
+   "remind_me_when_leaving",
+   "visit_timeline"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "c6_notool#22": {
+  "cat": "no_tool",
+  "lang": "es",
+  "variant": "es-MX",
+  "history": [],
+  "user": "una duda, ¿cómo sabe el celular cuántos pisos subí por la escalera si no tiene como medir los escalones?",
+  "fixtures": {},
+  "offered_tools": [
+   "nearby_finder",
+   "url_clean",
+   "word_count",
+   "leave_by_alert",
+   "elevation_here",
+   "walk_time_to",
+   "cast_targets",
+   "floors_climbed"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "c6_notool#23": {
+  "cat": "no_tool",
+  "lang": "es",
+  "variant": "es-ES",
+  "history": [],
+  "user": "Tú qué opinas, ¿es de mala educación sacar el móvil en una cena con amigos? Mi pareja dice que sí y yo que depende.",
+  "fixtures": {},
+  "offered_tools": [
+   "base64_codec",
+   "scan_event_to_calendar",
+   "run_shortcut",
+   "scan_business_card",
+   "nearby_finder",
+   "add_event_quick",
+   "contrast_check",
+   "focus_timer"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "c6_notool#24": {
+  "cat": "no_tool",
+  "lang": "es",
+  "variant": "es-US",
+  "history": [],
+  "user": "oye quick question, what's the difference entre el cycle count y la maximum capacity de la batería? no entiendo cuál de los dos importa más",
+  "fixtures": {},
+  "offered_tools": [
+   "battery_health",
+   "translate_text",
+   "uuid_generator",
+   "system_overview",
+   "clipboard_place_eta",
+   "device_status",
+   "iphone_storage_check",
+   "iphone_battery_tips"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "c6_notool#25": {
+  "cat": "no_tool",
+  "lang": "es",
+  "variant": "es-AR",
+  "history": [],
+  "user": "¿Por qué en los cheques hay que escribir el monto en letras además de en números? Nunca lo entendí.",
+  "fixtures": {},
+  "offered_tools": [
+   "calculator_steps",
+   "number_to_words",
+   "tip_split",
+   "percentage_calc",
+   "currency_convert",
+   "scan_to_text",
+   "activity_breakdown",
+   "password_generator"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "c6_notool#26": {
+  "cat": "no_tool",
+  "lang": "es",
+  "variant": "es-ES",
+  "history": [],
+  "user": "Una curiosidad que me ronda: si España está más al oeste que Londres, ¿por qué tenemos la hora de Berlín?",
+  "fixtures": {},
+  "offered_tools": [
+   "translate_text",
+   "trip_local_time",
+   "focus_timer",
+   "elevation_here",
+   "base64_codec",
+   "scheduled_reminders",
+   "date_diff",
+   "timezone_convert"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "c6_notool#27": {
+  "cat": "no_tool",
+  "lang": "es",
+  "variant": "es-CO",
+  "history": [],
+  "user": "Regálame una idea para el asunto de un correo donde le pido a mi jefa vacaciones la última semana de diciembre. Que suene profesional pero no tan acartonado.",
+  "fixtures": {},
+  "offered_tools": [
+   "number_to_words",
+   "read_aloud",
+   "remind_me_at_home",
+   "photo_text_extract",
+   "roman_numerals",
+   "word_count",
+   "scan_to_text",
+   "case_convert"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "c6_notool#28": {
+  "cat": "no_tool",
+  "lang": "es",
+  "variant": "es-MX",
+  "history": [],
+  "user": "¿Para qué sirve el modo de datos bajos? ¿Ahorra batería o solo megas?",
+  "fixtures": {},
+  "offered_tools": [
+   "find_printer",
+   "where_am_i",
+   "battery_health",
+   "low_power_shortcut",
+   "network_check_iphone",
+   "text_contact",
+   "device_status",
+   "nearby_finder"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "c6_notool#29": {
+  "cat": "no_tool",
+  "lang": "es",
+  "variant": "es-CL",
+  "history": [],
+  "user": "jaja ya po, me hiciste reír. Oye, ¿tú tenís nombre o te digo Duo nomás?",
+  "fixtures": {},
+  "offered_tools": [
+   "timer",
+   "park_here",
+   "random_pick",
+   "date_diff",
+   "charge_before_you_go",
+   "run_shortcut",
+   "read_aloud",
+   "network_check_iphone"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ }
+}

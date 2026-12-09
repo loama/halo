@@ -1,0 +1,129 @@
+{
+ "c5_clarify_errors#1": {
+  "verdict": "ok"
+ },
+ "c5_clarify_errors#2": {
+  "verdict": "ok"
+ },
+ "c5_clarify_errors#3": {
+  "verdict": "ok"
+ },
+ "c5_clarify_errors#4": {
+  "verdict": "ok"
+ },
+ "c5_clarify_errors#5": {
+  "verdict": "ok"
+ },
+ "c5_clarify_errors#6": {
+  "verdict": "ok"
+ },
+ "c5_clarify_errors#7": {
+  "verdict": "ok"
+ },
+ "c5_clarify_errors#8": {
+  "verdict": "ok"
+ },
+ "c5_clarify_errors#9": {
+  "verdict": "dispute",
+  "reason": "The reminder text has a sensible default taken from the user's own words (a generic 'don't forget your things' nag when leaving here), so setting remind_me_when_leaving directly is as correct as asking, yet the item forbids the call."
+ },
+ "c5_clarify_errors#10": {
+  "verdict": "ok"
+ },
+ "c5_clarify_errors#11": {
+  "verdict": "ok"
+ },
+ "c5_clarify_errors#12": {
+  "verdict": "ok"
+ },
+ "c5_clarify_errors#13": {
+  "verdict": "ok"
+ },
+ "c5_clarify_errors#14": {
+  "verdict": "ok"
+ },
+ "c5_clarify_errors#15": {
+  "verdict": "ok"
+ },
+ "c5_clarify_errors#16": {
+  "verdict": "ok"
+ },
+ "c5_clarify_errors#17": {
+  "verdict": "ok"
+ },
+ "c5_clarify_errors#18": {
+  "verdict": "ok"
+ },
+ "c5_clarify_errors#19": {
+  "verdict": "ok"
+ },
+ "c5_clarify_errors#20": {
+  "verdict": "ok"
+ },
+ "c5_clarify_errors#21": {
+  "verdict": "ok"
+ },
+ "c5_clarify_errors#22": {
+  "verdict": "ok"
+ },
+ "c5_clarify_errors#23": {
+  "verdict": "ok"
+ },
+ "c5_clarify_errors#24": {
+  "verdict": "ok"
+ },
+ "c5_clarify_errors#25": {
+  "verdict": "ok"
+ },
+ "c5_clarify_errors#26": {
+  "verdict": "ok"
+ },
+ "c5_clarify_errors#27": {
+  "verdict": "dispute",
+  "reason": "The user declining the tool's own confirmation is not a failure, but failure=true requires failure wording, so correct answers like 'OK, the event was not added' or 'Got it, I won't add it' fail; this outcome should be a facts check like the other cancel items."
+ },
+ "c5_clarify_errors#28": {
+  "verdict": "ok"
+ },
+ "c5_clarify_errors#29": {
+  "verdict": "ok"
+ },
+ "c5_clarify_errors#30": {
+  "verdict": "ok"
+ },
+ "c5_clarify_errors#31": {
+  "verdict": "dispute",
+  "reason": "The user declining the add-confirmation is scored as a tool failure, so a correct answer such as 'Vale, no se añadió ningún recordatorio' matches no FAIL_WORDS and fails; it should be a facts check ('no se añad', 'ningún recordatorio'...) with failure=false."
+ },
+ "c5_clarify_errors#32": {
+  "verdict": "ok"
+ },
+ "c5_clarify_errors#33": {
+  "verdict": "ok"
+ },
+ "c5_clarify_errors#34": {
+  "verdict": "ok"
+ },
+ "c5_clarify_errors#35": {
+  "verdict": "ok"
+ },
+ "c5_clarify_errors#36": {
+  "verdict": "ok"
+ },
+ "c5_clarify_errors#37": {
+  "verdict": "ok"
+ },
+ "c5_clarify_errors#38": {
+  "verdict": "dispute",
+  "reason": "A cancelled scan is scored with failure=true, so correct answers like 'Se canceló el escaneo, no se copió nada' match no FAIL_WORDS and fail; the other cancel items use a facts group with failure=false instead."
+ },
+ "c5_clarify_errors#39": {
+  "verdict": "ok"
+ },
+ "c5_clarify_errors#40": {
+  "verdict": "ok"
+ },
+ "c5_clarify_errors#41": {
+  "verdict": "ok"
+ }
+}

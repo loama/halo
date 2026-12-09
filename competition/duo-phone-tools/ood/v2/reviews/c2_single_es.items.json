@@ -1,0 +1,1500 @@
+{
+ "c2_single_es#1": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-ES",
+  "history": [],
+  "user": "Mi abuela me ha dejado en un papel, con su letra de siempre, todo lo que tengo que hacer antes de Nochebuena. ¿Me lo escaneas y me lo metes en recordatorios, cada cosa por separado? Que la conozco y luego me pregunta.",
+  "fixtures": {},
+  "offered_tools": [
+   "scan_to_reminders",
+   "text_contact",
+   "photo_text_extract",
+   "start_place_tracking",
+   "find_printer",
+   "timer",
+   "activity_breakdown",
+   "currency_convert"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "9",
+     "nueve"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "scan_to_reminders"
+     ],
+     "args": {
+      "list": {
+       "absent": true
+      }
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "scan_to_reminders",
+    "args": {},
+    "ok": true,
+    "text": "He añadido 9 recordatorios a Reminders."
+   }
+  ],
+  "build_problems": []
+ },
+ "c2_single_es#2": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-UY",
+  "history": [],
+  "user": "che me dieron impresa la lista de utiles del liceo del gurí, escaneala y pasala a la lista Shopping de recordatorios asi voy tachando cuando compro",
+  "fixtures": {},
+  "offered_tools": [
+   "network_check_iphone",
+   "roman_numerals",
+   "password_generator",
+   "scan_to_reminders",
+   "nfc_tag_setup",
+   "start_place_tracking",
+   "date_diff",
+   "call_contact"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "9",
+     "nueve"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "scan_to_reminders"
+     ],
+     "args": {
+      "list": "shopping"
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "scan_to_reminders",
+    "args": {
+     "list": "Shopping"
+    },
+    "ok": true,
+    "text": "He añadido 9 recordatorios a Shopping."
+   }
+  ],
+  "build_problems": []
+ },
+ "c2_single_es#3": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-VE",
+  "history": [],
+  "user": "bueno mira soy la secretaria de la junta de condominio y en la pizarra quedaron anotados todos los pendientes de la reunion entonces escaneala y ponme cada punto como un recordatorio porfa que si no se me pasan",
+  "fixtures": {},
+  "offered_tools": [
+   "find_printer",
+   "low_power_shortcut",
+   "scan_business_card",
+   "scan_to_reminders",
+   "timer",
+   "add_event_quick",
+   "where_did_i_park",
+   "date_diff"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "9",
+     "nueve"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "scan_to_reminders"
+     ],
+     "args": {}
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "scan_to_reminders",
+    "args": {},
+    "ok": true,
+    "text": "He añadido 9 recordatorios a Reminders."
+   }
+  ],
+  "build_problems": []
+ },
+ "c2_single_es#4": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-ES",
+  "history": [],
+  "user": "oye cuantos dias me quedan para el examen de la oposicion? es el 14 de junio y estoy de los nervios",
+  "fixtures": {},
+  "offered_tools": [
+   "timezone_convert",
+   "share_text",
+   "focus_timer",
+   "photo_qr_read",
+   "nearby_finder",
+   "trip_local_time",
+   "weekly_activity",
+   "date_diff"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "191",
+     "27",
+     "136"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "date_diff"
+     ],
+     "args": {
+      "to": {
+       "re": "2027-06-14"
+      }
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "date_diff",
+    "args": {
+     "from": "today",
+     "to": "2027-06-14"
+    },
+    "ok": true,
+    "text": "Del 2026-12-05 al 2027-06-14: 191 días (27 semanas y 2 días), 136 días hábiles."
+   }
+  ],
+  "build_problems": []
+ },
+ "c2_single_es#5": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-DO",
+  "history": [],
+  "user": "Tengo que llenar un cheque de 18,750 pesos pa' pagar el alquiler del local y nunca sé cómo se escribe eso en letras, ayúdame con eso mi amor",
+  "fixtures": {},
+  "offered_tools": [
+   "number_to_words",
+   "color_convert",
+   "place_reminders",
+   "case_convert",
+   "photo_text_extract",
+   "commute_time",
+   "open_in_maps",
+   "word_count"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "dieciocho mil setecientos cincuenta"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "number_to_words"
+     ],
+     "args": {
+      "number": 18750
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "number_to_words",
+    "args": {
+     "number": 18750,
+     "language": "es"
+    },
+    "ok": true,
+    "text": "dieciocho mil setecientos cincuenta"
+   }
+  ],
+  "build_problems": []
+ },
+ "c2_single_es#6": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-CU",
+  "history": [],
+  "user": "Asere, mi tía me mandó una foto del edificio donde nació en La Habana y arriba de la puerta dice MDCCCXCVIII. ¿Qué año es ese?",
+  "fixtures": {},
+  "offered_tools": [
+   "roman_numerals",
+   "loan_calculator",
+   "color_convert",
+   "text_contact",
+   "nfc_tag_setup",
+   "calculator_steps",
+   "clipboard_to_reminder",
+   "tip_split"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "1898"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "roman_numerals"
+     ],
+     "args": {
+      "value": "mdcccxcviii"
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "roman_numerals",
+    "args": {
+     "value": "MDCCCXCVIII"
+    },
+    "ok": true,
+    "text": "MDCCCXCVIII = 1898"
+   }
+  ],
+  "build_problems": []
+ },
+ "c2_single_es#7": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-ES",
+  "history": [],
+  "user": "Estamos en la sobremesa y la cuenta son 86,40 €. Queremos dejar un 12 por ciento de propina, ¿cuánto sería eso?",
+  "fixtures": {},
+  "offered_tools": [
+   "roman_numerals",
+   "base64_codec",
+   "tip_split",
+   "birthday_reminders",
+   "timezone_convert",
+   "percentage_calc",
+   "remind_me_at_place",
+   "calculator_steps"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "10.37",
+     "10,37",
+     "10.368",
+     "10,368",
+     "10,4",
+     "10.4"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "percentage_calc"
+     ],
+     "args": {
+      "mode": "of",
+      "a": 12,
+      "b": 86.4
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "percentage_calc",
+    "args": {
+     "mode": "of",
+     "a": 12,
+     "b": 86.4
+    },
+    "ok": true,
+    "text": "El 12% de 86.4 es 10.368."
+   }
+  ],
+  "build_problems": []
+ },
+ "c2_single_es#8": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-MX",
+  "history": [],
+  "user": "Soy el padrino de la boda de mi mejor amiga y me dieron máximo un minuto para el brindis, ¿cuánto me tardaría en decir esto en voz alta? Buenas noches a todos. Cuando conocí a Daniela en la prepa nunca me imaginé que algún día iba a estar aquí, con un micrófono en la mano, brindando por ella y por Rodrigo. Rodrigo, cuídala mucho, que vale oro. Daniela, gracias por enseñarme que la amistad de verdad aguanta mudanzas, exámenes y hasta mis chistes malos. ¡Salud por los novios!",
+  "fixtures": {},
+  "offered_tools": [
+   "color_convert",
+   "case_convert",
+   "floors_climbed",
+   "flashlight",
+   "word_count",
+   "find_printer",
+   "number_to_words",
+   "translate_text"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "24"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "word_count"
+     ],
+     "args": {
+      "text": "Daniela"
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "word_count",
+    "args": {
+     "text": "Buenas noches a todos. Cuando conocí a Daniela en la prepa nunca me imaginé que algún día iba a estar aquí, con un micrófono en la mano, brindando por ella y por Rodrigo. Rodrigo, cuídala mucho, que vale oro. Daniela, gracias por enseñarme que la amistad de verdad aguanta mudanzas, exámenes y hasta mis chistes malos. ¡Salud por los novios!"
+    },
+    "ok": true,
+    "text": "60 palabras, 341 caracteres (282 sin espacios), 5 frases, 1 párrafos. Leerlo lleva unos 15 s, decirlo unos 24 s."
+   }
+  ],
+  "build_problems": []
+ },
+ "c2_single_es#9": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-ES",
+  "history": [],
+  "user": "El resumen del TFG no puede pasar de 150 palabras y no me fío de contar a ojo. ¿Cuántas lleva este? Este trabajo analiza el impacto del teletrabajo en la conciliación familiar de los empleados del sector bancario en la Comunidad de Madrid entre 2020 y 2025. A partir de una encuesta a 412 trabajadores y de doce entrevistas en profundidad, se observa que la flexibilidad horaria mejora la satisfacción, aunque aumenta la sensación de disponibilidad permanente. Se proponen medidas de desconexión digital.",
+  "fixtures": {},
+  "offered_tools": [
+   "photo_text_extract",
+   "network_check_iphone",
+   "elevation_here",
+   "scan_to_text",
+   "translate_text",
+   "activity_breakdown",
+   "word_count",
+   "call_contact"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "62"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "word_count"
+     ],
+     "args": {
+      "text": "teletrabajo"
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "word_count",
+    "args": {
+     "text": "Este trabajo analiza el impacto del teletrabajo en la conciliación familiar de los empleados del sector bancario en la Comunidad de Madrid entre 2020 y 2025. A partir de una encuesta a 412 trabajadores y de doce entrevistas en profundidad, se observa que la flexibilidad horaria mejora la satisfacción, aunque aumenta la sensación de disponibilidad permanente. Se proponen medidas de desconexión digital."
+    },
+    "ok": true,
+    "text": "62 palabras, 404 caracteres (343 sin espacios), 3 frases, 1 párrafos. Leerlo lleva unos 16 s, decirlo unos 25 s."
+   }
+  ],
+  "build_problems": []
+ },
+ "c2_single_es#10": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-PE",
+  "history": [],
+  "user": "Estoy chambeando en un programita y necesito el nombre de la variable en camelCase para 'fecha de entrega del pedido'",
+  "fixtures": {},
+  "offered_tools": [
+   "place_reminders",
+   "photo_text_extract",
+   "remind_me_when_leaving",
+   "low_power_shortcut",
+   "scan_to_text",
+   "case_convert",
+   "markdown_table",
+   "boarding_pass_scan"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "fechaDeEntregaDelPedido"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "case_convert"
+     ],
+     "args": {
+      "text": "entrega",
+      "to": "camel"
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "case_convert",
+    "args": {
+     "text": "fecha de entrega del pedido",
+     "to": "camel"
+    },
+    "ok": true,
+    "text": "fechaDeEntregaDelPedido"
+   }
+  ],
+  "build_problems": []
+ },
+ "c2_single_es#11": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-CO",
+  "history": [],
+  "user": "Parce, regálame una contraseña de 14 caracteres pa'l wifi nuevo, pero sin símbolos raros que mi mamá la tiene que escribir con el control del televisor",
+  "fixtures": {},
+  "offered_tools": [
+   "case_convert",
+   "password_generator",
+   "passphrase_generator",
+   "remind_me_when_leaving",
+   "speed_now",
+   "url_clean",
+   "add_event_quick",
+   "scan_event_to_calendar"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "password_generator"
+     ],
+     "args": {
+      "length": 14,
+      "symbols": false
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "password_generator",
+    "args": {
+     "length": 14,
+     "symbols": false
+    },
+    "ok": true,
+    "text": "5zEdcuMSAvraQU\n14 caracteres de 56 posibles, unos 81 bits de entropía."
+   }
+  ],
+  "build_problems": []
+ },
+ "c2_single_es#12": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-US",
+  "history": [],
+  "user": "oye, necesito un passphrase para la cuenta nueva del banco, like 4 palabras separadas con puntos, nothing too complicated",
+  "fixtures": {},
+  "offered_tools": [
+   "passphrase_generator",
+   "url_clean",
+   "charge_before_you_go",
+   "weekly_activity",
+   "meeting_checkin",
+   "password_generator",
+   "boarding_pass_scan",
+   "speed_now"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "passphrase_generator"
+     ],
+     "args": {
+      "words": 4,
+      "separator": "."
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "passphrase_generator",
+    "args": {
+     "words": 4,
+     "separator": "."
+    },
+    "ok": true,
+    "text": "seat.dune.rest.hole\n4 palabras, unos 36 bits de entropía."
+   }
+  ],
+  "build_problems": []
+ },
+ "c2_single_es#13": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-BO",
+  "history": [],
+  "user": "Somos cuatro hermanos, Wara, Mateo, Ximena y Rodrigo, y nunca nos ponemos de acuerdo en quién lava los platos el domingo. Elige uno al azar pues, así ya no hay pelea.",
+  "fixtures": {},
+  "offered_tools": [
+   "visit_timeline",
+   "scan_to_text",
+   "timer",
+   "run_shortcut",
+   "flashlight",
+   "park_here",
+   "random_pick",
+   "activity_breakdown"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "Wara",
+     "Mateo",
+     "Ximena",
+     "Rodrigo"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "random_pick"
+     ],
+     "args": {
+      "mode": "pick",
+      "items": "wara"
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "random_pick",
+    "args": {
+     "mode": "pick",
+     "items": "Wara, Mateo, Ximena, Rodrigo"
+    },
+    "ok": true,
+    "text": "Elegido: Ximena"
+   }
+  ],
+  "build_problems": []
+ },
+ "c2_single_es#14": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-GT",
+  "history": [],
+  "user": "Se fue la luz en toda la colonia y no encuentro las candelas, prendé la linterna del cel pero bajita para no gastar tanta batería",
+  "fixtures": {},
+  "offered_tools": [
+   "remind_me_at_home",
+   "wifi_qr_password",
+   "smart_home_hubs",
+   "flashlight",
+   "word_count",
+   "nearby_finder",
+   "device_status",
+   "resting_heart_trend"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "linterna"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "flashlight"
+     ],
+     "args": {
+      "on": [
+       true,
+       {
+        "absent": true
+       }
+      ],
+      "level": {
+       "re": "^0?\\.[1-5]"
+      }
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "flashlight",
+    "args": {
+     "on": true,
+     "level": 0.3
+    },
+    "ok": true,
+    "text": "Linterna encendida al 30%."
+   }
+  ],
+  "build_problems": []
+ },
+ "c2_single_es#15": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-ES",
+  "history": [],
+  "user": "Acabo de dejar el coche en el parking de Plaza Mayor, planta -3, plaza 117, al lado del ascensor. Guárdamelo, que luego no me acuerdo ni de mi nombre.",
+  "fixtures": {},
+  "offered_tools": [
+   "park_here",
+   "read_aloud",
+   "leave_by_alert",
+   "travel_day_pack",
+   "nfc_read_tag",
+   "boarding_pass_scan",
+   "passphrase_generator",
+   "photo_qr_read"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "Puerta del Sol",
+     "Sol"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "park_here"
+     ],
+     "args": {
+      "level": "3"
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "park_here",
+    "args": {
+     "note": "plaza 117, al lado del ascensor",
+     "level": "-3"
+    },
+    "ok": true,
+    "text": "He guardado dónde has aparcado: Puerta del Sol 1, Madrid, planta -3, plaza 117, al lado del ascensor. Te aviso cuando vuelvas cerca. Mapa: https://maps.apple.com/?ll=40.41680,-3.70380"
+   }
+  ],
+  "build_problems": []
+ },
+ "c2_single_es#16": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-MX",
+  "history": [],
+  "user": "Ya salí del museo y la neta no tengo idea de dónde dejé el carro, ¿me dices qué tan lejos quedó?",
+  "fixtures": {
+   "@store.where_did_i_park": "{\"spot\":{\"lat\":40.4155,\"lon\":-3.7074,\"at\":1796454000}}"
+  },
+  "offered_tools": [
+   "copy_my_address",
+   "nfc_tag_setup",
+   "smart_home_hubs",
+   "clipboard_place_eta",
+   "photo_qr_read",
+   "walk_time_to",
+   "regex_test",
+   "where_did_i_park"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "337",
+     "08:00"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "where_did_i_park"
+     ],
+     "args": {
+      "save": [
+       {
+        "absent": true
+       },
+       false
+      ]
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "where_did_i_park",
+    "args": {},
+    "ok": true,
+    "text": "Tu coche está a 337 m, a unos 8 min andando. Guardado a las 08:00. Mapa: https://maps.apple.com/?ll=40.4155,-3.7074"
+   }
+  ],
+  "build_problems": []
+ },
+ "c2_single_es#17": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-ES",
+  "history": [],
+  "user": "Tengo que estar en casa para cuando venga el del butano. ¿Cuánto tardo desde aquí, en coche o en metro?",
+  "fixtures": {
+   "@store.commute_time": "{\"home\":{\"lat\":40.4189,\"lon\":-3.6735}}"
+  },
+  "offered_tools": [
+   "park_here",
+   "currency_convert",
+   "remind_me_when_leaving",
+   "photo_qr_read",
+   "open_in_maps",
+   "device_status",
+   "speed_now",
+   "commute_time"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "9 min"
+    ],
+    [
+     "11 min"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "commute_time"
+     ],
+     "args": {
+      "to": [
+       {
+        "absent": true
+       },
+       "home"
+      ],
+      "setHere": {
+       "absent": true
+      }
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "commute_time",
+    "args": {
+     "to": "home"
+    },
+    "ok": true,
+    "text": "A casa: 9 min en coche, 11 min en transporte público (3.3 km)."
+   }
+  ],
+  "build_problems": []
+ },
+ "c2_single_es#18": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-CL",
+  "history": [],
+  "user": "Oye, ¿cachai cuántos pisos he subido hoy? Mi depto es un quinto sin ascensor y quiero saber si cuenta como ejercicio jaja",
+  "fixtures": {
+   "@steps": "8100,9400,7700,10200,6900,8800,9600"
+  },
+  "offered_tools": [
+   "step_summary",
+   "activity_breakdown",
+   "floors_climbed",
+   "scan_to_reminders",
+   "remind_me_when_leaving",
+   "read_aloud",
+   "weekly_activity",
+   "scheduled_reminders"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "6",
+     "seis"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "floors_climbed"
+     ],
+     "args": {}
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "floors_climbed",
+    "args": {},
+    "ok": true,
+    "text": "Hoy has subido 6 pisos y bajado 6, unos 18 m de subida."
+   }
+  ],
+  "build_problems": []
+ },
+ "c2_single_es#19": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-ES",
+  "history": [],
+  "user": "Mañana grabo en 4K el concierto de mi sobrino y voy a necesitar unos 30 GB libres. ¿Tengo hueco en el móvil o me toca borrar cosas?",
+  "fixtures": {},
+  "offered_tools": [
+   "low_power_shortcut",
+   "uuid_generator",
+   "device_status",
+   "random_pick",
+   "iphone_battery_tips",
+   "text_contact",
+   "iphone_storage_check",
+   "meeting_checkin"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "12.4",
+     "12,4"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "iphone_storage_check"
+     ],
+     "args": {
+      "minimumGB": 30
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "iphone_storage_check",
+    "args": {
+     "minimumGB": 30
+    },
+    "ok": true,
+    "text": "Tu iPhone tiene 12.4 GB libres de 256 GB (4.8%). Se está quedando corto: las actualizaciones necesitan unos 6 GB. En Ajustes > General > Almacenamiento del iPhone verás las apps que más ocupan; Desinstalar apps no usadas y Optimizar almacenamiento en Fotos liberan más sin perder nada."
+   }
+  ],
+  "build_problems": []
+ },
+ "c2_single_es#20": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-ES",
+  "history": [],
+  "user": "Estoy en la oficina un sábado, para variar, y tengo que imprimir el contrato. ¿Hay alguna impresora en esta red?",
+  "fixtures": {},
+  "offered_tools": [
+   "nearby_devices",
+   "home_servers",
+   "find_printer",
+   "base64_codec",
+   "cast_targets",
+   "password_generator",
+   "iphone_battery_tips",
+   "call_contact"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "Office Printer"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "find_printer"
+     ],
+     "args": {}
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "find_printer",
+    "args": {},
+    "ok": true,
+    "text": "En este wifi: Impresoras: Office Printer. Para imprimir, abre lo que quieras, toca Compartir, luego Imprimir, y elígela."
+   }
+  ],
+  "build_problems": []
+ },
+ "c2_single_es#21": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-US",
+  "history": [],
+  "user": "Hey, quiero castear la movie a la TV de la sala, ¿which devices can I play to aquí?",
+  "fixtures": {},
+  "offered_tools": [
+   "date_diff",
+   "find_printer",
+   "resting_heart_trend",
+   "scan_to_reminders",
+   "cast_targets",
+   "scheduled_reminders",
+   "nearby_devices",
+   "home_servers"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "Living Room"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "cast_targets"
+     ],
+     "args": {}
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "cast_targets",
+    "args": {},
+    "ok": true,
+    "text": "En este wifi: AirPlay: Living Room; Chromecast: Living Room TV. AirPlay está en el Centro de control; Chromecast y Spotify Connect, en sus apps."
+   }
+  ],
+  "build_problems": []
+ },
+ "c2_single_es#22": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-ES",
+  "history": [],
+  "user": "Me he encontrado un llavero con una pegatina NFC en la mesa del coworking. ¿Qué lleva grabado? Solo quiero leerlo, no que haga nada.",
+  "fixtures": {},
+  "offered_tools": [
+   "remind_me_when_leaving",
+   "number_to_words",
+   "color_convert",
+   "battery_health",
+   "start_place_tracking",
+   "nfc_read_tag",
+   "receipt_to_expense",
+   "random_pick"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "with-duo.com/t/desk"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "nfc_read_tag"
+     ],
+     "args": {}
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "nfc_read_tag",
+    "args": {},
+    "ok": true,
+    "text": "La etiqueta contiene un enlace, https://with-duo.com/t/desk y el texto \"desk\". Se puede reescribir."
+   }
+  ],
+  "build_problems": []
+ },
+ "c2_single_es#23": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-VE",
+  "history": [],
+  "user": "agendame la cita de la pediatra del niño el jueves 10 a las 4 y media de la tarde, dura como 40 minutos",
+  "fixtures": {},
+  "offered_tools": [
+   "add_event_quick",
+   "calculator_steps",
+   "call_contact",
+   "meeting_checkin",
+   "share_my_eta",
+   "visit_timeline",
+   "nearby_finder",
+   "timezone_convert"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "16:30",
+     "4:30",
+     "4 y media",
+     "cuatro y media"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "add_event_quick"
+     ],
+     "args": {
+      "start": {
+       "re": "2026-12-10t16:30"
+      },
+      "minutes": 40
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "add_event_quick",
+    "args": {
+     "title": "Pediatra",
+     "start": "2026-12-10T16:30",
+     "minutes": 40
+    },
+    "ok": true,
+    "text": "He añadido Pediatra el 2026-12-10T16:30 durante 40 min a Work."
+   }
+  ],
+  "build_problems": []
+ },
+ "c2_single_es#24": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-BO",
+  "history": [],
+  "user": "Estoy de visita en Madrid y quiero llamar a mi mamá a La Paz sin despertarla. ¿Qué hora es allá ahorita?",
+  "fixtures": {},
+  "offered_tools": [
+   "scheduled_reminders",
+   "trip_local_time",
+   "timezone_convert",
+   "clipboard_to_reminder",
+   "unit_convert",
+   "date_diff",
+   "photo_text_extract",
+   "network_check_iphone"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "5:30"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "trip_local_time"
+     ],
+     "args": {
+      "homeZone": "la_paz"
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "trip_local_time",
+    "args": {
+     "homeZone": "America/La_Paz"
+    },
+    "ok": true,
+    "text": "Aquí son las 10:30 (Europe/Madrid), 5 horas más que en casa, donde son las 05:30."
+   }
+  ],
+  "build_problems": []
+ },
+ "c2_single_es#25": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-ES",
+  "history": [],
+  "user": "Voy al 18% y me queda toda la tarde fuera. Tengo un atajo que se llama Ahorro que pone el modo de bajo consumo, ¿me lo lanzas?",
+  "fixtures": {},
+  "offered_tools": [
+   "base64_codec",
+   "calculator_steps",
+   "regex_test",
+   "low_power_shortcut",
+   "system_overview",
+   "device_status",
+   "remind_me_at_place",
+   "iphone_storage_check"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "Ahorro"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "low_power_shortcut"
+     ],
+     "args": {
+      "shortcut": "ahorro",
+      "turn": [
+       {
+        "absent": true
+       },
+       "on"
+      ]
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "low_power_shortcut",
+    "args": {
+     "shortcut": "Ahorro",
+     "turn": "on"
+    },
+    "ok": true,
+    "text": "Abrí Atajos para ejecutar \"Ahorro\" y activar el modo de bajo consumo. Si aún no tienes ese atajo, créalo en Atajos con la acción Ajustar modo de bajo consumo."
+   }
+  ],
+  "build_problems": []
+ },
+ "c2_single_es#26": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-ES",
+  "history": [],
+  "user": "¿A qué hora me toca salir para lo próximo que tengo fuera de casa? Y de paso hazme el check-in cuando llegue.",
+  "fixtures": {},
+  "offered_tools": [
+   "travel_day_pack",
+   "run_shortcut",
+   "remind_me_at_home",
+   "text_contact",
+   "meeting_checkin",
+   "birthday_reminders",
+   "system_overview",
+   "find_printer"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "12:14"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "meeting_checkin"
+     ],
+     "args": {}
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "meeting_checkin",
+    "args": {},
+    "ok": true,
+    "text": "Lunch with Laura a las 13:00 es en Café Comercial, Glorieta de Bilbao 7, Madrid, a 36 min en coche. Te aviso para salir a las 12:14. Te aviso cuando llegues."
+   }
+  ],
+  "build_problems": []
+ },
+ "c2_single_es#27": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-ES",
+  "history": [],
+  "user": "Voy en el AVE tirando de datos y el móvil va raro. Dame un repaso general: batería, espacio libre, red y si está caliente.",
+  "fixtures": {
+   "@network": "cellular lowdata"
+  },
+  "offered_tools": [
+   "device_status",
+   "nfc_tag_action",
+   "iphone_battery_tips",
+   "network_check_iphone",
+   "iphone_storage_check",
+   "wifi_qr_password",
+   "low_power_shortcut",
+   "base64_codec"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "18",
+     "12.4",
+     "12,4",
+     "256",
+     "4.8",
+     "4,8",
+     "27.2",
+     "27,2"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "device_status"
+     ],
+     "args": {}
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "device_status",
+    "args": {},
+    "ok": true,
+    "text": "Batería 18%. Almacenamiento: 12.4 GB libres de 256 GB (4.8%). Red: con datos móviles, modo de datos reducidos. La temperatura es normal. iOS 27.2."
+   }
+  ],
+  "build_problems": []
+ },
+ "c2_single_es#28": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-EC",
+  "history": [],
+  "user": "Mi celular está calientísimo y la batería se me va volando, ¿qué hago para que me aguante hasta la noche?",
+  "fixtures": {
+   "@battery": "35 unplugged hot"
+  },
+  "offered_tools": [
+   "device_status",
+   "color_convert",
+   "iphone_battery_tips",
+   "sleep_summary",
+   "iphone_storage_check",
+   "low_power_shortcut",
+   "add_event_quick",
+   "share_text"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "35"
+    ],
+    [
+     "funda",
+     "caliente",
+     "calor"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "iphone_battery_tips"
+     ],
+     "args": {}
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "iphone_battery_tips",
+    "args": {},
+    "ok": true,
+    "text": "Tu iPhone está al 35%. Está caliente: quítale la funda y no lo dejes al sol mientras carga."
+   }
+  ],
+  "build_problems": []
+ },
+ "c2_single_es#29": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-AR",
+  "history": [],
+  "user": "che, ¿qué aparatos se ven en este wifi? quiero saber si aparecen la tele y el NAS antes de ponerme a configurar todo",
+  "fixtures": {},
+  "offered_tools": [
+   "nearby_devices",
+   "home_servers",
+   "network_check_iphone",
+   "photo_text_extract",
+   "text_contact",
+   "percentage_calc",
+   "find_printer",
+   "passphrase_generator"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "NAS"
+    ],
+    [
+     "Living Room"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "nearby_devices"
+     ],
+     "args": {}
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "nearby_devices",
+    "args": {},
+    "ok": true,
+    "text": "En este wifi: Impresoras: Office Printer; AirPlay: Living Room; Chromecast: Living Room TV; Philips Hue: Hue Bridge; Archivos compartidos (SMB): NAS; SSH: raspberrypi; Páginas web: Router; Dispositivos Apple: Eva's MacBook. Solo veo los dispositivos que se anuncian con Bonjour; iOS no deja que las apps escaneen direcciones."
+   }
+  ],
+  "build_problems": []
+ },
+ "c2_single_es#30": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-ES",
+  "history": [],
+  "user": "Tengo una pegatina NFC en la entrada de casa que dejé configurada para cuando llego. Léela y haz lo que tenga puesto, que hoy la automatización no ha saltado sola.",
+  "fixtures": {
+   "@tag": "shortcuts://run-shortcut?name=Llegada"
+  },
+  "offered_tools": [
+   "json_format",
+   "nfc_tag_action",
+   "whose_number",
+   "share_my_eta",
+   "text_contact",
+   "percentage_calc",
+   "share_text",
+   "password_generator"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "Llegada"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "nfc_tag_action"
+     ],
+     "args": {
+      "label": {
+       "absent": true
+      },
+      "action": {
+       "absent": true
+      }
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "nfc_tag_action",
+    "args": {},
+    "ok": true,
+    "text": "Ejecuté shortcuts://run-shortcut?name=Llegada."
+   }
+  ],
+  "build_problems": []
+ }
+}
