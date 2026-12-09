@@ -1,0 +1,49 @@
+train rows 3791 unique user turns 1878
+
+eval153: eval user turns 161 (>3 words: 142); EXACT 3: ['yes please', 'go ahead', 'si']
+  near jaccard>=0.5: 0  >=0.4: 2  >=0.3: 9  difflib>=0.85 (of best-jaccard match): 1  difflib>=0.75: 11
+   top J=0.45 r=0.76
+     E: remind me to buy milk when i get to the supermarket
+     T: remind me to buy milk when i leave here
+   top J=0.43 r=0.78
+     E: que hora es ahora en nueva york
+     T: que hora es ahora en buenos aires
+   top J=0.36 r=0.66
+     E: que tengo hoy y pon un temporizador de 10 minutos
+     T: pon un temporizador de 10 minutos para las galletas
+
+fresh1: eval user turns 110 (>3 words: 99); EXACT 1: ['adelante']
+  near jaccard>=0.5: 0  >=0.4: 0  >=0.3: 3  difflib>=0.85 (of best-jaccard match): 0  difflib>=0.75: 2
+   top J=0.33 r=0.67
+     E: what s my altitude
+     T: what s my speed
+   top J=0.33 r=0.61
+     E: thank you so much
+     T: thank you so much for your help earlier
+   top J=0.31 r=0.78
+     E: remind me to water the plants when i get home
+     T: pop up a reminder to water the plants when i leave
+
+fresh2: eval user turns 109 (>3 words: 100); EXACT 0: []
+  near jaccard>=0.5: 1  >=0.4: 2  >=0.3: 6  difflib>=0.85 (of best-jaccard match): 1  difflib>=0.75: 4
+   top J=0.57 r=0.79
+     E: pon un temporizador de 10 minutos
+     T: pon un temporizador de 10 minutos para las galletas
+   top J=0.43 r=0.77
+     E: how long to walk to plaza mayor
+     T: how long to walk to el retiro
+   top J=0.33 r=0.93
+     E: es malo cargar el iphone por la noche
+     T: es malo cargar el iphone toda la noche
+
+fresh3: eval user turns 109 (>3 words: 98); EXACT 2: ['where am i right now', 'flip a coin']
+  near jaccard>=0.5: 3  >=0.4: 5  >=0.3: 8  difflib>=0.85 (of best-jaccard match): 5  difflib>=0.75: 9
+   top J=1.00 r=1.00
+     E: where am i right now
+     T: where am i right now
+   top J=0.50 r=0.86
+     E: remind me to pick up the dry cleaning when i get to the pharmacy
+     T: remind me to pick up my dry cleaning when i get to the office
+   top J=0.50 r=0.82
+     E: que hora es ahora en londres
+     T: que hora es ahora en buenos aires

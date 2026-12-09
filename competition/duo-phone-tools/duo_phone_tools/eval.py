@@ -281,13 +281,14 @@ def run_suite(items, policy, workers, out_dir, label):
 
     def one(i):
         it = items[i]
+        t0 = time.time()
         try:
             tr, usage = run_item(it, policy)
             err = None
         except Exception as e:  # a server failure counts as a failed item, and is listed
             tr, usage, err = [{"role": "assistant", "content": "", "tool_calls": []}], [], repr(e)[:300]
         r = score(it, tr)
-        rows[i] = {"id": it["id"], "cat": it["cat"], "score": r, "transcript": tr, "usage": usage, **({"error": err} if err else {})}
+        rows[i] = {"id": it["id"], "cat": it["cat"], "score": r, "transcript": tr, "usage": usage, "latency_s": round(time.time() - t0, 3), **({"error": err} if err else {})}
         with lock:
             done[0] += 1
             if done[0] % 25 == 0 or done[0] == len(items):
@@ -303,6 +304,9 @@ def run_suite(items, policy, workers, out_dir, label):
     summ["errors"] = sum(1 for r in rows if r.get("error"))
     summ["tokens_in"] = sum(u.get("in", 0) for r in rows for u in r["usage"])
     summ["tokens_out"] = sum(u.get("out", 0) for r in rows for u in r["usage"])
+    summ["latency_s_mean"] = round(sum(r["latency_s"] for r in rows) / max(1, len(rows)), 3)
+    summ["tool_calls"] = sum(len(m.get("tool_calls") or []) for r in rows for m in r["transcript"] if m["role"] == "assistant")
+    summ["model_turns"] = sum(len(r["usage"]) for r in rows)
     json.dump(summ, open(os.path.join(out_dir, "summary.json"), "w"), indent=1)
     return summ
 
