@@ -1,0 +1,12 @@
+FAIL birthday_reminders #0: 'Bea Ruiz' not in 'Coming up: Pedro Gómez (2026-12-06), Carlos Ruiz (2026-12-09), Ana García (2026-12-12), Laura Martín (2026-12-18). Added 4 reminders.'; 'Added 1' not in 'Coming up: Pedro Gómez (2026-12-06), Carlos Ruiz (2026-12-09), Ana García (2026-12-12), Laura Martín (2026-12-18). Added 4 reminders.'; data.added=4 want 1
+FAIL charge_before_you_go #0: 'Acme sync' not in "Your iPhone is at 18%. I'll remind you to charge it before Lunch with Laura."
+FAIL currency_convert #0: '100 USD = 90.00 EUR' not in '100 USD = 92.59 EUR (1 USD = 0.92593)\nECB rates of 2026-12-04.'; data.result=92.59 want 90
+FAIL currency_convert #1: '7500.00 JPY' not in '50 USD = 38.89 GBP (1 USD = 0.77778)\n50 USD = 7513.89 JPY (1 USD = 150.27778)\nECB rates of 2026-12-04.'; data.result=38.89 want 40
+FAIL meeting_checkin #0: 'Acme sync' not in "Lunch with Laura at 13:00 is at Café Comercial, Glorieta de Bilbao 7, Madrid, 36 min away by car. I'll tell you to leave at 12:14. I'll check you in when you arrive."
+FAIL meeting_checkin #2: 'Acme sync' not in "Lunch with Laura at 13:00 is at Café Comercial, Glorieta de Bilbao 7, Madrid, 36 min away by car. I'll tell you to leave at 12:14."
+FAIL today_agenda_phone #0: '2 events' not in '4 events in the next 2 days: 13:00 Lunch with Laura; 18:00 Padel; 09:00 Acme sync; 12:00 Lunch with Bea. Next: Lunch with Laura at Café Comercial, Glorieta de Bilbao 7, Madrid. Longest free stretch: 6'; data.count=4 want 2; data.next='Lunch with Laura' want 'Acme sync'
+FAIL today_agenda_phone #1: 'Nothing on your calendar' not in '2 events today: 13:00 Lunch with Laura; 18:00 Padel. Next: Lunch with Laura at Café Comercial, Glorieta de Bilbao 7, Madrid. Longest free stretch: 3.5 h from 14:30.'; data.count=2 want 0
+FAIL translate_text #0: 'MODEL: Hola mundo' not in 'Hola mundo (translated to English)'
+FAIL translate_text #1: 'MODEL: Where is the station?' not in 'Where is the station? (translated to Spanish)'
+
+253/263 examples pass (96.2%)

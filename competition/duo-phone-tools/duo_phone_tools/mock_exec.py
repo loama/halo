@@ -39,7 +39,34 @@ PACKAGES = os.environ.get("DUO_PACKAGES") or os.path.join(ROOT, "tools", "packag
 # JS engine: DUO_JS=node (default) or jsc (macOS only, for the parity gate); DUO_SHIM picks another shim file.
 ENGINE = os.environ.get("DUO_JS", "node")
 JSC = "/System/Library/Frameworks/JavaScriptCore.framework/Versions/A/Helpers/jsc"
-NODE = os.environ.get("DUO_NODE") or shutil.which("node") or shutil.which("nodejs") or "node"
+_NODE = None
+
+
+def find_node(install=True):
+    """node for the tool scripts: DUO_NODE, then PATH, then the `nodejs-wheel-binaries` wheel (pip-installed when
+    missing and `install` is true; the Halo image ships none)."""
+    global _NODE
+    if _NODE:
+        return _NODE
+    found = os.environ.get("DUO_NODE") or shutil.which("node") or shutil.which("nodejs")
+    if not found:
+        target = os.environ.get("DUO_NODE_WHEEL_DIR") or os.path.join(os.path.expanduser("~"), ".cache", "duo_phone_tools", "node-wheel")
+        sys.path.insert(0, target)  # a previous run's install
+        try:
+            from nodejs_wheel import executable
+        except ImportError:
+            if not install or os.environ.get("DUO_NO_INSTALL_NODE"):
+                raise SystemExit("node is not installed. Install nodejs (or `pip install nodejs-wheel-binaries`), or set DUO_NODE.")
+            print(f"node not found: installing the nodejs-wheel-binaries wheel into {target}", file=sys.stderr, flush=True)
+            subprocess.run([sys.executable, "-m", "pip", "install", "-q", "--target", target, "nodejs-wheel-binaries"], check=True)
+            import importlib
+            importlib.invalidate_caches()
+            from nodejs_wheel import executable
+        found = os.path.join(executable.ROOT_DIR, "bin", "node")
+    _NODE = found
+    return found
+
+
 NODE_RUNNER = os.path.join(HERE, "node_runner.js")
 NOW_MS = 1796463000000  # 2026-12-05T10:30:00+01:00
 SHIM = open(os.environ.get("DUO_SHIM") or os.path.join(HERE, "phone_shim.js")).read()
@@ -164,7 +191,7 @@ def _run(tool_id, args_json, lang, fixtures_json):
             open(p, "w").write(text)
             files.append(p)
         env = dict(os.environ, TZ="Europe/Madrid")
-        cmd = [JSC] + files if ENGINE == "jsc" else [NODE, NODE_RUNNER] + files
+        cmd = [JSC] + files if ENGINE == "jsc" else [find_node(), NODE_RUNNER] + files
         r = subprocess.run(cmd, capture_output=True, text=True, timeout=30, env=env)
     line = next((l for l in r.stdout.splitlines() if l.startswith("__RESULT__")), None)
     if line is None:

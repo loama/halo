@@ -47,25 +47,11 @@ SERVED_BASE, SERVED_ADAPTER = "base", "adapter"
 
 # ----------------------------------------------------------------------------------------------- node
 def ensure_node(install=True):
-    """Tool scripts run in node. Use DUO_NODE / PATH, else (Halo image has none) pip-install nodejs-wheel-binaries."""
-    if os.environ.get("DUO_NODE") and os.path.exists(os.environ["DUO_NODE"]):
-        return os.environ["DUO_NODE"]
-    found = shutil.which("node") or shutil.which("nodejs")
-    if found:
-        return found
-    try:
-        from nodejs_wheel import executable  # noqa: F401
-    except ImportError:
-        if not install:
-            raise SystemExit("node is not installed. Install nodejs (or `pip install nodejs-wheel-binaries`), or set DUO_NODE.")
-        print("node not found: running `pip install nodejs-wheel-binaries`", flush=True)
-        subprocess.run([sys.executable, "-m", "pip", "install", "-q", "nodejs-wheel-binaries"], check=True)
-    from nodejs_wheel import executable
-    path = os.path.join(executable.ROOT_DIR, "bin", "node")
-    if not os.path.exists(path):
-        path = os.path.join(executable.ROOT_DIR, "node.exe")
-    os.environ["DUO_NODE"] = path
-    return path
+    """Tool scripts run in node: see mock_exec.find_node (DUO_NODE, PATH, or a pip-installed wheel)."""
+    import mock_exec
+    if not install:
+        os.environ["DUO_NO_INSTALL_NODE"] = "1"
+    return mock_exec.find_node(install)
 
 
 # ----------------------------------------------------------------------------------------------- HTTP policy
@@ -279,6 +265,7 @@ def parser():
     ap.add_argument("--max-lora-rank", type=int, default=64)
     ap.add_argument("--vllm-arg", action="append", default=[], help="extra argument for `vllm serve` (repeatable)")
     ap.add_argument("--server-timeout", type=int, default=1800)
+    ap.add_argument("--skip-base", action="store_true", help="with --adapter, score only the adapter (the base is scored too by default)")
     ap.add_argument("--no-install-node", action="store_true")
     ap.add_argument("--dry-run", action="store_true", help="print the commands and do nothing")
     return ap
@@ -298,7 +285,7 @@ def main(argv=None):
     if a.render == "server":
         extra.setdefault("chat_template_kwargs", {"enable_thinking": False})
     base_url = a.base_url or f"http://127.0.0.1:{a.port}/v1"
-    models = [(SERVED_BASE, "base")] + ([(SERVED_ADAPTER, "adapter")] if a.adapter else [])
+    models = ([] if a.adapter and a.skip_base else [(SERVED_BASE, "base")]) + ([(SERVED_ADAPTER, "adapter")] if a.adapter else [])
     if a.policy == "openai":
         models = [(a.model, a.model)]
     files = list(a.items)
