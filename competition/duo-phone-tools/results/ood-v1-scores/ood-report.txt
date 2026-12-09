@@ -1,0 +1,16 @@
+group             n             base             run1         run2full
+overall         150       70.0 (0.0)       81.3 (0.0)       85.1 (0.8)
+clarify          15       26.7 (0.0)       66.7 (0.0)       60.0 (0.0)
+errors           17       64.7 (0.0)       64.7 (0.0)       74.5 (3.4)
+multi_step       20       65.0 (0.0)       65.0 (0.0)       78.3 (2.9)
+no_tool          24       83.3 (0.0)       83.3 (0.0)       87.5 (0.0)
+risky            20       30.0 (0.0)       80.0 (0.0)       80.0 (0.0)
+single_en        30       93.3 (0.0)      100.0 (0.0)      100.0 (0.0)
+single_es        24       95.8 (0.0)       91.7 (0.0)       97.2 (2.4)
+lang_en          77       77.9 (0.0)       83.1 (0.0)       87.0 (0.0)
+lang_es          73       61.6 (0.0)       79.5 (0.0)       83.1 (1.6)
+
+paired delta (pp), bootstrap over items, 10000 resamples, 95% CI
+  run1 vs base: +11.3 pp  [+5.3, +18.0]  items better 22, worse 5
+  run2full vs base: +15.1 pp  [+8.9, +21.6]  items better 27, worse 3
+  run2full vs run1: +3.8 pp  [-0.0, +7.8]  items better 9, worse 2

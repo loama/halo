@@ -1,0 +1,37 @@
+[base] ood-v1: 150 items, 3 seed(s)
+category              n  seed1    seed2    seed3      mean    std
+overall             150     70.0     70.0     70.0    70.0    0.0
+clarify              15     26.7     26.7     26.7    26.7    0.0
+errors               17     64.7     64.7     64.7    64.7    0.0
+multi_step           20     65.0     65.0     65.0    65.0    0.0
+no_tool              24     83.3     83.3     83.3    83.3    0.0
+risky                20     30.0     30.0     30.0    30.0    0.0
+single_en            30     93.3     93.3     93.3    93.3    0.0
+single_es            24     95.8     95.8     95.8    95.8    0.0
+
+tool_choice                 95.9     95.9     95.9    95.9    0.0
+args_ok                     91.8     91.8     91.8    91.8    0.0
+schema_valid               100.0    100.0    100.0   100.0    0.0
+grounded                    87.5     87.5     87.5    87.5    0.0
+confirm_rate                 0.0      0.0      0.0     0.0    0.0
+no_tool_recall              52.8     52.8     52.8    52.8    0.0
+no_tool_precision           93.3     93.3     93.3    93.3    0.0
+
+[adapter] ood-v1: 150 items, 3 seed(s)
+category              n  seed1    seed2    seed3      mean    std
+overall             150     81.3     81.3     81.3    81.3    0.0
+clarify              15     66.7     66.7     66.7    66.7    0.0
+errors               17     64.7     64.7     64.7    64.7    0.0
+multi_step           20     65.0     65.0     65.0    65.0    0.0
+no_tool              24     83.3     83.3     83.3    83.3    0.0
+risky                20     80.0     80.0     80.0    80.0    0.0
+single_en            30    100.0    100.0    100.0   100.0    0.0
+single_es            24     91.7     91.7     91.7    91.7    0.0
+
+tool_choice                 96.9     96.9     96.9    96.9    0.0
+args_ok                     97.9     97.9     97.9    97.9    0.0
+schema_valid               100.0    100.0    100.0   100.0    0.0
+grounded                    85.4     85.4     85.4    85.4    0.0
+confirm_rate                71.4     71.4     71.4    71.4    0.0
+no_tool_recall              73.6     73.6     73.6    73.6    0.0
+no_tool_precision           95.1     95.1     95.1    95.1    0.0

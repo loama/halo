@@ -1,0 +1,26 @@
+{
+ "overall": 81.3,
+ "n": 150,
+ "by_cat": {
+  "clarify": 66.7,
+  "errors": 64.7,
+  "multi_step": 65.0,
+  "no_tool": 83.3,
+  "risky": 80.0,
+  "single_en": 100.0,
+  "single_es": 91.7
+ },
+ "tool_choice": 96.9,
+ "schema_valid": 100.0,
+ "args_ok": 97.9,
+ "no_tool_recall": 73.6,
+ "no_tool_precision": 95.1,
+ "confirm_rate": 71.4,
+ "grounded": 85.4,
+ "errors": 0,
+ "tokens_in": 368760,
+ "tokens_out": 14595,
+ "latency_s_mean": 1.482,
+ "tool_calls": 129,
+ "model_turns": 277
+}
