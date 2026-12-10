@@ -29,7 +29,9 @@ R = None  # eval.Renderer, set in main
 def chat(url, key, model, messages, max_tokens, tools=None):
     prompt = R.tok.apply_chat_template(messages, tools=tools, tokenize=False, add_generation_prompt=True, enable_thinking=False)
     body = {"model": model, "prompt": prompt, "max_tokens": max_tokens, "temperature": 0, "seed": 1,
-            "stop": R.stop + (["<|tool_response>"] if tools else [])}
+            "stop": R.stop + (["<|tool_response>"] if tools else []),
+            # keep Gemma's <|tool_call> markers in the text (vLLM drops special tokens by default)
+            "skip_special_tokens": False}
     t0 = time.time()
     r = E._post(url + "/completions", body, key, 900)
     return {"content": r["choices"][0]["text"]}, r.get("usage") or {}, time.time() - t0
@@ -115,7 +117,7 @@ def run_ifeval(url, key, name, items, max_tokens=1280):
     def one(d):
         m, u, _ = chat(url, key, name, [{"role": "user", "content": d["prompt"]}], max_tokens)
         txt = m.get("content") or ""
-        return {"id": d["key"], "ok": ifeval_score(d, txt), "out_tokens": u.get("completion_tokens", 0)}
+        return {"id": d["key"], "ok": ifeval_score(d, txt), "out_tokens": u.get("completion_tokens", 0), "raw": txt[:1500]}
     return pmap(one, items)
 
 
@@ -259,7 +261,8 @@ def run_bfcl(url, key, name, items, max_tokens=800):
         tools = [{"type": "function", "function": {"name": f["name"], "description": f.get("description", ""), "parameters": conv_schema(f["parameters"])}} for f in fns]
         m, u, _ = chat(url, key, name, d["question"][0], max_tokens, tools)
         calls = gemma_calls(m.get("content") or "")
-        return {"id": d["id"], "ok": bfcl_ok(calls, d["gt"]), "out_tokens": u.get("completion_tokens", 0), "calls": calls}
+        raw = m.get("content") or ""
+        return {"id": d["id"], "ok": bfcl_ok(calls, d["gt"]), "out_tokens": u.get("completion_tokens", 0), "calls": calls, "raw": raw[:600]}
     return pmap(one, items)
 
 
@@ -297,6 +300,7 @@ def main(argv=None):
     ap.add_argument("--sample-seed", type=int, default=0)
     ap.add_argument("--limit", type=int, default=0, help="smoke test: first N of everything")
     ap.add_argument("--port", type=int, default=8123)
+    ap.add_argument("--benchmarks", default="IFEval,MMLU-Pro,GSM8K,BFCL", help="comma list, first word of each benchmark name")
     a = ap.parse_args(argv)
     stages = a.stages.split(",")
     a.fresh_seed = a.fresh_seed or [102, 103]
@@ -324,6 +328,8 @@ def main(argv=None):
             }
             lines = ["| benchmark | n | base | adapter | delta | 95% CI of delta |", "|---|---|---|---|---|---|"]
             for sname, (load, run) in suites.items():
+                if sname.split()[0] not in a.benchmarks.split(","):
+                    continue
                 items = load()
                 per = {}
                 for label, name in (("base", E.SERVED_BASE), ("adapter", E.SERVED_ADAPTER)):

@@ -1,0 +1,47 @@
+{
+ "glm5": {
+  "raw": 1259,
+  "kept": 1135,
+  "kept_tool": 587,
+  "kept_none": 548,
+  "drop_verifier_disagrees": 114,
+  "drop_ungrounded": 6,
+  "drop_heldout_overlap": 3,
+  "drop_duplicate": 1
+ },
+ "deepseek": {
+  "raw": 1248,
+  "kept": 1126,
+  "kept_tool": 567,
+  "kept_none": 559,
+  "drop_verifier_disagrees": 118,
+  "drop_ungrounded": 4
+ },
+ "kimi": {
+  "raw": 1252,
+  "kept": 1127,
+  "kept_tool": 545,
+  "kept_none": 582,
+  "drop_verifier_disagrees": 107,
+  "drop_ungrounded": 16,
+  "drop_heldout_overlap": 2
+ },
+ "smoltalk": {
+  "kept": 1000
+ },
+ "total": {
+  "rows": 4388,
+  "tool_rows": 3388,
+  "want_tool": 1699,
+  "es": 1150,
+  "offer_mode": 722,
+  "kinds": {
+   "none": 999,
+   "lookalike": 268,
+   "clear": 847,
+   "offer": 473,
+   "nearmiss": 658,
+   "risky": 143
+  }
+ }
+}

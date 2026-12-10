@@ -1,0 +1,62 @@
+{
+ "IFEval (strict prompt)": {
+  "n": 200,
+  "base": 86.5,
+  "adapter": 75.5,
+  "delta": -11.0,
+  "ci": [
+   -17.0,
+   -5.5
+  ],
+  "out_tokens_mean": {
+   "base": 352.545,
+   "adapter": 242.15
+  }
+ },
+ "MMLU-Pro": {
+  "n": 500,
+  "base": 63.4,
+  "adapter": 65.0,
+  "delta": 1.6,
+  "ci": [
+   -1.7999999999999998,
+   5.0
+  ],
+  "out_tokens_mean": {
+   "base": 853.852,
+   "adapter": 800.13
+  }
+ },
+ "GSM8K": {
+  "n": 300,
+  "base": 90.66666666666666,
+  "adapter": 90.33333333333333,
+  "delta": -0.33333333333333337,
+  "ci": [
+   -2.666666666666667,
+   2.0
+  ],
+  "out_tokens_mean": {
+   "base": 328.3333333333333,
+   "adapter": 284.28333333333336
+  }
+ },
+ "BFCL v3 simple+multiple": {
+  "n": 200,
+  "base": 0.0,
+  "adapter": 0.0,
+  "delta": 0.0,
+  "ci": [
+   0.0,
+   0.0
+  ],
+  "out_tokens_mean": {
+   "base": 32.82,
+   "adapter": 31.94
+  }
+ },
+ "fresh-seed102/base": 82.3,
+ "fresh-seed102/adapter": 91.7,
+ "fresh-seed103/base": 75.7,
+ "fresh-seed103/adapter": 94.3
+}
