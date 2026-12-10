@@ -1,0 +1,37 @@
+[adapter] tool_eval: 153 items, 3 seed(s)
+category              n  seed1    seed2    seed3      mean    std
+overall             153     96.7     96.7     96.7    96.7    0.0
+clarify              15    100.0    100.0    100.0   100.0    0.0
+errors               16    100.0    100.0    100.0   100.0    0.0
+multi_step           20     85.0     85.0     85.0    85.0    0.0
+no_tool              25     96.0     96.0     96.0    96.0    0.0
+risky                20    100.0    100.0    100.0   100.0    0.0
+single_en            32     96.9     96.9     96.9    96.9    0.0
+single_es            25    100.0    100.0    100.0   100.0    0.0
+
+tool_choice                100.0    100.0    100.0   100.0    0.0
+args_ok                    100.0    100.0    100.0   100.0    0.0
+schema_valid               100.0    100.0    100.0   100.0    0.0
+grounded                    98.0     98.0     98.0    98.0    0.0
+confirm_rate               100.0    100.0    100.0   100.0    0.0
+no_tool_recall              96.2     96.2     96.2    96.2    0.0
+no_tool_precision          100.0    100.0    100.0   100.0    0.0
+
+[adapter] fresh-seed4: 100 items, 3 seed(s)
+category              n  seed1    seed2    seed3      mean    std
+overall             100     91.0     91.0     91.0    91.0    0.0
+clarify              10     90.0     90.0     90.0    90.0    0.0
+errors               11     90.9     90.9     90.9    90.9    0.0
+multi_step           13     92.3     92.3     92.3    92.3    0.0
+no_tool              16     93.8     93.8     93.8    93.8    0.0
+risky                14     92.9     92.9     92.9    92.9    0.0
+single_en            20     90.0     90.0     90.0    90.0    0.0
+single_es            16     87.5     87.5     87.5    87.5    0.0
+
+tool_choice                100.0    100.0    100.0   100.0    0.0
+args_ok                    100.0    100.0    100.0   100.0    0.0
+schema_valid               100.0    100.0    100.0   100.0    0.0
+grounded                    90.3     90.3     90.3    90.3    0.0
+confirm_rate                91.7     91.7     91.7    91.7    0.0
+no_tool_recall              92.1     92.1     92.1    92.1    0.0
+no_tool_precision          100.0    100.0    100.0   100.0    0.0
