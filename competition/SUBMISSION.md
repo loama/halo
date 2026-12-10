@@ -7,7 +7,7 @@
 - Category (optimization tracks): not applicable
 - Reference row (optimization tracks): not applicable
 - Best-use tracks: none
-- Team lead: @TODO-github-handle
+- Team lead: @loama
 - Branch of the public fork that holds the final code: submission
 
 ## What changed and why

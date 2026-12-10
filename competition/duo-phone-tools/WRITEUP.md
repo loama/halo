@@ -1,6 +1,6 @@
 # Duo Phone Tools: a 4B model that drives 96 iPhone tools, in English and Spanish
 
-Track: ft-hf (post-training a small Hugging Face model with Halo). Team lead: @TODO-github-handle
+Track: ft-hf (post-training a small Hugging Face model with Halo). Team lead: @loama
 
 - Model (LoRA adapter on Qwen/Qwen3.5-4B): https://huggingface.co/eduardolopezamaya/duo-phone-tools-qwen3.5-4b-lora
 - Training data: https://huggingface.co/datasets/eduardolopezamaya/duo-phone-tools-sft (config `run3`)
