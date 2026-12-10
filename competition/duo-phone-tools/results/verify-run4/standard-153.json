@@ -1,0 +1,20 @@
+{
+  "../../.git/verify-run4/verify-run4-standard/base/tool_eval": {
+    "items": 153,
+    "passes_by_seed": [
+      124,
+      122,
+      124
+    ],
+    "mean_pct": 80.6
+  },
+  "../../.git/verify-run4/verify-run4-standard/adapter/tool_eval": {
+    "items": 153,
+    "passes_by_seed": [
+      149,
+      150,
+      150
+    ],
+    "mean_pct": 97.8
+  }
+}

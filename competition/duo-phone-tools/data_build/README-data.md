@@ -82,3 +82,13 @@ Needs boto3 and transformers; AWS credentials with Bedrock access (us-east-1); m
 (staged turns, one-question check, open-weight judge on the question, `--hint` = teacher-only rule on required arguments, not in the training prompt). Teachers: v3.2 736 rows, kimi-k2.5 10, glm-5 7.
 Scenarios kept: ask 280 + contrast 140 (of 449 ask and 262 contrast/hist that passed). Yield: v3.2 ask 33%, contrast 53%, hist 54%; the hint raised retries of failed asks to 18%; GLM-5 and Kimi retries 9% and 10%.
 Overlap: 0 exact, 0 near vs the 153, fresh 1-4 and ood-v1 (`overlap.py`, `build/overlap2-run3-newrows.txt`); OOD2 gate PASS. Spend 6.4 USD (`spend-run3.json`). Plain answers after a tool result were dropped from the clarify scenarios to keep the addition near the target size.
+
+## Run 4
+
+The training dataset on the Hub uses config `run4`. Its `train-run4.jsonl` contains 6,544 unchanged run 3 rows, 434 new tool rows and 400 more instruction-following rows. The new tool rows cover 162 multi-step, 122 no-tool, 80 error and 70 single-tool examples. DeepSeek V3.2 wrote 376, GLM-5 wrote 53, and Kimi K2.5 wrote 5. The instruction-following responses come from smoltalk's `smol-constraints` subset.
+
+`gen_run4.py` writes scenarios. `gen_traces4.py` and `gen_traces_multi4.py` run the teachers. `r4filters.py` and `refilter.py` enforce the run 4 checks. `build_if4.py` selects 400 instruction-following rows at seed 19 from the smol-constraints parquet. `select_r4.py` takes `build/train-run3.jsonl`, `build/halo_rows_if4.jsonl`, and the rendered tool candidates `build/halo_rows_r4_all.jsonl`. It selects whole conversations and writes `build/train-run4.jsonl`. The inputs and generation records are in the private data branch at `3fb659bad476fb98cbe228a92e83e51fa5e64e6e`. The finished datasets are in the Hub repo.
+
+The assembled file has SHA-256 `48d39c6519c1ea72a7ee4db563fc15e6b8ccf40a10c2116f253c5d92bca5fbf0`. It matches the Hub file.
+
+`build/overlap2-run4-newrows.txt` and `build/overlap2-run4-if4.txt` report the checks on the two additions. The counts-only OOD gates passed on the full training file ([gate output](build/overlap-run4-ood.txt)). `build/train-run4-render-check-20.json` records the rendered sample. `spend-run4.json` records about USD 3.4 in estimated Bedrock charges.

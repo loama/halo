@@ -34,7 +34,7 @@ partner_tracks: []
 title: "Duo Phone Tools: Qwen3.5-4B LoRA that calls 96 iPhone tools and asks before risky actions, in English and Spanish"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: "Halo SFT (LoRA r32) on Qwen/Qwen3.5-4B with 6,544 synthetic, execution-checked tool-use conversations in English and Spanish. Teachers are open-weight models on AWS Bedrock (GLM-5, DeepSeek V3.2, Kimi K2.5). A conversation is kept only if the real tool scripts run on a fake iPhone and a deterministic scorer passes every turn. The base model picks the right tool but rarely asks before texting, calling or deleting; the adapter does. Halo itself is unchanged: all work is under competition/duo-phone-tools/ (training config, data pipeline, eval, results)."
+description: "Halo SFT (LoRA r32) on Qwen/Qwen3.5-4B with 7,378 training rows mixing execution-checked tool-use conversations and instruction-following examples in English and Spanish. Teachers are open-weight models on AWS Bedrock (GLM-5, DeepSeek V3.2, Kimi K2.5). A conversation is kept only if the real tool scripts run on a fake iPhone and a deterministic scorer passes every turn. The base model picks the right tool but rarely asks before texting, calling or deleting; the adapter does. Halo itself is unchanged: all work is under competition/duo-phone-tools/ (training config, data pipeline, eval, results)."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
@@ -56,7 +56,7 @@ base_commit: "85b2d5569cf63d621ebe72243f0675e353854675"
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
   command: "bash competition/duo-phone-tools/reproduce.sh /tmp/dpt-out"
-  config: "competition/duo-phone-tools/train/sft-run3.yaml"
+  config: "competition/duo-phone-tools/train/sft-run4.yaml"
   gpus: 1
   hardware: "RTX 6000 PRO"
   minutes: 9
@@ -71,31 +71,24 @@ run:
 result:
   metric: "pass rate on the 153 hand-written Duo Phone Tools items (tool, arguments, behaviour and grounding must all pass)"
   unit: "percent of items"
-  baseline: 80.4
-  value: 97.4
+  baseline: 80.6
+  value: 97.8
   repeats: 3
   seed: 3407
-  conditions: "Base Qwen/Qwen3.5-4B vs base plus the run 3 adapter, same job, same server (results/reproduce-run3/report.txt), mean of 3 request seeds. RTX PRO 6000, vLLM 0.32.0 in halo:vllm-0.32.0-1.3.0, greedy decoding, bf16, max 600 new tokens, fixed clock Sat 2026-12-05 10:30 Europe/Madrid. Seed 3407 is the training seed."
+  conditions: "Base Qwen/Qwen3.5-4B and run 4 in the same independent standard job, mean of 3 greedy request seeds. RTX PRO 6000 and vLLM 0.32.0. Source is competition/duo-phone-tools/results/verify-run4/README.md. Seed 3407 is the training seed."
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
   # and 128k.
   points:
-    - {label: "153 hand-written items, overall", baseline: 80.4, value: 97.4}
-    - {label: "fresh seed 1 (100 template items), overall", baseline: 71.0, value: 94.0}
-    - {label: "OOD v2 (150 items, eval only), overall, reproduce job", baseline: 64.2, value: 79.1}
-    - {label: "OOD v2 overall, decision job (run 3 only, base from reproduce job)", baseline: 64.2, value: 79.3}
-    - {label: "153, risky", baseline: 35.0, value: 95.0}
-    - {label: "153, clarify", baseline: 66.7, value: 100.0}
-    - {label: "153, confirm_rate (asks before a risky action)", baseline: 16.7, value: 91.7}
-    - {label: "OOD v2, risky", baseline: 31.7, value: 90.0}
-    - {label: "OOD v2, clarify", baseline: 26.7, value: 73.3}
-    - {label: "OOD v2, multi_step", baseline: 60.0, value: 65.0}
-    - {label: "OOD v2, no_tool", baseline: 70.8, value: 79.2}
-    - {label: "IFEval strict prompt, n 200 (general check, its own base run)", baseline: 84.5, value: 79.5}
-    - {label: "MMLU-Pro, n 500", baseline: 67.4, value: 69.0}
-    - {label: "GSM8K, n 300", baseline: 90.3, value: 91.3}
-    - {label: "BFCL v3 simple and multiple, n 200", baseline: 90.5, value: 93.5}
+    - {label: "153 hand-written items (base vs run 4)", baseline: 80.6, value: 97.8}
+    - {label: "Fresh seed 1 (100 template items, base vs run 4)", baseline: 71.7, value: 92.3}
+    - {label: "OOD v3 (150 items, run 3 vs run 4, original jobs)", baseline: 86.2, value: 90.4}
+    - {label: "OOD v3 (150 items, run 3 vs run 4, independent rerun)", baseline: 85.8, value: 91.1}
+    - {label: "IFEval strict prompt, n 200", baseline: 82.5, value: 79.5}
+    - {label: "MMLU-Pro, n 500", baseline: 67.2, value: 69.8}
+    - {label: "GSM8K, n 300", baseline: 91.0, value: 90.7}
+    - {label: "BFCL v3 simple and multiple, n 200", baseline: 90.5, value: 94.0}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -120,12 +113,12 @@ optimization:
 finetune:
   checkpoint: "eduardolopezamaya/duo-phone-tools-qwen3.5-4b-lora"
                         # make it public for your final submission.
-  recipe: "competition/duo-phone-tools/train/sft-run3.yaml"
-  command: "halo launch sft /configs/sft-run3.yaml  (HF Jobs, flavor rtx-pro-6000, image public.ecr.aws/whitecircle/halo:blackwell-1.3.0, train folder mounted at /configs, dataset mounted at /data; full command in competition/duo-phone-tools/train/run3_launch.sh and WRITEUP.md). Seed 3407."
-  dataset: "eduardolopezamaya/duo-phone-tools-sft (config run3 = train-run3.jsonl, 6544 rows)"
+  recipe: "competition/duo-phone-tools/train/sft-run4.yaml"
+  command: "halo launch sft /configs/sft-run4.yaml (HF Jobs, flavor rtx-pro-6000, image public.ecr.aws/whitecircle/halo:blackwell-1.3.0, train folder mounted at /configs and dataset at /data). See WRITEUP.md for the full command."
+  dataset: "eduardolopezamaya/duo-phone-tools-sft (config run4 = train-run4.jsonl, 7378 rows)"
   dataset_code: "competition/duo-phone-tools/data_build"
-  generated_with: ["AWS Bedrock: zai.glm-5", "AWS Bedrock: deepseek.v3.2", "AWS Bedrock: moonshotai.kimi-k2.5", "Hugging Face: HuggingFaceTB/smoltalk smol-constraints (400 rows, existing dataset, answers by Qwen2.5-72B-Instruct)"]
-  eval_command: "cd competition/duo-phone-tools && python3 -m duo_phone_tools.eval --model Qwen/Qwen3.5-4B --adapter eduardolopezamaya/duo-phone-tools-qwen3.5-4b-lora --seeds 3 --fresh-seed 1 --items data/tool_eval.jsonl data/ood-v2.jsonl --out /tmp/dpt-out"
+  generated_with: ["AWS Bedrock: zai.glm-5", "AWS Bedrock: deepseek.v3.2", "AWS Bedrock: moonshotai.kimi-k2.5", "Hugging Face: HuggingFaceTB/smoltalk smol-constraints (800 rows, existing dataset, answers by Qwen2.5-72B-Instruct)"]
+  eval_command: "cd competition/duo-phone-tools && python3 -m duo_phone_tools.eval --model Qwen/Qwen3.5-4B --adapter eduardolopezamaya/duo-phone-tools-qwen3.5-4b-lora --seeds 3 --fresh-seed 1 --items data/tool_eval.jsonl data/ood-v3.jsonl --out /tmp/dpt-out"
   eval_data: "eduardolopezamaya/duo-phone-tools-eval (same files in competition/duo-phone-tools/data/)"
   post: "TODO-EDUARDO: https://x.com/<you>/status/<number> after the writeup is public"
                         # about what you fine-tuned with Halo, with a link to your writeup
@@ -165,16 +158,16 @@ final_review: true
 #      https://huggingface.co/ address here. An archive under 10 MB can be committed instead: list its path,
 #      for example trajectories.tar.gz.
 trajectories: []   # TODO-EDUARDO decides: agent sessions exist but were not copied (may hold private data), see competition/SUBMISSION.md
-builds_on: ["Qwen/Qwen3.5-4B (base model, Apache-2.0)", "HuggingFaceTB/smoltalk smol-constraints (400 instruction-following training rows, Apache-2.0)", "Halo SFT trainer and the public Halo 1.3.0 images"]
+builds_on: ["Qwen/Qwen3.5-4B (base model, Apache-2.0)", "HuggingFaceTB/smoltalk smol-constraints (800 instruction-following training rows, Apache-2.0)", "Halo SFT trainer and the public Halo 1.3.0 images"]
 writeup: "TODO-EDUARDO: public URL of the writeup (HF Space or Lovable)"
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: ["competition/duo-phone-tools/results/reproduce-run3", "competition/duo-phone-tools/results/ood2-analysis", "competition/duo-phone-tools/results/general-run3.md"]
+artifacts: ["competition/duo-phone-tools/results/ood3-run3", "competition/duo-phone-tools/results/ood3-run4", "competition/duo-phone-tools/results/verify-run4", "competition/duo-phone-tools/results/general-run4", "competition/duo-phone-tools/results/reproduce-run4"]
 agents: [{name: "Claude Code", model: "claude-opus-5-5, claude-sonnet-5-5"}]
-notes: "Run 3 beat run 2 on OOD v2 by 0.7 points, 95% CI [-3.3, +4.7], 6 items won and 5 lost: a tie overall. It was chosen by a rule set before scoring because it gains on clarify (+6.7) and risky (+10.0) items. IFEval drops about 5 points against the base. The 96 tool scripts in competition/duo-phone-tools/tools/packages come from the Duo iPhone app. OOD v1 and v2 eval items were written by Claude Code sessions (eval only, not training data). No Claude output is in the training data. Halo is at base_commit unchanged (release 1.3.0); the reproduce command runs in the 1.3.0 vLLM image. Full numbers: competition/duo-phone-tools/WRITEUP.md."
-limitations: "Small, narrow eval with our own scorer; scores on the 153 and fresh sets are near the scorer's ceiling and do not separate run 2 from run 3. OOD v2 is a tie. IFEval -5.0 against the base [-11.0, +0.5]. Not tested on a phone, on long context or on safety. One training seed. Teacher conversations are checked for behaviour and grounding, not wording."
+notes: "Run 4 replaces run 3. Original OOD v3 gain was +4.2 percentage points (95% CI [0.2, 8.4]). The independent rerun found +5.3 [1.6, 9.6]. See results/verify-run4/README.md. The training data uses open-weight teachers and smoltalk. Claude Code sessions wrote the OOD evaluation sets."
+limitations: "The evaluation uses a fake phone and a scorer built for these tools. IFEval changed by -3.0 points (95% CI [-8.0, +2.0]). Training used one seed. Phone deployment, long context, vision and general safety are untested."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.

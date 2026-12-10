@@ -87,7 +87,7 @@ second Claude session's review (`ood/v3/REVIEWER.md`, verdicts in `ood/v3/review
 6, the other checks 0, 30 surplus.
 
 Frozen file: `data/ood-v3.jsonl`, sha256 `285f2a71d5ef5a75fd9011ecf5a85baeb8dff18505b4105e1528a2309078592f`.
-Not scored yet: it is scored once, after run4 trains (run3 vs run4, same harness as OOD1).
+Scored after run 4 training. See the [original and independent comparisons](../results/verify-run4/README.md).
 
 Gate for new training rows, counts only (no text, id or row number): `python3 ood/overlap_gate.py <train.jsonl> --set v3`
 (or `--set v1,v2,v3` for all three sets; exit 0 PASS, 1 when any row is an exact or near match of an OOD user turn).

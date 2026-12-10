@@ -17,6 +17,8 @@ configs:
   data_files: [{split: test, path: ood-v1.jsonl}]
 - config_name: ood-v2
   data_files: [{split: test, path: ood-v2.jsonl}]
+- config_name: ood-v3
+  data_files: [{split: test, path: ood-v3.jsonl}]
 ---
 # Duo Phone Tools eval items (private until the final submission)
 
@@ -33,6 +35,7 @@ Scorer, fake phone and tool scripts are in the code repo: `competition/duo-phone
 | `fresh-seed1.jsonl`, `fresh-seed2.jsonl`, `fresh-seed3.jsonl` | 100 each | templates in `gen_fresh.py` (about 70 small functions, no LLM). Regenerate with any seed: `python3 -m duo_phone_tools.gen_fresh --seed N --n 100` |
 | `ood-v1.jsonl` | 150 | Claude Code sessions (claude-opus-5-5, 2026-12-09), reviewed by a second Claude session, frozen before it was scored. sha256 `cfbf3b8e...` |
 | `ood-v2.jsonl` | 150 | same method, new sessions that never saw ood-v1's items, frozen before run 3 was trained. sha256 `cad433df...` |
+| `ood-v3.jsonl` | 150 | Written and reviewed in separate Claude Code sessions, frozen before scoring run 3 against run 4. SHA-256 `285f2a71d5ef5a75fd9011ecf5a85baeb8dff18505b4105e1528a2309078592f` (`ood/v3/freeze.json`). |
 
 The OOD sets are written by a Claude model. They are eval items only; no Claude output is in the training data.
 Categories: single_en, single_es, multi_step, clarify, no_tool, risky, errors. Languages: English and Spanish (es-ES and Latin American).

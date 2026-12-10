@@ -1,0 +1,15 @@
+[OOD1] ood file sha256 cfbf3b8eea543b7c  (163 distinct OOD1 user turns)
+[OOD1] train rows 7378, user turns 8543
+[OOD1] rows hitting OOD1: 0 (exact 0, near only 0)
+[OOD1] user turns hitting OOD1: exact 0, near 0
+[OOD1] PASS
+[OOD2] ood file sha256 cad433dfaff882d1  (168 distinct OOD2 user turns)
+[OOD2] train rows 7378, user turns 8543
+[OOD2] rows hitting OOD2: 0 (exact 0, near only 0)
+[OOD2] user turns hitting OOD2: exact 0, near 0
+[OOD2] PASS
+[OOD3] ood file sha256 285f2a71d5ef5a75  (161 distinct OOD3 user turns)
+[OOD3] train rows 7378, user turns 8543
+[OOD3] rows hitting OOD3: 0 (exact 0, near only 0)
+[OOD3] user turns hitting OOD3: exact 0, near 0
+[OOD3] PASS

@@ -1,0 +1,15 @@
+{
+  "id": "6b1aab3986bd7fc235422c35",
+  "flavor": "rtx-pro-6000",
+  "created_at": "2026-12-10T13:38:01.479000+00:00",
+  "started_at": "2026-12-10T13:38:07.749000+00:00",
+  "finished_at": "2026-12-10T13:46:59.397000+00:00",
+  "status": "COMPLETED",
+  "running_seconds": 531.648,
+  "total_seconds": 537.918,
+  "gpu_usd_per_hour": 2.75,
+  "estimated_gpu_usd": 0.4061,
+  "adapter_revision": "607f971f4e08fe43410fcfc543fcf80ce0825c97",
+  "adapter_model_sha256": "3cf76785b5259155f4efc4e005d6b6b16340e0512e87e6892420f55f649fde14",
+  "timeout_seconds": 1200
+}

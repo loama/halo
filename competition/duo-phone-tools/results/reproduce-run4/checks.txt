@@ -1,0 +1,3 @@
+Verified run 4 Hub revision and weight digest
+adapter probe: 5/10 identical answers base vs adapter
+reproduce.sh completed in 527 seconds
