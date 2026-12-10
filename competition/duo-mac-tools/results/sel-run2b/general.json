@@ -1,0 +1,20 @@
+{
+ "IFEval (strict prompt)": {
+  "n": 200,
+  "base": 86.5,
+  "adapter": 79.5,
+  "delta": -7.000000000000001,
+  "ci": [
+   -13.0,
+   -1.0
+  ],
+  "out_tokens_mean": {
+   "base": 352.025,
+   "adapter": 256.34
+  }
+ },
+ "fresh-seed102/base": 82.3,
+ "fresh-seed102/adapter": 89.0,
+ "fresh-seed103/base": 75.3,
+ "fresh-seed103/adapter": 97.0
+}

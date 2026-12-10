@@ -7,7 +7,7 @@
 # are. Section 7 also says which submission is judged.
 #
 # You submit by pushing your final code, with this file filled in, to your public fork before the cutoff,
-# Dec 10, 11:59 PM CET. Pull requests are not submissions, and nothing replies when you push. The judges
+# Dec 13, 11:59 PM PT (Dec 14, 7:59 AM UTC). Pull requests are not submissions, and nothing replies when you push. The judges
 # rerun and measure your submission after the cutoff.
 #
 # Nothing checks this file before then. Keep to the fields below and to the type of each value: a key this
@@ -23,7 +23,7 @@ schema: 1
 #   optimization    opt-<model>   make Halo train that model faster or with less memory
 #   post-training   ft-<model>    post-train that model with Halo so it gets better at something useful
 # The models: gpt-oss, gemma, mistral, inkling, nemotron, hf, meta.
-track: ""
+track: "ft-gemma"
 
 # Best-use tracks this project also enters, one per partner platform you used:
 #   modal, baseten, nebius (Token Factory), openrouter, firecrawl, lovable, white-circle
@@ -31,20 +31,21 @@ track: ""
 partner_tracks: []
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: ""
+title: "Duo Mac Tools: Gemma 4 E4B LoRA that decides when one of 333 Mac tools helps, which one and with what inputs, in English and Spanish"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: ""
+description: "Halo SFT (LoRA r32, lr 5e-5) on google/gemma-4-E4B-it with 3,388 synthetic Mac moments written by open-weight models (GLM-5, DeepSeek V3.2, Kimi K2.5), filtered by catalog checks, grounding, held-out overlap and a second open model (gpt-oss-120b), plus 1,000 smoltalk instruction rows. Given the screen, files, recent activity and the user words, plus 8 candidate tools from a 333-tool catalog, the model answers with one JSON tool decision. The base offers tools nobody asked for and fills arguments the app cannot run; the adapter does much less of both. Halo is unchanged; E4B trains with attn_implementation eager because its audio tower refuses the sdpa Halo picks for Gemma 4. All work is under competition/duo-mac-tools/."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
 # and the submitted commit is your submission.
-base_commit: ""
+base_commit: "85b2d5569cf63d621ebe72243f0675e353854675"
 
 # ------------------------------------------------------------------------------------------------------------
 # 2. How we run it                                                                              (every track)
 # ------------------------------------------------------------------------------------------------------------
-# We run this from a clean checkout on the public Halo image, on a single node, and compare with what you
+# We run this from a clean checkout on the public Halo image of the release base_commit is on (1.3.0 before the
+# branch moved to 1.3.1, 1.3.1 after), on a single node, and compare with what you
 # report in section 3. Apart from retraining and evaluating a model, the whole rerun has 30 minutes. In that
 # time your command runs at least twice on the base commit and twice on yours, so keep it to a few minutes.
 # The same command runs on the base commit, so use only scripts and config keys that exist there: Halo refuses
@@ -54,11 +55,11 @@ base_commit: ""
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: ""       # ONE command that reproduces your result
-  config: ""        # path of the configuration it uses, if any
-  gpus: 1           # GPUs it needs, 1 to 8, on one node
-  hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: null     # how long the command takes on that hardware
+  command: "bash competition/duo-mac-tools/reproduce.sh /tmp/dmt-out"
+  config: "competition/duo-mac-tools/train/sft-run2b.yaml"
+  gpus: 1
+  hardware: "RTX 6000 PRO"
+  minutes: 6
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -68,18 +69,32 @@ run:
 # and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
 # and compare.py report prints the block for this section (README, "Measuring an optimization").
 result:
-  metric: ""        # what you measured, for example "tokens per second per GPU" or "task success"
-  unit: ""
-  baseline: null    # headline number WITHOUT your change (base commit, or the base model)
-  value: null       # the same WITH it
-  repeats: null     # how many times you measured each side. At least 3.
-  seed: null
-  conditions: ""    # anything else that fixes the measurement: batch size, context length, sampling settings
+  metric: "decision accuracy on the 240 held-out Duo Mac tool-decision cases (no tool when none is wanted, or the right tool with arguments the app accepts)"
+  unit: "percent of items"
+  baseline: 72.9
+  value: 88.2
+  repeats: 3
+  seed: 3407
+  conditions: "Base google/gemma-4-E4B-it vs base plus the run 2b adapter, same job, same server (results/run2b/report.txt), mean of 3 request seeds. RTX PRO 6000, vLLM 0.32.0 in halo:vllm-0.32.0-1.3.0, greedy, bf16, thinking off, max 300 new tokens. Seed 3407 is the training seed."
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
   # and 128k.
-  points: []        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
+  points:
+    - {label: "240 held-out cases (written by Claude, eval only), decision accuracy", baseline: 72.9, value: 88.2}
+    - {label: "76-case check slice (templates and GLM-5), decision accuracy", baseline: 75.0, value: 89.5}
+    - {label: "fresh template cases seed 101 (100), decision accuracy", baseline: 76.0, value: 95.0}
+    - {label: "fresh seed 102 (100), selection job", baseline: 82.3, value: 89.0}
+    - {label: "fresh seed 103 (100), selection job", baseline: 75.3, value: 97.0}
+    - {label: "240, unwanted offers on 111 no-tool cases (lower is better)", baseline: 36, value: 10}
+    - {label: "240, should-offer precision", baseline: 0.779, value: 0.919}
+    - {label: "240, should-offer recall", baseline: 0.984, value: 0.881}
+    - {label: "240, arguments valid (of tools chosen)", baseline: 0.822, value: 1.0}
+    - {label: "IFEval strict prompt, n 200 (general check job)", baseline: 84.5, value: 80.5}
+    - {label: "IFEval strict prompt, n 200 (selection job)", baseline: 86.5, value: 79.5}
+    - {label: "MMLU-Pro, n 500", baseline: 63.6, value: 63.6}
+    - {label: "GSM8K, n 300", baseline: 90.0, value: 89.7}
+    - {label: "BFCL v3 simple and multiple, n 200", baseline: 95.0, value: 95.5}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -102,16 +117,16 @@ optimization:
 # 5. Post-training tracks                                                                         (ft-* only)
 # ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
+  checkpoint: "eduardolopezamaya/duo-mac-tools-gemma-4-e4b-lora"
                         # make it public for your final submission.
-  recipe: ""            # path of the Halo config you trained with
-  command: ""           # the training command you ran. Its seed goes in result.seed.
-  dataset: ""           # where your FULL training dataset is, on HuggingFace
-  dataset_code: ""      # path of the code that generated it
-  generated_with: []    # models that generated the data, each as "<service>: <model>"
-  eval_command: ""      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
-  eval_data: ""         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
-  post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
+  recipe: "competition/duo-mac-tools/train/sft-run2b.yaml"
+  command: "halo launch sft /configs/sft-run2b.yaml  (HF Jobs, flavor rtx-pro-6000, image public.ecr.aws/whitecircle/halo:blackwell-1.3.0, train folder mounted at /configs, dataset repo mounted at /data; full command in competition/duo-mac-tools/train/run2_launch.sh). Seed 3407."
+  dataset: "eduardolopezamaya/duo-mac-tools-sft (train-if1000.jsonl, 4,388 rows)"
+  dataset_code: "competition/duo-mac-tools/data_build"
+  generated_with: ["OpenRouter: z-ai/glm-5 (1,259 cases, written for Duo w3 on 2026-12-06)", "AWS Bedrock: deepseek.v3.2", "AWS Bedrock: moonshotai.kimi-k2.5", "AWS Bedrock: openai.gpt-oss-120b-1:0 (second opinion, filter only)", "Hugging Face: HuggingFaceTB/smoltalk smol-constraints (1,000 rows, answers by Qwen2.5-72B-Instruct)"]
+  eval_command: "cd competition/duo-mac-tools && python3 -m duo_mac_tools.eval --model google/gemma-4-E4B-it --adapter eduardolopezamaya/duo-mac-tools-gemma-4-e4b-lora --seeds 3 --fresh-seed 101 --out /tmp/dmt-out"
+  eval_data: "eduardolopezamaya/duo-mac-tools-eval (same files in competition/duo-mac-tools/data/)"
+  post: "TODO-EDUARDO: https://x.com/<you>/status/<number> after the writeup is public"
                         # about what you fine-tuned with Halo, with a link to your writeup
 
 # ------------------------------------------------------------------------------------------------------------
@@ -138,7 +153,7 @@ partner:
 #   - Before the cutoff, for the judged submission: publish your writeup (below), post on X for a
 #     post-training track (finetune.post), push your final code to your public fork, and make your HuggingFace
 #     model and datasets public. Push nothing after the cutoff, to GitHub or to HuggingFace.
-final_review: false
+final_review: true
 # TRAJECTORIES. Some tracks judge how you worked with coding agents and models. If you used agents and don't
 # submit your trajectories, you're not in those tracks. A submission without trajectories is still judged.
 # Trajectories are the session logs your agents saved while you worked, from your own harness too. Send only
@@ -148,18 +163,18 @@ final_review: false
 #   3. Upload the archive to a Hugging Face repository, public by your final submission, and list its
 #      https://huggingface.co/ address here. An archive under 10 MB can be committed instead: list its path,
 #      for example trajectories.tar.gz.
-trajectories: []
-builds_on: []       # anyone else's published work you reused. You only get credit for what you add on top.
-writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
+trajectories: []   # TODO-EDUARDO decides, as for entry 1
+builds_on: ["google/gemma-4-E4B-it (base model, Apache-2.0)", "HuggingFaceTB/smoltalk smol-constraints (1,000 instruction-following training rows, Apache-2.0)", "Halo SFT trainer and the public Halo 1.3.0 images"]
+writeup: "TODO-EDUARDO: public URL of the writeup (HF Space or Lovable)"
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: []       # paths with logs, traces or profiles
-agents: []          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: ""           # free form: anything else the judges should know
-limitations: ""     # free form: where it does not help, what it costs, what you did not test
+artifacts: ["competition/duo-mac-tools/results/run2b", "competition/duo-mac-tools/results/general-run2b", "competition/duo-mac-tools/results/sel-run2b"]
+agents: [{name: "Claude Code", model: "claude-opus-5-5"}]
+notes: "Run 2b was picked over run 1 (240: 90.1, IFEval -11.0) and run 2a (IFEval -15.0) on fresh seeds 102/103 and IFEval only, never on the 240. IFEval was measured twice for run 2b against a base run in each job: -4.0 [-9.5, +1.5] and -7.0 [-13.0, -1.0]. The 240 held-out cases were written by Claude (Opus 5.5) for Duo eval (eval only); the 76 check slice and fresh sets are templates and GLM-5. No Claude output is in the training data. Halo is at base_commit unchanged; the E4B config uses attn_implementation eager because the audio tower refuses sdpa. Full numbers: competition/duo-mac-tools/WRITEUP.md."
+limitations: "IFEval drops 4 to 7 points against the base. Recall on wanted tools drops (0.98 to 0.88 on the 240): the adapter is more conservative. Small narrow eval with our own scorer; fresh templates are simpler than real moments. bf16 on vLLM only; a 4-bit Mac build was not measured. One training seed per run. Not tested for safety or long context."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
-extra: {}           # for example {model: "openai/gpt-oss-20b", reference_row: "gpt-oss-20b-sft-ep8"}
+extra: {model: "google/gemma-4-E4B-it"}

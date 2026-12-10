@@ -1,0 +1,51 @@
+[base] fresh-seed103: 100 cases, 3 seed(s); decision accuracy (whole case right), percent
+slice               n  seed1    seed2    seed3      mean
+all               100     77.0     76.0     76.0    76.3
+kind=clear         40     70.0     67.5     67.5    68.3
+kind=lookalike      6     66.7     66.7     66.7    66.7
+kind=nearmiss      10     90.0     90.0     90.0    90.0
+kind=none          35     88.6     88.6     88.6    88.6
+kind=offer          6     33.3     33.3     33.3    33.3
+kind=risky          3    100.0    100.0    100.0   100.0
+lang=en            75     70.7     70.7     70.7    70.7
+lang=es            25     96.0     92.0     92.0    93.3
+mode=offer         20     65.0     65.0     65.0    65.0
+mode=request       80     80.0     78.7     78.7    79.1
+
+offer_precision          0.917    0.917    0.917   0.917
+offer_recall             1.000    1.000    1.000   1.000
+offer_f1                 0.957    0.957    0.957   0.957
+tool_accuracy            1.000    1.000    1.000   1.000
+args_valid               0.683    0.667    0.667   0.672
+args_match               0.600    0.582    0.582   0.588
+confirm_right            0.983    0.983    0.983   0.983
+parse_rate               1.000    1.000    1.000   1.000
+brier                    0.040    0.040    0.040   0.040
+ece                      0.084    0.084    0.085   0.084
+unwanted offers              5        5        5
+
+[adapter] fresh-seed103: 100 cases, 3 seed(s); decision accuracy (whole case right), percent
+slice               n  seed1    seed2    seed3      mean
+all               100     97.0     96.0     97.0    96.7
+kind=clear         40     92.5     90.0     92.5    91.7
+kind=lookalike      6    100.0    100.0    100.0   100.0
+kind=nearmiss      10    100.0    100.0    100.0   100.0
+kind=none          35    100.0    100.0    100.0   100.0
+kind=offer          6    100.0    100.0    100.0   100.0
+kind=risky          3    100.0    100.0    100.0   100.0
+lang=en            75     98.7     98.7     98.7    98.7
+lang=es            25     92.0     88.0     92.0    90.7
+mode=offer         20    100.0    100.0    100.0   100.0
+mode=request       80     96.3     95.0     96.3    95.9
+
+offer_precision          1.000    1.000    1.000   1.000
+offer_recall             0.945    0.927    0.945   0.939
+offer_f1                 0.972    0.962    0.972   0.969
+tool_accuracy            1.000    1.000    1.000   1.000
+args_valid               1.000    1.000    1.000   1.000
+args_match               0.981    0.980    0.981   0.981
+confirm_right            1.000    1.000    1.000   1.000
+parse_rate               1.000    1.000    1.000   1.000
+brier                    0.036    0.042    0.036   0.038
+ece                      0.082    0.073    0.082   0.079
+unwanted offers              0        0        0

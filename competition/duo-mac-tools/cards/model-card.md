@@ -15,7 +15,7 @@ tags:
 - tool-use
 - gemma4
 ---
-# Duo Mac Tools: Gemma 4 E4B LoRA (run 1)
+# Duo Mac Tools: Gemma 4 E4B LoRA (run 2b)
 
 A LoRA adapter for **google/gemma-4-E4B-it** that decides, from what the user is doing on their Mac, whether one of Duo's built-in tools would help right now, which one, and with what inputs, in English and Spanish. It answers with one JSON object (`{"tool","args","confirm","confidence"}` or `{"tool": null}`), picks from 8 candidate tools out of a 333-tool catalog, fills arguments from the screen, files and the user's words, sets `confirm` for risky tools, and stays quiet when no tool is wanted.
 
@@ -26,7 +26,21 @@ A LoRA adapter for **google/gemma-4-E4B-it** that decides, from what the user is
 - Training data: [eduardolopezamaya/duo-mac-tools-sft](https://huggingface.co/datasets/eduardolopezamaya/duo-mac-tools-sft) (open-weight teachers only; no Claude output)
 - Eval cases: [eduardolopezamaya/duo-mac-tools-eval](https://huggingface.co/datasets/eduardolopezamaya/duo-mac-tools-eval)
 
-RESULTS_PLACEHOLDER
+This is checkpoint 1076 of run 2b (2 epochs). Files are checked against `SHA256SUMS`.
+
+## Results
+
+Decision accuracy (no tool when none is wanted, or the right tool with arguments the app accepts), base vs adapter, mean of 3 seeds, one vLLM 0.32.0 server, greedy, thinking off:
+
+| Set | Base | Adapter |
+|---|---|---|
+| 240 held-out cases (written by Claude, eval only) | 72.9 | 88.2 |
+| 76-case check slice (templates and GLM-5) | 75.0 | 89.5 |
+| Fresh template cases, seed 101 | 76.0 | 95.0 |
+| Unwanted offers on 111 no-tool cases (240) | 36 | 10 |
+| Arguments valid (240) | 0.82 | 1.00 |
+
+General check against the base: IFEval -4.0 to -7.0 (two jobs), MMLU-Pro 0.0, GSM8K -0.3, BFCL v3 simple and multiple +0.5.
 
 ## Use
 
@@ -34,7 +48,7 @@ Serve the base with the adapter (vLLM: `--enable-lora --lora-modules duo=<this r
 
 ## Training
 
-Halo 1.3.0 SFT, LoRA r 32, alpha 32 on q, k, v, o, gate, up and down of the language model (the vision and audio towers are excluded), lr 1e-4 cosine, 2 epochs, batch 8, max length 4096, seed 3407, `attn_implementation: eager` (E4B's audio tower refuses the sdpa Halo picks for Gemma 4), completion-only loss on the last assistant turn. One RTX PRO 6000 on Hugging Face Jobs. Config: `competition/duo-mac-tools/train/sft-e4b-lora.yaml`.
+Halo 1.3.0 SFT, LoRA r 32, alpha 32 on q, k, v, o, gate, up and down of the language model (the vision and audio towers are excluded), lr 5e-5 cosine, 2 epochs, batch 8, max length 4096, seed 3407, `attn_implementation: eager` (E4B's audio tower refuses the sdpa Halo picks for Gemma 4), completion-only loss on the last assistant turn. One RTX PRO 6000 on Hugging Face Jobs. Config: `competition/duo-mac-tools/train/sft-run2b.yaml`.
 
 ## Limits
 
