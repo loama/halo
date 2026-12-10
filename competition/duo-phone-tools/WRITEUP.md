@@ -16,6 +16,12 @@ Qwen3.5-4B is good at choosing the right tool already. Its weak spot is behaviou
 
 This is a prototype of one product's tool layer (the Duo iPhone app). The 96 tools are real tool scripts from that app. It is not a general benchmark.
 
+## How this was made
+
+Claude Code agents did the work: the code, the data pipeline, the training runs and the evals. Eduardo, the team lead, directed them, set the rules and made the decisions, including the rule set before scoring that picked run 3. The agents were Claude Code sessions (claude-opus-5-5 and claude-sonnet-5-5) on Anthropic subscriptions.
+
+The training data has no Claude output. Every training row was written by open-weight models on AWS Bedrock (DeepSeek V3.2, GLM-5, Kimi K2.5) or comes from a published dataset (smoltalk). Claude sessions wrote only the two OOD eval sets, which are never trained on.
+
 ## Method
 
 Halo SFT, LoRA, one RTX PRO 6000. Config: `competition/duo-phone-tools/train/sft-run3.yaml` (also in the model repo as `sft.yaml`).

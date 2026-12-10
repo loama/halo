@@ -33,6 +33,10 @@ bash competition/duo-phone-tools/reproduce.sh /tmp/dpt-out
 
 1 GPU, measured on an RTX PRO 6000, about 9 minutes, in the public image `halo:vllm-0.32.0-1.3.0`. Training: `competition/duo-phone-tools/train/sft-run3.yaml` (command in `submission.yaml` and the writeup).
 
+## How this was made
+
+Claude Code agents (claude-opus-5-5, claude-sonnet-5-5) wrote the code and data pipeline and ran the training and evals, directed by Eduardo, the team lead. The training data has no Claude output: open-weight teachers on AWS Bedrock and smoltalk only. Claude sessions wrote only the OOD eval sets, which are never trained on.
+
 ## What it builds on
 
 - Qwen/Qwen3.5-4B (Apache-2.0)
