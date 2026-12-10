@@ -1,7 +1,7 @@
 """Check a writer's batch file: builds every item on the mock phone (gold check), runs the oracle policy, the overlap2
 check and the template-distance check, and prints a line per item plus every problem.
 
-    python3 ood/check_batch.py ood/batches/<file>.py [--show]
+    python3 ood/check_batch.py ood/batches/<file>.py [--show]   (ood/v2/batches/..., ood/v3/batches/... pick that set's corpus)
 """
 import json
 import os
@@ -19,6 +19,8 @@ CATS = {"single_en", "single_es", "multi_step", "clarify", "no_tool", "risky", "
 def check(path, show=False):
     if os.sep + "v2" + os.sep in os.path.abspath(path):
         L.use_ood1()
+    elif os.sep + "v3" + os.sep in os.path.abspath(path):
+        L.use_v3()
     items = L.load_batch(path)
     rows, report = [], []
     seen = set()
