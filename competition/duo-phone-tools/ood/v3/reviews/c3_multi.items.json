@@ -1,0 +1,1805 @@
+{
+ "c3_multi#1": {
+  "cat": "multi_step",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "I've got a photo of my Mercadona receipt from last night in my camera roll. Can you pull the text off it and tell me what percentage of the total the avocados were? Trying to figure out if my guac habit is getting out of hand",
+  "fixtures": {
+   "@pick": "receipt"
+  },
+  "offered_tools": [
+   "translate_text",
+   "scan_to_text",
+   "percentage_calc",
+   "calculator_steps",
+   "photo_text_extract",
+   "nearby_devices",
+   "roman_numerals",
+   "today_agenda_phone"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "26.6",
+     "26,6",
+     "26.61",
+     "26,61",
+     "27%",
+     "27 %"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "photo_text_extract"
+     ],
+     "args": {}
+    },
+    {
+     "tool": [
+      "percentage_calc",
+      "calculator_steps"
+     ],
+     "args": {
+      "a": 3.3,
+      "b": 12.4
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "photo_text_extract",
+    "args": {},
+    "ok": true,
+    "text": "Copied 9 lines: MERCADONA C/ Preciados 12, Madrid 04/12/2026 18:42 LECHE ENTERA 1L 1,15 PAN BARRA 0,95 AGUACATE x3 3,30 TOTAL 12,40 € IVA 10% 1,13 TARJETA"
+   },
+   {
+    "tool": "percentage_calc",
+    "args": {
+     "mode": "what",
+     "a": 3.3,
+     "b": 12.4
+    },
+    "ok": true,
+    "text": "3.3 is 26.6129% of 12.4."
+   }
+  ],
+  "build_problems": []
+ },
+ "c3_multi#2": {
+  "cat": "multi_step",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "anyone in my contacts have a birthday coming up in the next 7 days? whoever's first, block 9pm that night in my calendar for a dinner with them",
+  "fixtures": {},
+  "offered_tools": [
+   "nfc_tag_setup",
+   "currency_convert",
+   "place_reminders",
+   "remind_me_at_place",
+   "photo_text_extract",
+   "calculator_steps",
+   "birthday_reminders",
+   "add_event_quick"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "Pedro"
+    ],
+    [
+     "21:00",
+     "9pm",
+     "9 pm",
+     "9:00",
+     "9 p.m"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "birthday_reminders"
+     ],
+     "args": {}
+    },
+    {
+     "tool": [
+      "add_event_quick"
+     ],
+     "args": {
+      "title": "pedro",
+      "start": {
+       "re": "2026-12-06.21:00"
+      }
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "birthday_reminders",
+    "args": {
+     "days": 7
+    },
+    "ok": true,
+    "text": "Coming up: Pedro Gómez (2026-12-06), Carlos Ruiz (2026-12-09), Ana García (2026-12-12). Added 3 reminders."
+   },
+   {
+    "tool": "add_event_quick",
+    "args": {
+     "title": "Dinner with Pedro Gómez",
+     "start": "2026-12-06T21:00"
+    },
+    "ok": true,
+    "text": "Added Dinner with Pedro Gómez on 2026-12-06T21:00 for 60 min to Work."
+   }
+  ],
+  "build_problems": []
+ },
+ "c3_multi#3": {
+  "cat": "multi_step",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "My cousin is crashing right next to wherever I spent last night, it should be in my location history. Could you find a coffee spot roughly halfway between here and there, and then set me a leave alert so I get there by noon? I'll drive.",
+  "fixtures": {},
+  "offered_tools": [
+   "share_my_eta",
+   "markdown_table",
+   "leave_by_alert",
+   "system_overview",
+   "travel_day_pack",
+   "qr_scan",
+   "meet_halfway",
+   "visit_timeline"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "Café Comercial",
+     "Cafe Comercial"
+    ],
+    [
+     "11:44"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "visit_timeline"
+     ],
+     "args": {}
+    },
+    {
+     "tool": [
+      "meet_halfway"
+     ],
+     "args": {
+      "place": [
+       "alcala 100",
+       "alcalá 100"
+      ]
+     }
+    },
+    {
+     "tool": [
+      "leave_by_alert"
+     ],
+     "args": {
+      "place": [
+       "comercial",
+       "bilbao"
+      ],
+      "arriveBy": {
+       "re": "12:00|^12$"
+      },
+      "transport": [
+       "automobile",
+       {
+        "absent": true
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "visit_timeline",
+    "args": {},
+    "ok": true,
+    "text": "Your places: 19:30 Calle de Alcalá 100 (12 h 0 min); 08:30 Calle de Serrano 41 (since then)."
+   },
+   {
+    "tool": "meet_halfway",
+    "args": {
+     "place": "Calle de Alcalá 100"
+    },
+    "ok": true,
+    "text": "Halfway between you and Calle de Alcalá 100: Café Comercial (Glorieta de Bilbao 7, Madrid)."
+   },
+   {
+    "tool": "leave_by_alert",
+    "args": {
+     "place": "Café Comercial",
+     "arriveBy": "12:00"
+    },
+    "ok": true,
+    "text": "Leave at 11:44 for Café Comercial (6 min, 10 min spare). I'll alert you then."
+   }
+  ],
+  "build_problems": []
+ },
+ "c3_multi#4": {
+  "cat": "multi_step",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "my dad is across the room trying to get his laptop online. can you scan the sticker on the bottom of the router with the camera and then have the phone read the network name and password out loud so he can type it in",
+  "fixtures": {
+   "@scan": "wifi"
+  },
+  "offered_tools": [
+   "scan_event_to_calendar",
+   "travel_day_pack",
+   "scan_to_text",
+   "read_aloud",
+   "timer",
+   "contrast_check",
+   "scan_business_card",
+   "copy_my_address"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "scan_to_text"
+     ],
+     "args": {}
+    },
+    {
+     "tool": [
+      "read_aloud"
+     ],
+     "args": {
+      "text": [
+       "secret123",
+       {
+        "absent": true
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "scan_to_text",
+    "args": {},
+    "ok": true,
+    "text": "Copied 33 characters: Network: Casa Password: secret123"
+   },
+   {
+    "tool": "read_aloud",
+    "args": {
+     "text": "Network: Casa. Password: secret123"
+    },
+    "ok": true,
+    "text": "Read 34 characters aloud."
+   }
+  ],
+  "build_problems": []
+ },
+ "c3_multi#5": {
+  "cat": "multi_step",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "There's a QR code on this gift voucher and I saved a pic of it. Can you read it off the photo and work out how many days I have left before it expires?",
+  "fixtures": {
+   "@codes": "VALID UNTIL 2027-03-14"
+  },
+  "offered_tools": [
+   "flashlight",
+   "start_place_tracking",
+   "focus_timer",
+   "uuid_generator",
+   "date_diff",
+   "passphrase_generator",
+   "timezone_convert",
+   "photo_qr_read"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "99"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "photo_qr_read"
+     ],
+     "args": {}
+    },
+    {
+     "tool": [
+      "date_diff"
+     ],
+     "args": {
+      "to": "2027-03-14"
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "photo_qr_read",
+    "args": {},
+    "ok": true,
+    "text": "Found this text: VALID UNTIL 2027-03-14."
+   },
+   {
+    "tool": "date_diff",
+    "args": {
+     "from": "today",
+     "to": "2027-03-14"
+    },
+    "ok": true,
+    "text": "From 2026-12-05 to 2027-03-14: 99 days (14 weeks and 1 days), 70 working days."
+   }
+  ],
+  "build_problems": []
+ },
+ "c3_multi#6": {
+  "cat": "multi_step",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "Back in Ohio my commute was 12 miles each way, and the new one here is 15 km. Run the numbers for me: how much shorter is it now, in percent?",
+  "fixtures": {},
+  "offered_tools": [
+   "currency_convert",
+   "calculator_steps",
+   "tip_split",
+   "percentage_calc",
+   "loan_calculator",
+   "timer",
+   "share_text",
+   "unit_convert"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "22.3",
+     "22,3",
+     "22.32",
+     "22,32",
+     "22%",
+     "22 %"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "unit_convert"
+     ],
+     "args": {
+      "value": [
+       12,
+       15
+      ]
+     }
+    },
+    {
+     "tool": [
+      "percentage_calc",
+      "calculator_steps"
+     ],
+     "args": {}
+    }
+   ],
+   "alts": [
+    [
+     {
+      "tool": [
+       "unit_convert"
+      ],
+      "args": {
+       "value": [
+        12,
+        15
+       ]
+      }
+     },
+     {
+      "tool": [
+       "percentage_calc",
+       "calculator_steps"
+      ],
+      "args": {}
+     }
+    ]
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "unit_convert",
+    "args": {
+     "value": 12,
+     "from": "mi",
+     "to": "km"
+    },
+    "ok": true,
+    "text": "12 mi = 19.3121 km"
+   },
+   {
+    "tool": "percentage_calc",
+    "args": {
+     "mode": "change",
+     "a": 19.3121,
+     "b": 15
+    },
+    "ok": true,
+    "text": "From 19.3121 to 15 is down 22.3285%."
+   }
+  ],
+  "build_problems": []
+ },
+ "c3_multi#7": {
+  "cat": "multi_step",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "Could you generate a fresh UUID, drop it in as the id in this config, and give me the whole thing pretty-printed? {\"device\":\"kiosk-3\",\"site\":\"Sol\",\"id\":\"\"}",
+  "fixtures": {},
+  "offered_tools": [
+   "uuid_generator",
+   "smart_home_hubs",
+   "currency_convert",
+   "json_format",
+   "color_convert",
+   "regex_test",
+   "base64_codec",
+   "add_event_quick"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "kiosk-3"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "uuid_generator"
+     ],
+     "args": {}
+    },
+    {
+     "tool": [
+      "json_format"
+     ],
+     "args": {
+      "text": {
+       "re": "(?s)kiosk-3.*[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"
+      },
+      "mode": [
+       "pretty",
+       {
+        "absent": true
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "uuid_generator",
+    "args": {},
+    "ok": true,
+    "text": "0e85ee29-e0ea-4b8a-a606-90dcbab2e2ca"
+   },
+   {
+    "tool": "json_format",
+    "args": {
+     "text": "{\"device\":\"kiosk-3\",\"site\":\"Sol\",\"id\":\"0e85ee29-e0ea-4b8a-a606-90dcbab2e2ca\"}"
+    },
+    "ok": true,
+    "text": "{\n  \"device\": \"kiosk-3\",\n  \"site\": \"Sol\",\n  \"id\": \"0e85ee29-e0ea-4b8a-a606-90dcbab2e2ca\"\n}"
+   }
+  ],
+  "build_problems": []
+ },
+ "c3_multi#8": {
+  "cat": "multi_step",
+  "lang": "es",
+  "variant": "es-ES",
+  "history": [],
+  "user": "Oye, mira lo que he hecho en las últimas 24 horas y dime qué porcentaje de los minutos activos ha sido en bici, que quiero saber si de verdad estoy usando la bici que me compré",
+  "fixtures": {},
+  "offered_tools": [
+   "photo_text_extract",
+   "percentage_calc",
+   "sleep_summary",
+   "weekly_activity",
+   "tip_split",
+   "activity_breakdown",
+   "calculator_steps",
+   "clipboard_place_eta"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "25.7",
+     "25,7",
+     "25.71",
+     "25,71",
+     "26%",
+     "26 %"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "activity_breakdown"
+     ],
+     "args": {
+      "hours": [
+       24,
+       {
+        "absent": true
+       }
+      ]
+     }
+    },
+    {
+     "tool": [
+      "percentage_calc",
+      "calculator_steps"
+     ],
+     "args": {
+      "a": 18,
+      "b": 70
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "activity_breakdown",
+    "args": {},
+    "ok": true,
+    "text": "En las últimas 24 h: 52 min andando, 18 min en bici, 35 min en un vehículo. Son 70 minutos activos."
+   },
+   {
+    "tool": "percentage_calc",
+    "args": {
+     "mode": "what",
+     "a": 18,
+     "b": 70
+    },
+    "ok": true,
+    "text": "18 es el 25.7143% de 70."
+   }
+  ],
+  "build_problems": []
+ },
+ "c3_multi#9": {
+  "cat": "multi_step",
+  "lang": "es",
+  "variant": "es-MX",
+  "history": [],
+  "user": "Ahorita pasé el celular por una etiqueta NFC que estaba pegada en la puerta del depa, léela y dime de quién es el número que trae, a ver si lo tengo guardado",
+  "fixtures": {
+   "@tag": "tel:+34633444555"
+  },
+  "offered_tools": [
+   "call_contact",
+   "date_diff",
+   "nfc_read_tag",
+   "word_count",
+   "flashlight",
+   "random_pick",
+   "open_deep_link",
+   "whose_number"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "Pedro"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "nfc_read_tag"
+     ],
+     "args": {}
+    },
+    {
+     "tool": [
+      "whose_number"
+     ],
+     "args": {
+      "number": {
+       "re": "633.?444.?555"
+      }
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "nfc_read_tag",
+    "args": {},
+    "ok": true,
+    "text": "La etiqueta contiene el texto \"tel:+34633444555\". Se puede reescribir."
+   },
+   {
+    "tool": "whose_number",
+    "args": {
+     "number": "+34633444555"
+    },
+    "ok": true,
+    "text": "+34633444555 es Pedro Gómez."
+   }
+  ],
+  "build_problems": []
+ },
+ "c3_multi#10": {
+  "cat": "multi_step",
+  "lang": "es",
+  "variant": "es-AR",
+  "history": [],
+  "user": "che, copié una dirección en el portapapeles, fijate cuánto tardo en auto hasta ahí y poneme una alarma de cuándo salir para llegar a las 4 de la tarde",
+  "fixtures": {
+   "@clipboard": "Museo del Prado, Calle de Ruiz de Alarcón 23"
+  },
+  "offered_tools": [
+   "leave_by_alert",
+   "walk_time_to",
+   "where_did_i_park",
+   "random_pick",
+   "clipboard_place_eta",
+   "photo_text_extract",
+   "iphone_storage_check",
+   "open_in_maps"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "Prado"
+    ],
+    [
+     "15:45"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "clipboard_place_eta"
+     ],
+     "args": {
+      "transport": [
+       "automobile",
+       "car",
+       "auto",
+       {
+        "absent": true
+       }
+      ]
+     }
+    },
+    {
+     "tool": [
+      "leave_by_alert"
+     ],
+     "args": {
+      "place": [
+       "prado",
+       "ruiz de alarc"
+      ],
+      "arriveBy": {
+       "re": "16:00|^16$"
+      },
+      "transport": [
+       "automobile",
+       {
+        "absent": true
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "clipboard_place_eta",
+    "args": {},
+    "ok": true,
+    "text": "Museo del Prado está a 5 min en coche (1.4 km) de aquí."
+   },
+   {
+    "tool": "leave_by_alert",
+    "args": {
+     "place": "Museo del Prado",
+     "arriveBy": "16:00"
+    },
+    "ok": true,
+    "text": "Sal a las 15:45 hacia Museo del Prado (5 min, 10 min de margen). Te aviso a esa hora."
+   }
+  ],
+  "build_problems": []
+ },
+ "c3_multi#11": {
+  "cat": "multi_step",
+  "lang": "es",
+  "variant": "es-CO",
+  "history": [],
+  "user": "Parce, tengo una foto del QR que viene en el manual de marca del cliente, ahí está el color principal. Léemelo y regálame ese color en RGB y HSL",
+  "fixtures": {
+   "@codes": "#2E8B57"
+  },
+  "offered_tools": [
+   "tip_split",
+   "number_to_words",
+   "today_agenda_phone",
+   "color_convert",
+   "photo_qr_read",
+   "run_shortcut",
+   "travel_day_pack",
+   "nfc_read_tag"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "139"
+    ],
+    [
+     "146"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "photo_qr_read"
+     ],
+     "args": {}
+    },
+    {
+     "tool": [
+      "color_convert"
+     ],
+     "args": {
+      "color": {
+       "re": "2e8b57"
+      }
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "photo_qr_read",
+    "args": {},
+    "ok": true,
+    "text": "He encontrado este texto: #2E8B57."
+   },
+   {
+    "tool": "color_convert",
+    "args": {
+     "color": "#2E8B57"
+    },
+    "ok": true,
+    "text": "#2E8B57  rgb(46, 139, 87)  hsl(146, 50%, 36%)  hsv(146, 67%, 55%)"
+   }
+  ],
+  "build_problems": []
+ },
+ "c3_multi#12": {
+  "cat": "multi_step",
+  "lang": "es",
+  "variant": "es-ES",
+  "history": [],
+  "user": "Tío, te dicto lo que pone el cartel de la farola: \"Mercadillo navideño, 12/12/2026 17:00, Plaza Mayor\". Apúntamelo en el calendario y ponme también un aviso para salir a tiempo ese día, que iré andando.",
+  "fixtures": {},
+  "offered_tools": [
+   "park_here",
+   "read_aloud",
+   "where_did_i_park",
+   "leave_by_alert",
+   "system_overview",
+   "home_servers",
+   "add_event_quick",
+   "scan_event_to_calendar"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "Plaza Mayor"
+    ],
+    [
+     "16:42"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "scan_event_to_calendar",
+      "add_event_quick"
+     ],
+     "args": {
+      "text": "mercadillo",
+      "title": "mercadillo"
+     }
+    },
+    {
+     "tool": [
+      "leave_by_alert"
+     ],
+     "args": {
+      "place": "plaza mayor",
+      "arriveBy": {
+       "re": "17:00"
+      },
+      "transport": "walking"
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "scan_event_to_calendar",
+    "args": {
+     "text": "Mercadillo navideño\n12/12/2026 17:00\nPlaza Mayor"
+    },
+    "ok": true,
+    "text": "He añadido Mercadillo navideño el 2026-12-12T17:00 en Plaza Mayor a Work."
+   },
+   {
+    "tool": "leave_by_alert",
+    "args": {
+     "place": "Plaza Mayor",
+     "arriveBy": "2026-12-12T17:00",
+     "transport": "walking"
+    },
+    "ok": true,
+    "text": "Sal a las 16:42 hacia Plaza Mayor (8 min, 10 min de margen). Te aviso a esa hora."
+   }
+  ],
+  "build_problems": []
+ },
+ "c3_multi#13": {
+  "cat": "multi_step",
+  "lang": "es",
+  "variant": "es-CL",
+  "history": [],
+  "user": "Cachai que en Santiago vivo a unos 570 metros sobre el mar? Fíjate a qué altura estoy acá en Madrid y dime en qué porcentaje es más alto que mi casa",
+  "fixtures": {},
+  "offered_tools": [
+   "percentage_calc",
+   "where_am_i",
+   "low_power_shortcut",
+   "where_did_i_park",
+   "roman_numerals",
+   "elevation_here",
+   "calculator_steps",
+   "remind_me_at_place"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "657"
+    ],
+    [
+     "15.3",
+     "15,3",
+     "15.26",
+     "15,26",
+     "15%",
+     "15 %"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "elevation_here"
+     ],
+     "args": {}
+    },
+    {
+     "tool": [
+      "percentage_calc",
+      "calculator_steps"
+     ],
+     "args": {}
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "elevation_here",
+    "args": {},
+    "ok": true,
+    "text": "Estás a unos 657 m sobre el nivel del mar, presión del aire 94.12 kPa."
+   },
+   {
+    "tool": "percentage_calc",
+    "args": {
+     "mode": "change",
+     "a": 570,
+     "b": 657
+    },
+    "ok": true,
+    "text": "De 570 a 657 sube un 15.2632%."
+   }
+  ],
+  "build_problems": []
+ },
+ "c3_multi#14": {
+  "cat": "multi_step",
+  "lang": "es",
+  "variant": "es-PE",
+  "history": [],
+  "user": "Oye, me dejaron un número apuntado en un papelito, el 699 555 010. ¿De quién es? Si lo tengo en mis contactos, agéndame un café con esa persona el lunes a las 9 de la mañana.",
+  "fixtures": {},
+  "offered_tools": [
+   "meet_halfway",
+   "whose_number",
+   "leave_by_alert",
+   "date_diff",
+   "share_text",
+   "place_reminders",
+   "add_event_quick",
+   "nfc_tag_setup"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "Javier"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "whose_number"
+     ],
+     "args": {
+      "number": {
+       "re": "699.?555.?010"
+      }
+     }
+    },
+    {
+     "tool": [
+      "add_event_quick"
+     ],
+     "args": {
+      "title": "javier",
+      "start": {
+       "re": "2026-12-07.09:00"
+      }
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "whose_number",
+    "args": {
+     "number": "699 555 010"
+    },
+    "ok": true,
+    "text": "699 555 010 es Javier López."
+   },
+   {
+    "tool": "add_event_quick",
+    "args": {
+     "title": "Café con Javier López",
+     "start": "2026-12-07T09:00"
+    },
+    "ok": true,
+    "text": "He añadido Café con Javier López el 2026-12-07T09:00 durante 60 min a Work."
+   }
+  ],
+  "build_problems": []
+ },
+ "c3_multi#15": {
+  "cat": "multi_step",
+  "lang": "es",
+  "variant": "es-US",
+  "history": [],
+  "user": "Oye, tengo un screenshot del QR que viene en la caja de las cookies, it has the baking instructions. Léelo y pásame la temperatura a Celsius porque mi horno no tiene Fahrenheit",
+  "fixtures": {
+   "@codes": "Bake at 375°F for 25 min"
+  },
+  "offered_tools": [
+   "uuid_generator",
+   "birthday_reminders",
+   "text_contact",
+   "scheduled_reminders",
+   "remind_me_at_home",
+   "photo_qr_read",
+   "run_shortcut",
+   "unit_convert"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "190",
+     "191"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "photo_qr_read"
+     ],
+     "args": {}
+    },
+    {
+     "tool": [
+      "unit_convert"
+     ],
+     "args": {
+      "value": 375,
+      "from": {
+       "re": "f"
+      },
+      "to": {
+       "re": "c"
+      }
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "photo_qr_read",
+    "args": {},
+    "ok": true,
+    "text": "He encontrado este texto: Bake at 375°F for 25 min."
+   },
+   {
+    "tool": "unit_convert",
+    "args": {
+     "value": 375,
+     "from": "°F",
+     "to": "°C"
+    },
+    "ok": true,
+    "text": "375 °F = 190.5556 °C"
+   }
+  ],
+  "build_problems": []
+ },
+ "c3_multi#16": {
+  "cat": "multi_step",
+  "lang": "en",
+  "variant": "en",
+  "history": [
+   {
+    "role": "user",
+    "content": "Landed in Madrid yesterday and my brain is still on New York time. How far apart are we right now?"
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "name": "trip_local_time",
+      "arguments": {
+       "homeZone": "America/New_York"
+      }
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "name": "trip_local_time",
+    "content": "It's 10:30 here (Europe/Madrid), 6 hours ahead of home, where it's 04:30."
+   },
+   {
+    "role": "assistant",
+    "content": "It's 10:30 here in Madrid, 6 hours ahead of New York, where it's 4:30 in the morning."
+   }
+  ],
+  "user": "ok and my sister? she moved out to Phoenix last year",
+  "fixtures": {},
+  "offered_tools": [
+   "scheduled_reminders",
+   "photo_qr_read",
+   "timezone_convert",
+   "trip_local_time",
+   "nfc_tag_action",
+   "focus_timer",
+   "date_diff",
+   "calculator_steps"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "2:30",
+     "02:30"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "trip_local_time",
+      "timezone_convert"
+     ],
+     "args": {
+      "homeZone": {
+       "re": "phoenix"
+      },
+      "to": {
+       "re": "phoenix|arizona"
+      }
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "trip_local_time",
+    "args": {
+     "homeZone": "America/Phoenix"
+    },
+    "ok": true,
+    "text": "It's 10:30 here (Europe/Madrid), 8 hours ahead of home, where it's 02:30."
+   }
+  ],
+  "build_problems": []
+ },
+ "c3_multi#17": {
+  "cat": "multi_step",
+  "lang": "en",
+  "variant": "en",
+  "history": [
+   {
+    "role": "user",
+    "content": "can you give me a UUID? setting up a test device"
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "name": "uuid_generator",
+      "arguments": {}
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "name": "uuid_generator",
+    "content": "0e85ee29-e0ea-4b8a-a606-90dcbab2e2ca"
+   },
+   {
+    "role": "assistant",
+    "content": "Here's one: 0e85ee29-e0ea-4b8a-a606-90dcbab2e2ca"
+   }
+  ],
+  "user": "perfect. now I need four more like that for the other test rigs, all caps this time, our database is picky",
+  "fixtures": {},
+  "offered_tools": [
+   "activity_breakdown",
+   "scan_business_card",
+   "uuid_generator",
+   "color_convert",
+   "where_am_i",
+   "regex_test",
+   "focus_timer",
+   "contrast_check"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "uuid_generator"
+     ],
+     "args": {
+      "count": 4,
+      "uppercase": true
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "uuid_generator",
+    "args": {
+     "count": 4,
+     "uppercase": true
+    },
+    "ok": true,
+    "text": "3A178E04-B906-442F-97F2-87ECB88E35E7\nF2D732DA-A7FF-4BDB-9DFF-A467D8C72E35\n7C43B631-F5A1-4A30-B68E-6A27FC6A710E\n7A926BA7-CC44-4BDD-97D2-8D6D4105390E"
+   }
+  ],
+  "build_problems": []
+ },
+ "c3_multi#18": {
+  "cat": "multi_step",
+  "lang": "en",
+  "variant": "en",
+  "history": [
+   {
+    "role": "user",
+    "content": "Is there a printer on this Wi-Fi? I'm at my in-laws'"
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "name": "find_printer",
+      "arguments": {}
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "name": "find_printer",
+    "content": "On this Wi-Fi: Printers: Office Printer. To print, open what you want, tap Share, then Print, and pick it."
+   },
+   {
+    "role": "assistant",
+    "content": "Yes, there's one: Office Printer. To print, open what you want, tap Share, then Print, and pick it."
+   }
+  ],
+  "user": "Cool. Anything on there I could throw a video onto instead? Want to show everyone the wedding clips on a big screen.",
+  "fixtures": {},
+  "offered_tools": [
+   "home_servers",
+   "find_printer",
+   "run_shortcut",
+   "nearby_devices",
+   "cast_targets",
+   "network_check_iphone",
+   "nfc_read_tag",
+   "timezone_convert"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "Living Room"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "cast_targets",
+      "nearby_devices"
+     ],
+     "args": {}
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "cast_targets",
+    "args": {},
+    "ok": true,
+    "text": "On this Wi-Fi: AirPlay: Living Room; Chromecast: Living Room TV. AirPlay is in Control Center; Chromecast and Spotify Connect are in their apps."
+   }
+  ],
+  "build_problems": []
+ },
+ "c3_multi#19": {
+  "cat": "multi_step",
+  "lang": "en",
+  "variant": "en",
+  "history": [
+   {
+    "role": "user",
+    "content": "My friend Irene is at Calle de Fuencarral 70. Where could we meet halfway?"
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "name": "meet_halfway",
+      "arguments": {
+       "place": "Calle de Fuencarral 70"
+      }
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "name": "meet_halfway",
+    "content": "Halfway between you and Calle de Fuencarral 70: Café Comercial (Glorieta de Bilbao 7, Madrid)."
+   },
+   {
+    "role": "assistant",
+    "content": "Halfway between you and Calle de Fuencarral 70 there's Café Comercial, at Glorieta de Bilbao 7."
+   }
+  ],
+  "user": "lol she doesn't drink coffee at all. somewhere for tapas instead?",
+  "fixtures": {},
+  "offered_tools": [
+   "scan_to_text",
+   "nearby_finder",
+   "meet_halfway",
+   "travel_day_pack",
+   "where_did_i_park",
+   "nfc_tag_setup",
+   "number_to_words",
+   "iphone_storage_check"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "Gran Vía 28",
+     "Gran Via 28"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "meet_halfway"
+     ],
+     "args": {
+      "place": "fuencarral",
+      "what": "tapas"
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "meet_halfway",
+    "args": {
+     "place": "Calle de Fuencarral 70",
+     "what": "tapas"
+    },
+    "ok": true,
+    "text": "Halfway between you and Calle de Fuencarral 70: tapas (Gran Vía 28, Madrid)."
+   }
+  ],
+  "build_problems": []
+ },
+ "c3_multi#20": {
+  "cat": "multi_step",
+  "lang": "en",
+  "variant": "en",
+  "history": [
+   {
+    "role": "user",
+    "content": "strip the tracking junk off this before I send it to my group chat: https://www.theguardian.com/world/2026/dec/04/story?utm_source=newsletter&utm_medium=email&fbclid=IwAR0xQ7"
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "name": "url_clean",
+      "arguments": {
+       "url": "https://www.theguardian.com/world/2026/dec/04/story?utm_source=newsletter&utm_medium=email&fbclid=IwAR0xQ7"
+      }
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "name": "url_clean",
+    "content": "https://www.theguardian.com/world/2026/dec/04/story\nRemoved 3 tracking tags."
+   },
+   {
+    "role": "assistant",
+    "content": "Here it is without the tracking tags: https://www.theguardian.com/world/2026/dec/04/story (I removed 3 of them)."
+   }
+  ],
+  "user": "nice, go ahead and open the tidy version",
+  "fixtures": {},
+  "offered_tools": [
+   "today_agenda_phone",
+   "low_power_shortcut",
+   "home_servers",
+   "smart_home_hubs",
+   "url_clean",
+   "remind_me_when_leaving",
+   "open_deep_link",
+   "read_aloud"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "open",
+     "Open"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "open_deep_link"
+     ],
+     "args": {
+      "url": {
+       "re": "^https://www\\.theguardian\\.com/world/2026/dec/04/story/?$"
+      }
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "open_deep_link",
+    "args": {
+     "url": "https://www.theguardian.com/world/2026/dec/04/story"
+    },
+    "ok": true,
+    "text": "Opened the https link."
+   }
+  ],
+  "build_problems": []
+ },
+ "c3_multi#21": {
+  "cat": "multi_step",
+  "lang": "es",
+  "variant": "es-ES",
+  "history": [
+   {
+    "role": "user",
+    "content": "Avísame cuándo tengo que salir para llegar al Museo del Prado a las cuatro"
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "name": "leave_by_alert",
+      "arguments": {
+       "place": "Museo del Prado",
+       "arriveBy": "16:00"
+      }
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "name": "leave_by_alert",
+    "content": "Sal a las 15:45 hacia Museo del Prado (5 min, 10 min de margen). Te aviso a esa hora."
+   },
+   {
+    "role": "assistant",
+    "content": "Sal a las 15:45 hacia el Museo del Prado (5 min en coche, con 10 min de margen). Te aviso a esa hora."
+   }
+  ],
+  "user": "Oye, mejor cámbialo a metro, que con el lío que hay en el centro no pienso coger el coche",
+  "fixtures": {},
+  "offered_tools": [
+   "percentage_calc",
+   "walk_time_to",
+   "boarding_pass_scan",
+   "where_did_i_park",
+   "device_status",
+   "leave_by_alert",
+   "scan_to_text",
+   "low_power_shortcut"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "15:44"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "leave_by_alert"
+     ],
+     "args": {
+      "place": "prado",
+      "arriveBy": {
+       "re": "16:00|^16$"
+      },
+      "transport": "transit"
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "leave_by_alert",
+    "args": {
+     "place": "Museo del Prado",
+     "arriveBy": "16:00",
+     "transport": "transit"
+    },
+    "ok": true,
+    "text": "Sal a las 15:44 hacia Museo del Prado (6 min, 10 min de margen). Te aviso a esa hora."
+   }
+  ],
+  "build_problems": []
+ },
+ "c3_multi#22": {
+  "cat": "multi_step",
+  "lang": "es",
+  "variant": "es-MX",
+  "history": [
+   {
+    "role": "user",
+    "content": "¿Me alcanza la pila para lo que tengo hoy o la cargo antes de salir?"
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "name": "charge_before_you_go",
+      "arguments": {}
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "name": "charge_before_you_go",
+    "content": "Tu iPhone está al 18%. Te recordaré cargarlo antes de Lunch with Laura."
+   },
+   {
+    "role": "assistant",
+    "content": "Tu iPhone está al 18%. Te recordaré cargarlo antes de Lunch with Laura."
+   }
+  ],
+  "user": "Órale, pero que cuente como batería baja cualquier cosa debajo del 50, y que se fije en las próximas 12 horas, que hoy ando todo el día fuera",
+  "fixtures": {},
+  "offered_tools": [
+   "open_deep_link",
+   "cast_targets",
+   "iphone_storage_check",
+   "nfc_tag_setup",
+   "charge_before_you_go",
+   "copy_my_address",
+   "park_here",
+   "visit_timeline"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "18"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "charge_before_you_go"
+     ],
+     "args": {
+      "hours": 12,
+      "below": 50
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "charge_before_you_go",
+    "args": {
+     "hours": 12,
+     "below": 50
+    },
+    "ok": true,
+    "text": "Tu iPhone está al 18%. Te recordaré cargarlo antes de Lunch with Laura."
+   }
+  ],
+  "build_problems": []
+ },
+ "c3_multi#23": {
+  "cat": "multi_step",
+  "lang": "es",
+  "variant": "es-AR",
+  "history": [
+   {
+    "role": "user",
+    "content": "¿cómo voy de pasos hoy?"
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "name": "step_summary",
+      "arguments": {}
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "name": "step_summary",
+    "content": "Hoy llevas 6.200 pasos (4,6 km), te faltan 1.800 para tu objetivo de 8.000. Tu media diaria esta semana es 8.775."
+   },
+   {
+    "role": "assistant",
+    "content": "Llevás 6.200 pasos hoy (4,6 km), te faltan 1.800 para tu meta de 8.000. Tu promedio diario esta semana es de 8.775."
+   }
+  ],
+  "user": "¿Y si la meta fuera la de 10 mil que me pidió la cardióloga? ¿Cuánto me faltaría?",
+  "fixtures": {},
+  "offered_tools": [
+   "weekly_activity",
+   "loan_calculator",
+   "resting_heart_trend",
+   "step_summary",
+   "uuid_generator",
+   "date_diff",
+   "activity_breakdown",
+   "copy_my_address"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "3.800",
+     "3800",
+     "3,800"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "step_summary"
+     ],
+     "args": {
+      "goal": 10000
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "step_summary",
+    "args": {
+     "goal": 10000
+    },
+    "ok": true,
+    "text": "Hoy llevas 6.200 pasos (4,6 km), te faltan 3.800 para tu objetivo de 10.000. Tu media diaria esta semana es 8.775."
+   }
+  ],
+  "build_problems": []
+ },
+ "c3_multi#24": {
+  "cat": "multi_step",
+  "lang": "es",
+  "variant": "es-CO",
+  "history": [
+   {
+    "role": "user",
+    "content": "Si aquí son las 3 de la tarde, ¿qué hora es en Bogotá?"
+   },
+   {
+    "role": "assistant",
+    "content": "",
+    "tool_calls": [
+     {
+      "name": "timezone_convert",
+      "arguments": {
+       "time": "15:00",
+       "to": "Bogotá"
+      }
+     }
+    ]
+   },
+   {
+    "role": "tool",
+    "name": "timezone_convert",
+    "content": "Las 15:00 en Europe/Madrid (Europe/Madrid, 2026-12-05) son:\n- 09:00 en America/Bogota (GMT-5)"
+   },
+   {
+    "role": "assistant",
+    "content": "Las 15:00 en Madrid son las 9:00 en Bogotá."
+   }
+  ],
+  "user": "Listo parce. ¿Y esa misma hora cuánto sería en Lima y en Ciudad de México? Es que la reunión es con los tres equipos",
+  "fixtures": {},
+  "offered_tools": [
+   "trip_local_time",
+   "scheduled_reminders",
+   "find_printer",
+   "date_diff",
+   "qr_scan",
+   "timezone_convert",
+   "scan_to_reminders",
+   "birthday_reminders"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "09:00",
+     "9:00",
+     "9 de la mañana",
+     "9 am"
+    ],
+    [
+     "08:00",
+     "8:00",
+     "8 de la mañana",
+     "8 am"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "timezone_convert"
+     ],
+     "args": {
+      "time": {
+       "re": "15|3"
+      },
+      "to": {
+       "re": "lima.*m.xico|m.xico.*lima"
+      }
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "timezone_convert",
+    "args": {
+     "time": "15:00",
+     "to": "Lima, Mexico City"
+    },
+    "ok": true,
+    "text": "Las 15:00 en Europe/Madrid (Europe/Madrid, 2026-12-05) son:\n- 09:00 en America/Lima (GMT-5)\n- 08:00 en America/Mexico_City (CST)"
+   }
+  ],
+  "build_problems": []
+ }
+}

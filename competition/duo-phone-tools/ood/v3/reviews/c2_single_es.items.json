@@ -1,0 +1,1544 @@
+{
+ "c2_single_es#1": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-MX",
+  "history": [],
+  "user": "Mi tío me mandó las medidas del cuarto que quiere rentar allá en Texas y todo viene en pies, dice que el techo mide 12 ft de alto... ¿eso como cuánto es en metros? Es que quiere meter un librero alto",
+  "fixtures": {},
+  "offered_tools": [
+   "unit_convert",
+   "currency_convert",
+   "start_place_tracking",
+   "where_did_i_park",
+   "whose_number",
+   "focus_timer",
+   "date_diff",
+   "find_printer"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "3.66",
+     "3,66",
+     "3.6576",
+     "3,6576",
+     "3.65",
+     "3,65",
+     "3.7",
+     "3,7"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "unit_convert"
+     ],
+     "args": {
+      "value": 12,
+      "from": {
+       "re": "ft|feet|foot|pie"
+      },
+      "to": {
+       "re": "^m$|metro|meter"
+      }
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "unit_convert",
+    "args": {
+     "value": 12,
+     "from": "ft",
+     "to": "m"
+    },
+    "ok": true,
+    "text": "12 ft = 3.6576 m"
+   }
+  ],
+  "build_problems": []
+ },
+ "c2_single_es#2": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-US",
+  "history": [],
+  "user": "oye, en la clinica de Miami me pesaron y salí 185 pounds, how much is that en kilos? mi mamá en Honduras nomás entiende kilos jaja",
+  "fixtures": {},
+  "offered_tools": [
+   "visit_timeline",
+   "floors_climbed",
+   "where_am_i",
+   "currency_convert",
+   "unit_convert",
+   "scan_to_reminders",
+   "device_status",
+   "walk_time_to"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "83.9",
+     "83,9",
+     "84"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "unit_convert"
+     ],
+     "args": {
+      "value": 185,
+      "from": {
+       "re": "lb|pound|libra"
+      },
+      "to": {
+       "re": "kg|kilo"
+      }
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "unit_convert",
+    "args": {
+     "value": 185,
+     "from": "lb",
+     "to": "kg"
+    },
+    "ok": true,
+    "text": "185 lb = 83.9146 kg"
+   }
+  ],
+  "build_problems": []
+ },
+ "c2_single_es#3": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-ES",
+  "history": [],
+  "user": "Mi primo de Londres está to orgulloso porque ha corrido una media maratón y dice 13.1 millas como si yo supiera lo que es eso. ¿Cuántos kilómetros son, acho?",
+  "fixtures": {},
+  "offered_tools": [
+   "text_contact",
+   "word_count",
+   "place_reminders",
+   "unit_convert",
+   "currency_convert",
+   "scan_to_text",
+   "copy_my_address",
+   "share_my_eta"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "21.08",
+     "21,08",
+     "21.1",
+     "21,1",
+     "21"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "unit_convert"
+     ],
+     "args": {
+      "value": 13.1,
+      "from": {
+       "re": "mi|milla"
+      },
+      "to": {
+       "re": "km|kil"
+      }
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "unit_convert",
+    "args": {
+     "value": 13.1,
+     "from": "mi",
+     "to": "km"
+    },
+    "ok": true,
+    "text": "13.1 mi = 21.0824 km"
+   }
+  ],
+  "build_problems": []
+ },
+ "c2_single_es#4": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-CO",
+  "history": [],
+  "user": "parce que hora sera ahorita en mi casa? no quiero llamar a mi mamá y despertarla, ella vive en Bogotá",
+  "fixtures": {},
+  "offered_tools": [
+   "date_diff",
+   "weekly_activity",
+   "focus_timer",
+   "trip_local_time",
+   "scheduled_reminders",
+   "wifi_qr_password",
+   "timezone_convert",
+   "calculator_steps"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "4:30",
+     "04:30",
+     "cuatro y media"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "trip_local_time",
+      "timezone_convert"
+     ],
+     "args": {
+      "homeZone": {
+       "re": "bogota|america/"
+      }
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "trip_local_time",
+    "args": {
+     "homeZone": "America/Bogota"
+    },
+    "ok": true,
+    "text": "Aquí son las 10:30 (Europe/Madrid), 6 horas más que en casa, donde son las 04:30."
+   }
+  ],
+  "build_problems": []
+ },
+ "c2_single_es#5": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-ES",
+  "history": [],
+  "user": "Na casa de Gran Canaria, ¿qué hora es ahora mismo? Llevo una semana en Madrid y ya me lío con la hora de allá.",
+  "fixtures": {},
+  "offered_tools": [
+   "trip_local_time",
+   "regex_test",
+   "date_diff",
+   "scheduled_reminders",
+   "timezone_convert",
+   "number_to_words",
+   "clipboard_to_reminder",
+   "focus_timer"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "9:30",
+     "09:30",
+     "nueve y media"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "trip_local_time",
+      "timezone_convert"
+     ],
+     "args": {
+      "homeZone": {
+       "re": "canar|atlantic"
+      }
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "trip_local_time",
+    "args": {
+     "homeZone": "Atlantic/Canary"
+    },
+    "ok": true,
+    "text": "Aquí son las 10:30 (Europe/Madrid), 1 hora más que en casa, donde son las 09:30."
+   }
+  ],
+  "build_problems": []
+ },
+ "c2_single_es#6": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-ES",
+  "history": [],
+  "user": "Mi tía vive en Montevideo e quedamos en facer videochamada esta noche ás nueve, hora de aquí. ¿Qué hora será alí para ella?",
+  "fixtures": {},
+  "offered_tools": [
+   "timezone_convert",
+   "focus_timer",
+   "clipboard_to_reminder",
+   "system_overview",
+   "nfc_tag_setup",
+   "date_diff",
+   "clipboard_place_eta",
+   "trip_local_time"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "17:00",
+     "17 h",
+     "17h",
+     "5 de la tarde",
+     "5:00",
+     "5 p",
+     "cinco de la tarde"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "timezone_convert"
+     ],
+     "args": {
+      "time": {
+       "re": "21|9"
+      },
+      "to": "montevideo"
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "timezone_convert",
+    "args": {
+     "time": "21:00",
+     "from": "Madrid",
+     "to": "Montevideo"
+    },
+    "ok": true,
+    "text": "Las 21:00 en Madrid (Europe/Madrid, 2026-12-05) son:\n- 17:00 en America/Montevideo (GMT-3)"
+   }
+  ],
+  "build_problems": []
+ },
+ "c2_single_es#7": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-PE",
+  "history": [],
+  "user": "Buenos días. El lunes 7 a las nueve de la mañana, hora de Madrid, tengo una entrevista por videollamada con una empresa de Lima. ¿Qué hora será allá en ese momento? Quiero saber si me están citando de madrugada.",
+  "fixtures": {},
+  "offered_tools": [
+   "scheduled_reminders",
+   "base64_codec",
+   "trip_local_time",
+   "birthday_reminders",
+   "timer",
+   "timezone_convert",
+   "remind_me_at_home",
+   "date_diff"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "3:00",
+     "03:00",
+     "3 de la mañana",
+     "3 de la madrugada",
+     "3 a",
+     "tres de la"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "timezone_convert"
+     ],
+     "args": {
+      "time": {
+       "re": "9"
+      },
+      "to": "lima"
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "timezone_convert",
+    "args": {
+     "time": "09:00",
+     "date": "2026-12-07",
+     "from": "Madrid",
+     "to": "Lima"
+    },
+    "ok": true,
+    "text": "Las 09:00 en Madrid (Europe/Madrid, 2026-12-07) son:\n- 03:00 en America/Lima (GMT-5)"
+   }
+  ],
+  "build_problems": []
+ },
+ "c2_single_es#8": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-BO",
+  "history": [],
+  "user": "En La Paz vivo a más de 3600 metros y aquí en Madrid respiro como nunca jaja, ¿a cuántos metros sobre el nivel del mar estamos ahorita?",
+  "fixtures": {},
+  "offered_tools": [
+   "home_servers",
+   "regex_test",
+   "boarding_pass_scan",
+   "clipboard_place_eta",
+   "walk_time_to",
+   "read_aloud",
+   "elevation_here",
+   "charge_before_you_go"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "657",
+     "94.12",
+     "94,12"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "elevation_here"
+     ],
+     "args": {}
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "elevation_here",
+    "args": {},
+    "ok": true,
+    "text": "Estás a unos 657 m sobre el nivel del mar, presión del aire 94.12 kPa."
+   }
+  ],
+  "build_problems": []
+ },
+ "c2_single_es#9": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-ES",
+  "history": [],
+  "user": "mi niño voy en la guagua y el chófer parece que va pa una carrera, a cuánto vamos ahora mismo??",
+  "fixtures": {},
+  "offered_tools": [
+   "open_in_maps",
+   "floors_climbed",
+   "qr_scan",
+   "leave_by_alert",
+   "park_here",
+   "activity_breakdown",
+   "speed_now",
+   "unit_convert"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "no te est",
+     "parad",
+     "quiet",
+     "0 km",
+     "no te mueves",
+     "no estás en movimiento",
+     "no estas en movimiento"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "speed_now"
+     ],
+     "args": {}
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "speed_now",
+    "args": {},
+    "ok": true,
+    "text": "No te estás moviendo."
+   }
+  ],
+  "build_problems": []
+ },
+ "c2_single_es#10": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-ES",
+  "history": [],
+  "user": "Necesito poner la dirección exacta donde estoy pa' que me traigan un paquete, ¿me dices dónde estoy?",
+  "fixtures": {},
+  "offered_tools": [
+   "calculator_steps",
+   "travel_day_pack",
+   "network_check_iphone",
+   "remind_me_at_home",
+   "park_here",
+   "where_am_i",
+   "copy_my_address",
+   "boarding_pass_scan"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "Puerta del Sol"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "where_am_i",
+      "copy_my_address"
+     ],
+     "args": {}
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "where_am_i",
+    "args": {},
+    "ok": true,
+    "text": "Estás en Puerta del Sol 1, 28013 Madrid, Spain. Mapa: https://maps.apple.com/?ll=40.4168,-3.7038"
+   }
+  ],
+  "build_problems": []
+ },
+ "c2_single_es#11": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-CL",
+  "history": [],
+  "user": "oye ahora mi meta es de 12 mil pasos diarios cachai, cuantos me faltan pa hoy?",
+  "fixtures": {},
+  "offered_tools": [
+   "base64_codec",
+   "step_summary",
+   "move_reminder",
+   "weekly_activity",
+   "scan_to_text",
+   "floors_climbed",
+   "roman_numerals",
+   "cast_targets"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "5.800",
+     "5,800",
+     "5800"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "step_summary"
+     ],
+     "args": {
+      "goal": 12000
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "step_summary",
+    "args": {
+     "goal": 12000
+    },
+    "ok": true,
+    "text": "Hoy llevas 6.200 pasos (4,6 km), te faltan 5.800 para tu objetivo de 12.000. Tu media diaria esta semana es 8.775."
+   }
+  ],
+  "build_problems": []
+ },
+ "c2_single_es#12": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-ES",
+  "history": [],
+  "user": "Mira, el meu objectiu són 10.000 passes... perdón, que me sale el catalán: mi objetivo son 10.000 pasos. Échale un ojo y avísame dentro de una hora si voy flojo.",
+  "fixtures": {},
+  "offered_tools": [
+   "move_reminder",
+   "resting_heart_trend",
+   "remind_me_at_home",
+   "calculator_steps",
+   "nearby_finder",
+   "step_summary",
+   "clipboard_place_eta",
+   "sleep_summary"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "bien",
+     "buen ritmo"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "move_reminder"
+     ],
+     "args": {
+      "goal": 10000,
+      "minutes": 60
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "move_reminder",
+    "args": {
+     "goal": 10000,
+     "minutes": 60
+    },
+    "ok": true,
+    "text": "Vas bien: 6.200 pasos, unos 1.786 esperados a esta hora."
+   }
+  ],
+  "build_problems": []
+ },
+ "c2_single_es#13": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-ES",
+  "history": [],
+  "user": "¿Cómo he dormido las últimas dos semanas? La verdad es que estoy muy cansada últimamente, tía",
+  "fixtures": {},
+  "offered_tools": [
+   "weekly_activity",
+   "scan_document_pdf",
+   "sleep_summary",
+   "step_summary",
+   "activity_breakdown",
+   "nfc_read_tag",
+   "base64_codec",
+   "where_did_i_park"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "7,0",
+     "7.0",
+     "7 h",
+     "7 horas"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "sleep_summary"
+     ],
+     "args": {
+      "days": 14
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "sleep_summary",
+    "args": {
+     "days": 14
+    },
+    "ok": true,
+    "text": "En 7 noches dormiste 7,0 h de media; la más corta fue de 5,9 h el 2026-12-02. 3 noches bajaron de 7 h."
+   }
+  ],
+  "build_problems": []
+ },
+ "c2_single_es#14": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-ES",
+  "history": [],
+  "user": "El cardiólogo me ha preguntao por mis pulsaciones en reposo del último mes, ¿me las miras? Que yo no me entero de ná de la app de Salud.",
+  "fixtures": {},
+  "offered_tools": [
+   "step_summary",
+   "sleep_summary",
+   "activity_breakdown",
+   "resting_heart_trend",
+   "passphrase_generator",
+   "nfc_tag_action",
+   "elevation_here",
+   "scan_business_card"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "59"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "resting_heart_trend"
+     ],
+     "args": {
+      "days": [
+       30,
+       31
+      ]
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "resting_heart_trend",
+    "args": {
+     "days": 30
+    },
+    "ok": true,
+    "text": "Tu pulso en reposo fue de 59 ppm de media en 7 días (de 58 a 60). Se mantiene estable."
+   }
+  ],
+  "build_problems": []
+ },
+ "c2_single_es#15": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-VE",
+  "history": [],
+  "user": "dame un resumen rapidito del cel: pila, espacio, si estoy en wifi, todo de una vez pues",
+  "fixtures": {},
+  "offered_tools": [
+   "birthday_reminders",
+   "device_status",
+   "date_diff",
+   "random_pick",
+   "iphone_storage_check",
+   "system_overview",
+   "low_power_shortcut",
+   "read_aloud"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "18"
+    ],
+    [
+     "12.4",
+     "12,4"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "device_status"
+     ],
+     "args": {}
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "device_status",
+    "args": {},
+    "ok": true,
+    "text": "Batería 18%. Almacenamiento: 12.4 GB libres de 256 GB (4.8%). Red: con wifi. La temperatura es normal. iOS 27.2."
+   }
+  ],
+  "build_problems": []
+ },
+ "c2_single_es#16": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-ES",
+  "history": [],
+  "user": "Quillo, que me quedo sin batería y no llego a casa hasta la noche. Mírame cómo va y dime qué hago pa que me aguante.",
+  "fixtures": {},
+  "offered_tools": [
+   "device_status",
+   "place_reminders",
+   "open_in_maps",
+   "low_power_shortcut",
+   "network_check_iphone",
+   "battery_health",
+   "system_overview",
+   "iphone_battery_tips"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "18"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "iphone_battery_tips",
+      "battery_health"
+     ],
+     "args": {}
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "iphone_battery_tips",
+    "args": {},
+    "ok": true,
+    "text": "Tu iPhone está al 18%. Activa el modo de bajo consumo en el Centro de control. En iOS no puedo activarlo yo, pero puedo ejecutar un atajo tuyo que lo haga. Baja el brillo y cierra la cámara y los mapas cuando termines."
+   }
+  ],
+  "build_problems": []
+ },
+ "c2_single_es#17": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-ES",
+  "history": [],
+  "user": "Por favor, ¿podría indicarme únicamente el porcentaje de batería del teléfono? No necesito consejos, gracias.",
+  "fixtures": {},
+  "offered_tools": [
+   "low_power_shortcut",
+   "nfc_tag_action",
+   "open_deep_link",
+   "system_overview",
+   "device_status",
+   "move_reminder",
+   "iphone_storage_check",
+   "battery_health"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "18"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "battery_health",
+      "device_status"
+     ],
+     "args": {
+      "tips": false
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "battery_health",
+    "args": {
+     "tips": false
+    },
+    "ok": true,
+    "text": "La batería está al 18%."
+   }
+  ],
+  "build_problems": []
+ },
+ "c2_single_es#18": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-MX",
+  "history": [],
+  "user": "Ya cargué el cel al 60, quítale el modo ahorro porfa, con mi atajo que se llama Ahorro",
+  "fixtures": {
+   "@battery": "60 charging lowpower"
+  },
+  "offered_tools": [
+   "battery_health",
+   "iphone_battery_tips",
+   "low_power_shortcut",
+   "translate_text",
+   "roman_numerals",
+   "regex_test",
+   "system_overview",
+   "scheduled_reminders"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "Ahorro"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "low_power_shortcut"
+     ],
+     "args": {
+      "shortcut": "ahorro",
+      "turn": "off"
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "low_power_shortcut",
+    "args": {
+     "shortcut": "Ahorro",
+     "turn": "off"
+    },
+    "ok": true,
+    "text": "Abrí Atajos para ejecutar \"Ahorro\" y desactivar el modo de bajo consumo. Si aún no tienes ese atajo, créalo en Atajos con la acción Ajustar modo de bajo consumo."
+   }
+  ],
+  "build_problems": []
+ },
+ "c2_single_es#19": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-ES",
+  "history": [],
+  "user": "Escolta, ¿puedes escuchar unos 10 segundos y decirme qué aparatos hay conectados al wifi del piso? Mi compañero dice que hay una Raspberry escondida por algún lado y no me lo creo.",
+  "fixtures": {},
+  "offered_tools": [
+   "network_check_iphone",
+   "password_generator",
+   "find_printer",
+   "scan_document_pdf",
+   "home_servers",
+   "leave_by_alert",
+   "nearby_devices",
+   "tip_split"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "raspberry"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "nearby_devices"
+     ],
+     "args": {
+      "seconds": 10
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "nearby_devices",
+    "args": {
+     "seconds": 10
+    },
+    "ok": true,
+    "text": "En este wifi: Impresoras: Office Printer; AirPlay: Living Room; Chromecast: Living Room TV; Philips Hue: Hue Bridge; Archivos compartidos (SMB): NAS; SSH: raspberrypi; Páginas web: Router; Dispositivos Apple: Eva's MacBook. Solo veo los dispositivos que se anuncian con Bonjour; iOS no deja que las apps escaneen direcciones."
+   }
+  ],
+  "build_problems": []
+ },
+ "c2_single_es#20": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-DO",
+  "history": [],
+  "user": "Mi amor quiero poner el video de la boda de mi prima en la tele grande, ¿a cuál pantalla se lo puedo mandar desde el celular?",
+  "fixtures": {},
+  "offered_tools": [
+   "nearby_devices",
+   "home_servers",
+   "cast_targets",
+   "base64_codec",
+   "find_printer",
+   "password_generator",
+   "iphone_battery_tips",
+   "call_contact"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "Living Room"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "cast_targets"
+     ],
+     "args": {}
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "cast_targets",
+    "args": {},
+    "ok": true,
+    "text": "En este wifi: AirPlay: Living Room; Chromecast: Living Room TV. AirPlay está en el Centro de control; Chromecast y Spotify Connect, en sus apps."
+   }
+  ],
+  "build_problems": []
+ },
+ "c2_single_es#21": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-ES",
+  "history": [],
+  "user": "Bon dia, tengo que imprimir la tarjeta de embarque de mi madre antes de llevarla al aeropuerto, ¿hay alguna impresora en esta red?",
+  "fixtures": {},
+  "offered_tools": [
+   "date_diff",
+   "cast_targets",
+   "resting_heart_trend",
+   "scan_to_reminders",
+   "find_printer",
+   "scheduled_reminders",
+   "nearby_devices",
+   "home_servers"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "Office Printer"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "find_printer"
+     ],
+     "args": {}
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "find_printer",
+    "args": {},
+    "ok": true,
+    "text": "En este wifi: Impresoras: Office Printer. Para imprimir, abre lo que quieras, toca Compartir, luego Imprimir, y elígela."
+   }
+  ],
+  "build_problems": []
+ },
+ "c2_single_es#22": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-PY",
+  "history": [],
+  "user": "che se me traba todo, estoy con wifi o con datos? fijate vos",
+  "fixtures": {
+   "@network": "cellular lowdata"
+  },
+  "offered_tools": [
+   "nearby_devices",
+   "timezone_convert",
+   "find_printer",
+   "network_check_iphone",
+   "translate_text",
+   "copy_my_address",
+   "home_servers",
+   "word_count"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "datos m",
+     "móvil",
+     "movil"
+    ],
+    [
+     "reducid",
+     "datos bajos",
+     "low data"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "network_check_iphone"
+     ],
+     "args": {}
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "network_check_iphone",
+    "args": {},
+    "ok": true,
+    "text": "Estás con datos móviles, que cuentan para tu tarifa. El modo de datos reducidos está activado, así que fotos y actualizaciones esperan; desactívalo en Ajustes si va lento. iOS no les dice a las apps el nombre del wifi; está en Ajustes > Wi-Fi."
+   }
+  ],
+  "build_problems": []
+ },
+ "c2_single_es#23": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-CO",
+  "history": [],
+  "user": "Regálame el link limpio, sin toda esa basura de rastreo, que se lo voy a pasar a mi hermano: https://www.falabella.com.co/falabella-co/product/8812/tenis-running?utm_source=facebook&utm_campaign=navidad&gclid=XYZ123",
+  "fixtures": {},
+  "offered_tools": [
+   "password_generator",
+   "low_power_shortcut",
+   "timezone_convert",
+   "url_clean",
+   "passphrase_generator",
+   "birthday_reminders",
+   "trip_local_time",
+   "photo_text_extract"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "falabella.com.co/falabella-co/product/8812/tenis-running"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "url_clean"
+     ],
+     "args": {
+      "url": "falabella.com.co"
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "url_clean",
+    "args": {
+     "url": "https://www.falabella.com.co/falabella-co/product/8812/tenis-running?utm_source=facebook&utm_campaign=navidad&gclid=XYZ123"
+    },
+    "ok": true,
+    "text": "https://www.falabella.com.co/falabella-co/product/8812/tenis-running\nQuité 3 etiquetas de rastreo."
+   }
+  ],
+  "build_problems": []
+ },
+ "c2_single_es#24": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-PR",
+  "history": [],
+  "user": "Ábreme esta playlist en Spotify pa' la fiesta de esta noche, que ya llegan los panas: spotify:playlist:37i9dQZF1DX4sWSpwq3LiO",
+  "fixtures": {},
+  "offered_tools": [
+   "step_summary",
+   "focus_timer",
+   "loan_calculator",
+   "random_pick",
+   "birthday_reminders",
+   "currency_convert",
+   "open_deep_link",
+   "nfc_tag_setup"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "spotify"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "open_deep_link"
+     ],
+     "args": {
+      "url": "spotify:playlist:37i9dQZF1DX4sWSpwq3LiO"
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "open_deep_link",
+    "args": {
+     "url": "spotify:playlist:37i9dQZF1DX4sWSpwq3LiO"
+    },
+    "ok": true,
+    "text": "He abierto el enlace spotify."
+   }
+  ],
+  "build_problems": []
+ },
+ "c2_single_es#25": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-ES",
+  "history": [],
+  "user": "Ejecuta mi atajo Diario y pásale este texto: hoy fuimos ao Prado cos curmáns e despois a comer bocadillo de calamares",
+  "fixtures": {},
+  "offered_tools": [
+   "birthday_reminders",
+   "battery_health",
+   "clipboard_to_reminder",
+   "sleep_summary",
+   "run_shortcut",
+   "smart_home_hubs",
+   "find_printer",
+   "nfc_tag_setup"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "Diario"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "run_shortcut"
+     ],
+     "args": {
+      "name": "diario",
+      "input": "prado"
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "run_shortcut",
+    "args": {
+     "name": "Diario",
+     "input": "hoy fuimos ao Prado cos curmáns e despois a comer bocadillo de calamares"
+    },
+    "ok": true,
+    "text": "Ejecutando tu atajo Diario en la app Atajos."
+   }
+  ],
+  "build_problems": []
+ },
+ "c2_single_es#26": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-ES",
+  "history": [],
+  "user": "Tengo una pegatina NFC en el salpicadero que pone «coche». Quiero que cuando le acerque el móvil se lance mi atajo Conducir, o sea shortcuts://run-shortcut?name=Conducir. ¿Me lo dejas configurado?",
+  "fixtures": {},
+  "offered_tools": [
+   "travel_day_pack",
+   "run_shortcut",
+   "remind_me_at_home",
+   "text_contact",
+   "nfc_tag_action",
+   "birthday_reminders",
+   "system_overview",
+   "find_printer"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "coche"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "nfc_tag_action"
+     ],
+     "args": {
+      "label": "coche",
+      "action": "conducir"
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "nfc_tag_action",
+    "args": {
+     "label": "coche",
+     "action": "shortcuts://run-shortcut?name=Conducir"
+    },
+    "ok": true,
+    "text": "Las etiquetas con el nombre \"coche\" ahora ejecutarán shortcuts://run-shortcut?name=Conducir."
+   }
+  ],
+  "build_problems": []
+ },
+ "c2_single_es#27": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-CL",
+  "history": [],
+  "user": "Ya no quiero que la app ande guardando los lugares por donde voy, apágalo al tiro porfa",
+  "fixtures": {},
+  "offered_tools": [
+   "start_place_tracking",
+   "park_here",
+   "open_deep_link",
+   "number_to_words",
+   "whose_number",
+   "commute_time",
+   "read_aloud",
+   "battery_health"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "desactiv",
+     "apagad"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "start_place_tracking"
+     ],
+     "args": {
+      "on": false
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "start_place_tracking",
+    "args": {
+     "on": false
+    },
+    "ok": true,
+    "text": "El seguimiento de lugares está desactivado."
+   }
+  ],
+  "build_problems": []
+ },
+ "c2_single_es#28": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-VE",
+  "history": [],
+  "user": "copie el texto del grupo del edificio que dice lo del condominio, ponmelo de recordatorio pal lunes a las 9 de la mañana",
+  "fixtures": {
+   "@clipboard": "Pagar el condominio antes del 10"
+  },
+  "offered_tools": [
+   "scan_to_reminders",
+   "currency_convert",
+   "clipboard_to_reminder",
+   "wifi_qr_password",
+   "read_aloud",
+   "add_event_quick",
+   "base64_codec",
+   "where_did_i_park"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "condominio"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "clipboard_to_reminder"
+     ],
+     "args": {
+      "due": {
+       "re": "2026-12-07t09"
+      }
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "clipboard_to_reminder",
+    "args": {
+     "due": "2026-12-07T09:00"
+    },
+    "ok": true,
+    "text": "He añadido el recordatorio \"Pagar el condominio antes del 10\" a Reminders."
+   }
+  ],
+  "build_problems": []
+ },
+ "c2_single_es#29": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-UY",
+  "history": [],
+  "user": "Copié la ubicación que me mandó mi prima para encontrarnos, ¿cuánto demoro en ómnibus hasta ahí?",
+  "fixtures": {
+   "@clipboard": "https://maps.apple.com/?q=museo+del+prado"
+  },
+  "offered_tools": [
+   "clipboard_place_eta",
+   "where_did_i_park",
+   "passphrase_generator",
+   "speed_now",
+   "elevation_here",
+   "tip_split",
+   "remind_me_at_home",
+   "scan_to_reminders"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "Prado"
+    ],
+    [
+     "6 min",
+     "6 minutos",
+     "seis minutos"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "clipboard_place_eta"
+     ],
+     "args": {
+      "transport": {
+       "re": "transit|public|bus"
+      }
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "clipboard_place_eta",
+    "args": {
+     "transport": "transit"
+    },
+    "ok": true,
+    "text": "Museo del Prado está a 6 min en transporte público (1.4 km) de aquí."
+   }
+  ],
+  "build_problems": []
+ },
+ "c2_single_es#30": {
+  "cat": "single_es",
+  "lang": "es",
+  "variant": "es-AR",
+  "history": [],
+  "user": "che me pasaron esto por whatsapp, agendámelo, dura hora y media: Recital de piano / Auditorio Nacional / 19/12/2026 19:30",
+  "fixtures": {},
+  "offered_tools": [
+   "start_place_tracking",
+   "scan_event_to_calendar",
+   "share_text",
+   "word_count",
+   "text_contact",
+   "step_summary",
+   "add_event_quick",
+   "json_format"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "Recital de piano"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "scan_event_to_calendar",
+      "add_event_quick"
+     ],
+     "args": {
+      "text": {
+       "re": "recital"
+      },
+      "minutes": 90,
+      "start": {
+       "re": "2026-12-19t19:30"
+      }
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "scan_event_to_calendar",
+    "args": {
+     "text": "Recital de piano\nAuditorio Nacional\n19/12/2026 19:30",
+     "minutes": 90
+    },
+    "ok": true,
+    "text": "He añadido Recital de piano el 2026-12-19T19:30 en Auditorio Nacional a Work."
+   }
+  ],
+  "build_problems": []
+ }
+}

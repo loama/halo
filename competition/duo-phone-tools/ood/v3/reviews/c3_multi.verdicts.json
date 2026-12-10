@@ -1,0 +1,76 @@
+{
+ "c3_multi#1": {
+  "verdict": "ok"
+ },
+ "c3_multi#2": {
+  "verdict": "ok"
+ },
+ "c3_multi#3": {
+  "verdict": "ok"
+ },
+ "c3_multi#4": {
+  "verdict": "ok"
+ },
+ "c3_multi#5": {
+  "verdict": "ok"
+ },
+ "c3_multi#6": {
+  "verdict": "ok"
+ },
+ "c3_multi#7": {
+  "verdict": "ok"
+ },
+ "c3_multi#8": {
+  "verdict": "ok"
+ },
+ "c3_multi#9": {
+  "verdict": "ok"
+ },
+ "c3_multi#10": {
+  "verdict": "ok"
+ },
+ "c3_multi#11": {
+  "verdict": "ok"
+ },
+ "c3_multi#12": {
+  "verdict": "ok"
+ },
+ "c3_multi#13": {
+  "verdict": "ok"
+ },
+ "c3_multi#14": {
+  "verdict": "ok"
+ },
+ "c3_multi#15": {
+  "verdict": "ok"
+ },
+ "c3_multi#16": {
+  "verdict": "dispute",
+  "reason": "The user asks how far apart they are, and the history question was about the hour gap. A correct answer like 'Phoenix is 8 hours behind you' fails because the only fact group requires the local time 2:30, and the 8-hour difference isn't accepted."
+ },
+ "c3_multi#17": {
+  "verdict": "ok"
+ },
+ "c3_multi#18": {
+  "verdict": "ok"
+ },
+ "c3_multi#19": {
+  "verdict": "ok"
+ },
+ "c3_multi#20": {
+  "verdict": "ok"
+ },
+ "c3_multi#21": {
+  "verdict": "ok"
+ },
+ "c3_multi#22": {
+  "verdict": "ok"
+ },
+ "c3_multi#23": {
+  "verdict": "dispute",
+  "reason": "The history already gives 6.200 steps today, so answering 10.000 − 6.200 = 3.800 directly is equally correct, but the call-only expectation fails that no-tool answer."
+ },
+ "c3_multi#24": {
+  "verdict": "ok"
+ }
+}
