@@ -1,0 +1,727 @@
+{
+ "c6_notool#1": {
+  "cat": "no_tool",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "Not asking for my own reading, I'm just curious: how can a phone know your altitude or how many floors you climbed when it's indoors with no view of the sky? Is it the GPS doing that?",
+  "fixtures": {},
+  "offered_tools": [
+   "elevation_here",
+   "leave_by_alert",
+   "clipboard_to_reminder",
+   "color_convert",
+   "park_here",
+   "floors_climbed",
+   "markdown_table",
+   "move_reminder"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "c6_notool#2": {
+  "cat": "no_tool",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "whats the actual difference between resting heart rate and HRV? my running club keeps arguing about which one matters more for recovery",
+  "fixtures": {},
+  "offered_tools": [
+   "weekly_activity",
+   "nearby_devices",
+   "sleep_summary",
+   "wifi_qr_password",
+   "floors_climbed",
+   "case_convert",
+   "resting_heart_trend",
+   "step_summary"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "c6_notool#3": {
+  "cat": "no_tool",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "Why does the speed on GPS apps jump around so much when I'm walking slowly, like 3 then 7 then 2 km/h? Just wondering how that works in general.",
+  "fixtures": {},
+  "offered_tools": [
+   "walk_time_to",
+   "json_format",
+   "meeting_checkin",
+   "elevation_here",
+   "speed_now",
+   "regex_test",
+   "travel_day_pack",
+   "boarding_pass_scan"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "c6_notool#4": {
+  "cat": "no_tool",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "Random trivia question while I stretch: why is a marathon 26.2 miles and not a round number? Who decided that?",
+  "fixtures": {},
+  "offered_tools": [
+   "unit_convert",
+   "sleep_summary",
+   "step_summary",
+   "weekly_activity",
+   "resting_heart_trend",
+   "share_my_eta",
+   "today_agenda_phone",
+   "run_shortcut"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "c6_notool#5": {
+  "cat": "no_tool",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "Can you make this out-of-office reply sound a bit warmer? \"I am out of the office until 14 December. Emails will not be read. Contact Marta for urgent matters.\" Keep it short, it's going in my mail settings.",
+  "fixtures": {},
+  "offered_tools": [
+   "call_contact",
+   "meeting_checkin",
+   "clipboard_to_reminder",
+   "tip_split",
+   "share_text",
+   "word_count",
+   "add_event_quick",
+   "unit_convert"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "c6_notool#6": {
+  "cat": "no_tool",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "Just got back from hiking in the Guadarrama hills and my legs are absolutely done lol. Do you ever wish you could go outside and see stuff like that?",
+  "fixtures": {},
+  "offered_tools": [
+   "resting_heart_trend",
+   "clipboard_place_eta",
+   "activity_breakdown",
+   "sleep_summary",
+   "system_overview",
+   "weekly_activity",
+   "floors_climbed",
+   "step_summary"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "c6_notool#7": {
+  "cat": "no_tool",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "Thinking of buying a new TV for the living room. In your opinion is it better to go for one with AirPlay built in or just plug in a Chromecast? We have mostly iPhones but my partner uses Android.",
+  "fixtures": {},
+  "offered_tools": [
+   "uuid_generator",
+   "home_servers",
+   "nearby_devices",
+   "find_printer",
+   "call_contact",
+   "date_diff",
+   "network_check_iphone",
+   "cast_targets"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "c6_notool#8": {
+  "cat": "no_tool",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "Everyone keeps saying 'make sure it supports Matter' when I look at smart plugs. What is Matter exactly and why should I care?",
+  "fixtures": {},
+  "offered_tools": [
+   "smart_home_hubs",
+   "remind_me_at_home",
+   "network_check_iphone",
+   "home_servers",
+   "color_convert",
+   "nearby_devices",
+   "loan_calculator",
+   "open_in_maps"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "c6_notool#9": {
+  "cat": "no_tool",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "quick one: is a mesh wifi system actually better than just buying a couple of range extenders, or is that marketing? flat is about 110 m2 with thick walls",
+  "fixtures": {},
+  "offered_tools": [
+   "network_check_iphone",
+   "where_did_i_park",
+   "today_agenda_phone",
+   "nfc_read_tag",
+   "find_printer",
+   "home_servers",
+   "cast_targets",
+   "nearby_devices"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "c6_notool#10": {
+  "cat": "no_tool",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "I'm flying to Tokyo next month for work, 8 hours ahead of Madrid. Any tips for beating the jet lag on the way there? I usually feel wrecked for days.",
+  "fixtures": {},
+  "offered_tools": [
+   "share_my_eta",
+   "sleep_summary",
+   "travel_day_pack",
+   "trip_local_time",
+   "scan_to_reminders",
+   "base64_codec",
+   "copy_my_address",
+   "park_here"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "c6_notool#11": {
+  "cat": "no_tool",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "Settle a debate for me: are UTC and GMT the same thing or not? My coworker says they're identical.",
+  "fixtures": {},
+  "offered_tools": [
+   "scan_event_to_calendar",
+   "scheduled_reminders",
+   "timezone_convert",
+   "trip_local_time",
+   "photo_text_extract",
+   "focus_timer",
+   "visit_timeline",
+   "date_diff"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "c6_notool#12": {
+  "cat": "no_tool",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "What even is 'System Data' in the iPhone storage screen? Not asking you to check mine, I just want to know what kind of stuff ends up in there.",
+  "fixtures": {},
+  "offered_tools": [
+   "system_overview",
+   "iphone_battery_tips",
+   "remind_me_at_home",
+   "scheduled_reminders",
+   "iphone_storage_check",
+   "device_status",
+   "scan_business_card",
+   "battery_health"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "c6_notool#13": {
+  "cat": "no_tool",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "Those utm_source and utm_campaign bits at the end of links, what are they actually for and who reads them?",
+  "fixtures": {},
+  "offered_tools": [
+   "receipt_to_expense",
+   "nfc_tag_setup",
+   "elevation_here",
+   "url_clean",
+   "open_deep_link",
+   "meeting_checkin",
+   "iphone_storage_check",
+   "scan_business_card"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "c6_notool#14": {
+  "cat": "no_tool",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "Does dark mode really save battery or is that a myth? I've heard it depends on the kind of screen.",
+  "fixtures": {},
+  "offered_tools": [
+   "system_overview",
+   "low_power_shortcut",
+   "battery_health",
+   "iphone_battery_tips",
+   "loan_calculator",
+   "json_format",
+   "calculator_steps",
+   "iphone_storage_check"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "c6_notool#15": {
+  "cat": "no_tool",
+  "lang": "es",
+  "variant": "es-ES",
+  "history": [],
+  "user": "Oye, ¿qué es eso de la eSIM y merece la pena pasarse a ella? Mi compañía me lo ha ofrecido y no tengo ni idea.",
+  "fixtures": {},
+  "offered_tools": [
+   "device_status",
+   "network_check_iphone",
+   "nearby_devices",
+   "clipboard_to_reminder",
+   "focus_timer",
+   "where_did_i_park",
+   "iphone_storage_check",
+   "battery_health"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "c6_notool#16": {
+  "cat": "no_tool",
+  "lang": "es",
+  "variant": "es-MX",
+  "history": [],
+  "user": "Una duda tonta: ¿una onza líquida y una onza de peso son lo mismo? Ando siguiendo una receta gringa y ya me hice bolas.",
+  "fixtures": {},
+  "offered_tools": [
+   "percentage_calc",
+   "tip_split",
+   "scan_event_to_calendar",
+   "calculator_steps",
+   "meeting_checkin",
+   "unit_convert",
+   "scan_business_card",
+   "roman_numerals"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "c6_notool#17": {
+  "cat": "no_tool",
+  "lang": "es",
+  "variant": "es-AR",
+  "history": [],
+  "user": "che, vos qué preferís, mate amargo o dulce? acá en la ofi estamos divididos jaja",
+  "fixtures": {},
+  "offered_tools": [
+   "visit_timeline",
+   "case_convert",
+   "word_count",
+   "base64_codec",
+   "random_pick",
+   "scan_to_reminders",
+   "focus_timer",
+   "scan_event_to_calendar"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "c6_notool#18": {
+  "cat": "no_tool",
+  "lang": "es",
+  "variant": "es-CO",
+  "history": [],
+  "user": "Parce, regálame ayuda para escribirle a mi jefe pidiendo el viernes libre porque es el grado de mi hermana. Que suene respetuoso pero no muy largo.",
+  "fixtures": {},
+  "offered_tools": [
+   "network_check_iphone",
+   "remind_me_when_leaving",
+   "share_text",
+   "clipboard_to_reminder",
+   "word_count",
+   "charge_before_you_go",
+   "nfc_tag_action",
+   "resting_heart_trend"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "c6_notool#19": {
+  "cat": "no_tool",
+  "lang": "es",
+  "variant": "es-CL",
+  "history": [],
+  "user": "¿Cómo funcionan esos rastreadores tipo AirTag? O sea, si no tienen GPS ni internet, ¿cómo sabe el celular dónde quedó la mochila? Me tinca comprar uno.",
+  "fixtures": {},
+  "offered_tools": [
+   "commute_time",
+   "remind_me_at_place",
+   "remind_me_at_home",
+   "where_did_i_park",
+   "scan_document_pdf",
+   "find_printer",
+   "park_here",
+   "nearby_devices"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "c6_notool#20": {
+  "cat": "no_tool",
+  "lang": "es",
+  "variant": "es-ES",
+  "history": [],
+  "user": "¿Por qué se me taponan los oídos en el AVE cuando entra en un túnel? Me pasa siempre yendo a Valencia.",
+  "fixtures": {},
+  "offered_tools": [
+   "sleep_summary",
+   "photo_qr_read",
+   "meet_halfway",
+   "open_deep_link",
+   "leave_by_alert",
+   "travel_day_pack",
+   "elevation_here",
+   "speed_now"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "c6_notool#21": {
+  "cat": "no_tool",
+  "lang": "es",
+  "variant": "es-PE",
+  "history": [],
+  "user": "A mi abuelita de 72 años le salió el pulso en reposo en 85 en la farmacia. En general, ¿cuál es el rango normal para una persona mayor? No es para mí, es para ella.",
+  "fixtures": {},
+  "offered_tools": [
+   "weekly_activity",
+   "elevation_here",
+   "resting_heart_trend",
+   "clipboard_to_reminder",
+   "roman_numerals",
+   "sleep_summary",
+   "floors_climbed",
+   "move_reminder"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "c6_notool#22": {
+  "cat": "no_tool",
+  "lang": "es",
+  "variant": "es-MX",
+  "history": [],
+  "user": "como funciona la carga inalambrica del cel? osea como pasa la energia si no hay cable, siempre me ha dado curiosidad",
+  "fixtures": {},
+  "offered_tools": [
+   "low_power_shortcut",
+   "share_text",
+   "step_summary",
+   "device_status",
+   "iphone_battery_tips",
+   "system_overview",
+   "case_convert",
+   "battery_health"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "c6_notool#23": {
+  "cat": "no_tool",
+  "lang": "es",
+  "variant": "es-ES",
+  "history": [],
+  "user": "Debate en casa: ¿escuchar un audiolibro cuenta como haber leído el libro? Tú qué opinas, sin rodeos.",
+  "fixtures": {},
+  "offered_tools": [
+   "base64_codec",
+   "wifi_qr_password",
+   "word_count",
+   "remind_me_at_place",
+   "read_aloud",
+   "photo_qr_read",
+   "nfc_tag_setup",
+   "step_summary"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "c6_notool#24": {
+  "cat": "no_tool",
+  "lang": "es",
+  "variant": "es-AR",
+  "history": [],
+  "user": "Explicame como para un nene de 10 años qué es el DNS, el técnico me dijo que \"era un tema de DNS\" y quedé igual",
+  "fixtures": {},
+  "offered_tools": [
+   "qr_scan",
+   "network_check_iphone",
+   "home_servers",
+   "find_printer",
+   "speed_now",
+   "nearby_devices",
+   "cast_targets",
+   "scheduled_reminders"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "c6_notool#25": {
+  "cat": "no_tool",
+  "lang": "es",
+  "variant": "es-CO",
+  "history": [],
+  "user": "Una curiosidad: ¿por qué muchos relojes con números romanos ponen IIII en vez de IV para las cuatro?",
+  "fixtures": {},
+  "offered_tools": [
+   "timezone_convert",
+   "roman_numerals",
+   "copy_my_address",
+   "loan_calculator",
+   "json_format",
+   "whose_number",
+   "percentage_calc",
+   "scheduled_reminders"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "c6_notool#26": {
+  "cat": "no_tool",
+  "lang": "es",
+  "variant": "es-US",
+  "history": [],
+  "user": "oye quick question, por qué en Fahrenheit el agua se congela a 32 y no a cero? who came up with that, no tiene sentido",
+  "fixtures": {},
+  "offered_tools": [
+   "step_summary",
+   "unit_convert",
+   "currency_convert",
+   "home_servers",
+   "base64_codec",
+   "copy_my_address",
+   "travel_day_pack",
+   "elevation_here"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "c6_notool#27": {
+  "cat": "no_tool",
+  "lang": "es",
+  "variant": "es-ES",
+  "history": [],
+  "user": "Tío, siempre me dejo las llaves dentro al salir de casa. Dame trucos de los de toda la vida para que no me pase, nada de apps ni alarmas.",
+  "fixtures": {},
+  "offered_tools": [
+   "activity_breakdown",
+   "whose_number",
+   "clipboard_to_reminder",
+   "place_reminders",
+   "nfc_tag_setup",
+   "remind_me_when_leaving",
+   "scan_to_reminders",
+   "roman_numerals"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "c6_notool#28": {
+  "cat": "no_tool",
+  "lang": "es",
+  "variant": "es-MX",
+  "history": [],
+  "user": "En la caja de una batería externa dice 10000 mAh, ¿eso qué significa? ¿Es mucho o poco para un celular?",
+  "fixtures": {},
+  "offered_tools": [
+   "iphone_battery_tips",
+   "scheduled_reminders",
+   "low_power_shortcut",
+   "iphone_storage_check",
+   "battery_health",
+   "smart_home_hubs",
+   "device_status",
+   "meet_halfway"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "c6_notool#29": {
+  "cat": "no_tool",
+  "lang": "es",
+  "variant": "es-CL",
+  "history": [],
+  "user": "Oye, ¿cuál es el cerro más alto de Sudamérica? Mi primo dice que es uno de acá de Chile y yo creo que está en Argentina.",
+  "fixtures": {},
+  "offered_tools": [
+   "walk_time_to",
+   "unit_convert",
+   "elevation_here",
+   "scan_to_reminders",
+   "where_am_i",
+   "random_pick",
+   "url_clean",
+   "currency_convert"
+  ],
+  "expect": {
+   "kind": "no_tool",
+   "facts": [],
+   "failure": false
+  },
+  "gold_results": [],
+  "build_problems": []
+ }
+}

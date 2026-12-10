@@ -55,7 +55,7 @@ def main():
     ids = [it["id"] for it in items]
     rng = random.Random(0)
     deltas = {}
-    pairs = [(x, y) for x in runs for y in runs if x != y and (x, y) in {("run2full", "run1"), ("run2full", "base"), ("run1", "base"), ("run3", "run2full")}]
+    pairs = [(x, y) for x in runs for y in runs if x != y and (x, y) in {("run2full", "run1"), ("run2full", "base"), ("run1", "base")}]
     lines.append("\npaired delta (pp), bootstrap over items, 10000 resamples, 95% CI")
     for x, y in pairs:
         d = [per_item[x][i] - per_item[y][i] for i in ids]

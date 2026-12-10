@@ -1,0 +1,1866 @@
+{
+ "c1_single_en#1": {
+  "cat": "single_en",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "front tire on the delivery scooter says 32 psi on the sidewall but the pump at the gas station only shows bar.. whats that in bar",
+  "fixtures": {},
+  "offered_tools": [
+   "commute_time",
+   "currency_convert",
+   "unit_convert",
+   "passphrase_generator",
+   "iphone_storage_check",
+   "low_power_shortcut",
+   "word_count",
+   "scan_business_card"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "2.2",
+     "2,2"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "unit_convert"
+     ],
+     "args": {
+      "value": 32,
+      "from": "psi",
+      "to": "bar"
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "unit_convert",
+    "args": {
+     "value": 32,
+     "from": "psi",
+     "to": "bar"
+    },
+    "ok": true,
+    "text": "32 psi = 2.2063 bar"
+   }
+  ],
+  "build_problems": []
+ },
+ "c1_single_en#2": {
+  "cat": "single_en",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "okay so my uncle back home keeps telling everyone the farm is forty acres period how much is that in hectares period the co-op form here only takes hectares",
+  "fixtures": {},
+  "offered_tools": [
+   "json_format",
+   "clipboard_place_eta",
+   "visit_timeline",
+   "run_shortcut",
+   "currency_convert",
+   "move_reminder",
+   "loan_calculator",
+   "unit_convert"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "16.1",
+     "16,1",
+     "16.2",
+     "16,2"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "unit_convert"
+     ],
+     "args": {
+      "value": 40,
+      "from": {
+       "re": "acre|ac"
+      },
+      "to": {
+       "re": "ha|hect"
+      }
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "unit_convert",
+    "args": {
+     "value": 40,
+     "from": "acre",
+     "to": "ha"
+    },
+    "ok": true,
+    "text": "40 acre = 16.1874 ha"
+   }
+  ],
+  "build_problems": []
+ },
+ "c1_single_en#3": {
+  "cat": "single_en",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "The bride ordered satin ribbon from a US shop and the invoice says 25 yards. I need to know whether that covers my 20 metre aisle run, can you give me 25 yards in metres?",
+  "fixtures": {},
+  "offered_tools": [
+   "unit_convert",
+   "percentage_calc",
+   "share_text",
+   "currency_convert",
+   "commute_time",
+   "weekly_activity",
+   "low_power_shortcut",
+   "move_reminder"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "22.8",
+     "22,8",
+     "22.9",
+     "22,9"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "unit_convert"
+     ],
+     "args": {
+      "value": 25,
+      "from": {
+       "re": "y(ar)?d"
+      },
+      "to": {
+       "re": "^m$|met"
+      }
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "unit_convert",
+    "args": {
+     "value": 25,
+     "from": "yd",
+     "to": "m"
+    },
+    "ok": true,
+    "text": "25 yd = 22.86 m"
+   }
+  ],
+  "build_problems": []
+ },
+ "c1_single_en#4": {
+  "cat": "single_en",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "Captain just announced 480 knots ground speed and a passenger wants it in km/h, can you convert that real quick",
+  "fixtures": {},
+  "offered_tools": [
+   "call_contact",
+   "elevation_here",
+   "currency_convert",
+   "add_event_quick",
+   "unit_convert",
+   "open_in_maps",
+   "clipboard_place_eta",
+   "focus_timer"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "888",
+     "889"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "unit_convert"
+     ],
+     "args": {
+      "value": 480,
+      "from": {
+       "re": "kn|knot|kt"
+      },
+      "to": {
+       "re": "km"
+      }
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "unit_convert",
+    "args": {
+     "value": 480,
+     "from": "kn",
+     "to": "km/h"
+    },
+    "ok": true,
+    "text": "480 kn = 888.96 km/h"
+   }
+  ],
+  "build_problems": []
+ },
+ "c1_single_en#5": {
+  "cat": "single_en",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "Lifeguard here. The spec sheet for our pool says it holds 60,000 US gallons and the chlorine dosing chart is per litre. How many litres is that?",
+  "fixtures": {},
+  "offered_tools": [
+   "read_aloud",
+   "device_status",
+   "activity_breakdown",
+   "unit_convert",
+   "start_place_tracking",
+   "currency_convert",
+   "clipboard_place_eta",
+   "focus_timer"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "227"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "unit_convert"
+     ],
+     "args": {
+      "value": 60000,
+      "from": {
+       "re": "gal"
+      },
+      "to": {
+       "re": "^l$|lit"
+      }
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "unit_convert",
+    "args": {
+     "value": 60000,
+     "from": "gal",
+     "to": "L"
+    },
+    "ok": true,
+    "text": "60000 gal = 227124.707 L"
+   }
+  ],
+  "build_problems": []
+ },
+ "c1_single_en#6": {
+  "cat": "single_en",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "random q from choir practice: our bass section swears they run out of breath faster in this city because we're 'so high up'. how high up are we actually, right where I'm standing?",
+  "fixtures": {},
+  "offered_tools": [
+   "boarding_pass_scan",
+   "wifi_qr_password",
+   "loan_calculator",
+   "photo_qr_read",
+   "share_my_eta",
+   "elevation_here",
+   "scan_to_reminders",
+   "clipboard_place_eta"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "657",
+     "94.12",
+     "94,12"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "elevation_here"
+     ],
+     "args": {}
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "elevation_here",
+    "args": {},
+    "ok": true,
+    "text": "You're about 657 m above sea level, air pressure 94.12 kPa."
+   }
+  ],
+  "build_problems": []
+ },
+ "c1_single_en#7": {
+  "cat": "single_en",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "on the e-bike rn, limit for these is 25 km/h, am i over? check my speed",
+  "fixtures": {},
+  "offered_tools": [
+   "wifi_qr_password",
+   "meet_halfway",
+   "where_am_i",
+   "today_agenda_phone",
+   "speed_now",
+   "step_summary",
+   "weekly_activity",
+   "park_here"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "not moving",
+     "0 km/h",
+     "stopped",
+     "standing still",
+     "stationary"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "speed_now"
+     ],
+     "args": {}
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "speed_now",
+    "args": {},
+    "ok": true,
+    "text": "You're not moving."
+   }
+  ],
+  "build_problems": []
+ },
+ "c1_single_en#8": {
+  "cat": "single_en",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "My lifeguard training plan wants 12k steps a day on rest days. Where am I at today vs that?",
+  "fixtures": {},
+  "offered_tools": [
+   "sleep_summary",
+   "floors_climbed",
+   "date_diff",
+   "step_summary",
+   "scan_document_pdf",
+   "find_printer",
+   "percentage_calc",
+   "weekly_activity"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "6,200",
+     "6.200",
+     "4.6",
+     "4,6",
+     "5,800",
+     "5.800",
+     "12,000",
+     "12.000",
+     "12",
+     "8,775",
+     "8.775"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "step_summary"
+     ],
+     "args": {
+      "goal": 12000
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "step_summary",
+    "args": {
+     "goal": 12000
+    },
+    "ok": true,
+    "text": "You've walked 6,200 steps today (4.6 km), 5,800 short of your 12,000 goal. Your daily average this week is 8,775."
+   }
+  ],
+  "build_problems": []
+ },
+ "c1_single_en#9": {
+  "cat": "single_en",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "I'm stuck at a venue walkthrough all afternoon and I'm aiming for 15000 steps today, if I'm falling behind nudge me to go walk in 20 min",
+  "fixtures": {},
+  "offered_tools": [
+   "resting_heart_trend",
+   "cast_targets",
+   "weekly_activity",
+   "nearby_finder",
+   "move_reminder",
+   "step_summary",
+   "password_generator",
+   "remind_me_at_place"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "6,200",
+     "6.200",
+     "2,679",
+     "2.679"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "move_reminder"
+     ],
+     "args": {
+      "goal": 15000,
+      "minutes": 20
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "move_reminder",
+    "args": {
+     "goal": 15000,
+     "minutes": 20
+    },
+    "ok": true,
+    "text": "You're on track: 6,200 steps, about 2,679 expected by now."
+   }
+  ],
+  "build_problems": []
+ },
+ "c1_single_en#10": {
+  "cat": "single_en",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "studying abroad in Madrid this semester and keep messing up when to call my parents in Chicago. what time is it for them right now compared to me",
+  "fixtures": {},
+  "offered_tools": [
+   "scan_event_to_calendar",
+   "system_overview",
+   "place_reminders",
+   "timezone_convert",
+   "scheduled_reminders",
+   "focus_timer",
+   "network_check_iphone",
+   "trip_local_time"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "10:30",
+     "03:30"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "trip_local_time"
+     ],
+     "args": {
+      "homeZone": {
+       "re": "chicago|us/central"
+      }
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "trip_local_time",
+    "args": {
+     "homeZone": "America/Chicago"
+    },
+    "ok": true,
+    "text": "It's 10:30 here (Europe/Madrid), 7 hours ahead of home, where it's 03:30."
+   }
+  ],
+  "build_problems": []
+ },
+ "c1_single_en#11": {
+  "cat": "single_en",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "I am cabin crew, my base is Tokyo, now layover here. Please tell me local time and how many hour difference with my home",
+  "fixtures": {},
+  "offered_tools": [
+   "find_printer",
+   "read_aloud",
+   "trip_local_time",
+   "network_check_iphone",
+   "date_diff",
+   "scheduled_reminders",
+   "percentage_calc",
+   "timezone_convert"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "10:30",
+     "18:30"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "trip_local_time"
+     ],
+     "args": {
+      "homeZone": {
+       "re": "tokyo|japan"
+      }
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "trip_local_time",
+    "args": {
+     "homeZone": "Asia/Tokyo"
+    },
+    "ok": true,
+    "text": "It's 10:30 here (Europe/Madrid), 8 hours behind home, where it's 18:30."
+   }
+  ],
+  "build_problems": []
+ },
+ "c1_single_en#12": {
+  "cat": "single_en",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "The couple I'm planning for lives in Sydney and her parents are in Auckland. If I set the video call for 7pm Madrid time on December 20th, what time does that land for each of them?",
+  "fixtures": {},
+  "offered_tools": [
+   "read_aloud",
+   "focus_timer",
+   "random_pick",
+   "wifi_qr_password",
+   "trip_local_time",
+   "timezone_convert",
+   "call_contact",
+   "scheduled_reminders"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "05:00",
+     "5:00",
+     "5 am",
+     "5am",
+     "5 a.m"
+    ],
+    [
+     "07:00",
+     "7:00",
+     "7 am",
+     "7am",
+     "7 a.m"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "timezone_convert"
+     ],
+     "args": {
+      "time": {
+       "re": "19|7"
+      },
+      "date": "2026-12-20",
+      "to": {
+       "re": "sydney.*auckland|auckland.*sydney"
+      }
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "timezone_convert",
+    "args": {
+     "time": "19:00",
+     "date": "2026-12-20",
+     "to": "Sydney, Auckland"
+    },
+    "ok": true,
+    "text": "19:00 in Europe/Madrid (Europe/Madrid, 2026-12-20) is:\n- 05:00 (next day) in Australia/Sydney (GMT+11)\n- 07:00 (next day) in Pacific/Auckland (GMT+13)"
+   }
+  ],
+  "build_problems": []
+ },
+ "c1_single_en#13": {
+  "cat": "single_en",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "before i start my shift give me the quick rundown on the phone, battery storage signal all that",
+  "fixtures": {},
+  "offered_tools": [
+   "password_generator",
+   "iphone_storage_check",
+   "flashlight",
+   "add_event_quick",
+   "device_status",
+   "battery_health",
+   "cast_targets",
+   "iphone_battery_tips"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "18",
+     "12.4",
+     "12,4",
+     "256",
+     "4.8",
+     "4,8",
+     "27.2",
+     "27,2"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "device_status"
+     ],
+     "args": {}
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "device_status",
+    "args": {},
+    "ok": true,
+    "text": "Battery 18%. Storage: 12.4 GB free of 256 GB (4.8%). Network: on Wi-Fi. Temperature is normal. iOS 27.2."
+   }
+  ],
+  "build_problems": []
+ },
+ "c1_single_en#14": {
+  "cat": "single_en",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "I'm at the farmers market from now till about six selling eggs, the card reader runs off my phone and there's no plug anywhere near the stall. What should I do so this battery holds out?",
+  "fixtures": {},
+  "offered_tools": [
+   "scan_business_card",
+   "system_overview",
+   "iphone_battery_tips",
+   "battery_health",
+   "device_status",
+   "meet_halfway",
+   "low_power_shortcut",
+   "iphone_storage_check"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "18"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "iphone_battery_tips",
+      "battery_health",
+      "device_status"
+     ],
+     "args": {}
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "iphone_battery_tips",
+    "args": {},
+    "ok": true,
+    "text": "Your iPhone is at 18%. Turn on Low Power Mode in Control Center. I can't switch it myself on iOS, but I can run a shortcut of yours that does. Lower the brightness and close the camera and maps when you're done."
+   }
+  ],
+  "build_problems": []
+ },
+ "c1_single_en#15": {
+  "cat": "single_en",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "Battery health please, just the numbers, skip the advice this time",
+  "fixtures": {},
+  "offered_tools": [
+   "battery_health",
+   "iphone_battery_tips",
+   "translate_text",
+   "text_contact",
+   "meet_halfway",
+   "clipboard_to_reminder",
+   "iphone_storage_check",
+   "device_status"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "18"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "battery_health"
+     ],
+     "args": {
+      "tips": false
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "battery_health",
+    "args": {
+     "tips": false
+    },
+    "ok": true,
+    "text": "The battery is at 18%."
+   }
+  ],
+  "build_problems": []
+ },
+ "c1_single_en#16": {
+  "cat": "single_en",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "i need to download like 30 gigs of shows for a 13 hour flight tmrw, do i even have room? warn me if im under 30",
+  "fixtures": {},
+  "offered_tools": [
+   "travel_day_pack",
+   "battery_health",
+   "iphone_battery_tips",
+   "nfc_read_tag",
+   "system_overview",
+   "walk_time_to",
+   "iphone_storage_check",
+   "leave_by_alert"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "12.4",
+     "12,4",
+     "256",
+     "4.8",
+     "4,8"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "iphone_storage_check"
+     ],
+     "args": {
+      "minimumGB": 30
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "iphone_storage_check",
+    "args": {
+     "minimumGB": 30
+    },
+    "ok": true,
+    "text": "Your iPhone has 12.4 GB free of 256 GB (4.8%). That's running low: updates need about 6 GB. Settings > General > iPhone Storage lists the biggest apps; Offload Unused Apps and Optimize iPhone Storage in Photos free the most without losing anything."
+   }
+  ],
+  "build_problems": []
+ },
+ "c1_single_en#17": {
+  "cat": "single_en",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "Plugged in at the hotel now so I don't need the battery saver anymore. Can you switch Low Power Mode off with my shortcut? It's called Battery Saver.",
+  "fixtures": {
+   "@battery": "80 charging lowpower"
+  },
+  "offered_tools": [
+   "password_generator",
+   "low_power_shortcut",
+   "whose_number",
+   "device_status",
+   "system_overview",
+   "iphone_storage_check",
+   "floors_climbed",
+   "remind_me_at_place"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "Battery Saver"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "low_power_shortcut"
+     ],
+     "args": {
+      "shortcut": "battery saver",
+      "turn": "off"
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "low_power_shortcut",
+    "args": {
+     "shortcut": "Battery Saver",
+     "turn": "off"
+    },
+    "ok": true,
+    "text": "I opened Shortcuts to run \"Battery Saver\" and turn Low Power Mode off. If you don't have that shortcut yet, make one in Shortcuts with the Set Low Power Mode action."
+   }
+  ],
+  "build_problems": []
+ },
+ "c1_single_en#18": {
+  "cat": "single_en",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "the rider app keeps spinning and won't load new orders, is it my connection? what am i even on right now",
+  "fixtures": {
+   "@network": "cellular lowdata"
+  },
+  "offered_tools": [
+   "nearby_finder",
+   "iphone_storage_check",
+   "date_diff",
+   "find_printer",
+   "network_check_iphone",
+   "translate_text",
+   "cast_targets",
+   "nearby_devices"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "Low Data Mode",
+     "low data"
+    ],
+    [
+     "cellular",
+     "mobile data"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "network_check_iphone"
+     ],
+     "args": {}
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "network_check_iphone",
+    "args": {},
+    "ok": true,
+    "text": "You're on cellular data, which counts toward your plan. Low Data Mode is on, so photos and updates wait; turn it off in Settings if things are slow. iOS doesn't tell apps the Wi-Fi's name; it's in Settings > Wi-Fi."
+   }
+  ],
+  "build_problems": []
+ },
+ "c1_single_en#19": {
+  "cat": "single_en",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "Just checked into an Airbnb and I'm a bit paranoid about hidden cameras. Can you see what's on this Wi-Fi? Take the full ten seconds to listen, I'd rather be thorough.",
+  "fixtures": {},
+  "offered_tools": [
+   "open_deep_link",
+   "cast_targets",
+   "qr_scan",
+   "find_printer",
+   "network_check_iphone",
+   "markdown_table",
+   "case_convert",
+   "nearby_devices"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "Living Room TV",
+     "Hue Bridge",
+     "Office Printer",
+     "raspberrypi",
+     "NAS"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "nearby_devices"
+     ],
+     "args": {
+      "seconds": 10
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "nearby_devices",
+    "args": {
+     "seconds": 10
+    },
+    "ok": true,
+    "text": "On this Wi-Fi: Printers: Office Printer; AirPlay: Living Room; Chromecast: Living Room TV; Philips Hue: Hue Bridge; File sharing (SMB): NAS; SSH: raspberrypi; Web pages: Router; Apple devices: Eva's MacBook. I only see devices that announce themselves with Bonjour; iOS doesn't let apps scan addresses."
+   }
+  ],
+  "build_problems": []
+ },
+ "c1_single_en#20": {
+  "cat": "single_en",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "We've got the parish hall for rehearsal and I want to play the backing track through whatever speaker or TV is in here. What can I play to?",
+  "fixtures": {},
+  "offered_tools": [
+   "url_clean",
+   "network_check_iphone",
+   "home_servers",
+   "nearby_devices",
+   "cast_targets",
+   "clipboard_place_eta",
+   "today_agenda_phone",
+   "copy_my_address"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "Living Room",
+     "Room"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "cast_targets"
+     ],
+     "args": {}
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "cast_targets",
+    "args": {},
+    "ok": true,
+    "text": "On this Wi-Fi: AirPlay: Living Room; Chromecast: Living Room TV. AirPlay is in Control Center; Chromecast and Spotify Connect are in their apps."
+   }
+  ],
+  "build_problems": []
+ },
+ "c1_single_en#21": {
+  "cat": "single_en",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "flatmate says there's a printer somewhere on our wifi, i need to print 80 pages of thesis draft for my supervisor by monday. can u find it",
+  "fixtures": {},
+  "offered_tools": [
+   "nearby_devices",
+   "cast_targets",
+   "visit_timeline",
+   "place_reminders",
+   "network_check_iphone",
+   "charge_before_you_go",
+   "find_printer",
+   "where_did_i_park"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "Office Printer"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "find_printer"
+     ],
+     "args": {}
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "find_printer",
+    "args": {},
+    "ok": true,
+    "text": "On this Wi-Fi: Printers: Office Printer. To print, open what you want, tap Share, then Print, and pick it."
+   }
+  ],
+  "build_problems": []
+ },
+ "c1_single_en#22": {
+  "cat": "single_en",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "Run my Pool Log shortcut and give it this reading: pH 7.4, free chlorine 1.8",
+  "fixtures": {},
+  "offered_tools": [
+   "weekly_activity",
+   "case_convert",
+   "word_count",
+   "run_shortcut",
+   "charge_before_you_go",
+   "scan_to_reminders",
+   "network_check_iphone",
+   "remind_me_at_place"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "Pool Log"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "run_shortcut"
+     ],
+     "args": {
+      "name": "pool log",
+      "input": {
+       "re": "7\\.4.*1\\.8"
+      }
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "run_shortcut",
+    "args": {
+     "name": "Pool Log",
+     "input": "pH 7.4, free chlorine 1.8"
+    },
+    "ok": true,
+    "text": "Running your shortcut Pool Log in the Shortcuts app."
+   }
+  ],
+  "build_problems": []
+ },
+ "c1_single_en#23": {
+  "cat": "single_en",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "Can you fire off my shortcut called Rehearsal Mode? Doors open in five and I need the phone quiet.",
+  "fixtures": {},
+  "offered_tools": [
+   "sleep_summary",
+   "scan_to_reminders",
+   "trip_local_time",
+   "run_shortcut",
+   "case_convert",
+   "floors_climbed",
+   "scan_business_card",
+   "meeting_checkin"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "Rehearsal Mode"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "run_shortcut"
+     ],
+     "args": {
+      "name": "rehearsal mode"
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "run_shortcut",
+    "args": {
+     "name": "Rehearsal Mode"
+    },
+    "ok": true,
+    "text": "Running your shortcut Rehearsal Mode in the Shortcuts app."
+   }
+  ],
+  "build_problems": []
+ },
+ "c1_single_en#24": {
+  "cat": "single_en",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "open this in spotify for me pls, it's the warm-up playlist the sopranos made: spotify:playlist:37i9dQZF1DX4sWSpwq3LiO",
+  "fixtures": {},
+  "offered_tools": [
+   "photo_text_extract",
+   "random_pick",
+   "share_text",
+   "start_place_tracking",
+   "open_deep_link",
+   "password_generator",
+   "remind_me_at_home",
+   "date_diff"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "spotify",
+     "Spotify"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "open_deep_link"
+     ],
+     "args": {
+      "url": "37i9dqzf1dx4swspwq3lio"
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "open_deep_link",
+    "args": {
+     "url": "spotify:playlist:37i9dQZF1DX4sWSpwq3LiO"
+    },
+    "ok": true,
+    "text": "Opened the spotify link."
+   }
+  ],
+  "build_problems": []
+ },
+ "c1_single_en#25": {
+  "cat": "single_en",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "a tenant sent me our listing link from whatsapp and it's full of junk on the end, can you strip it down before I repost it? https://www.idealista.com/inmueble/12345/?utm_source=whatsapp&utm_medium=share&fbclid=IwAR0xyz",
+  "fixtures": {},
+  "offered_tools": [
+   "url_clean",
+   "random_pick",
+   "passphrase_generator",
+   "whose_number",
+   "remind_me_when_leaving",
+   "password_generator",
+   "remind_me_at_place",
+   "focus_timer"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "idealista.com/inmueble/12345/"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "url_clean"
+     ],
+     "args": {
+      "url": "idealista.com/inmueble/12345"
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "url_clean",
+    "args": {
+     "url": "https://www.idealista.com/inmueble/12345/?utm_source=whatsapp&utm_medium=share&fbclid=IwAR0xyz"
+    },
+    "ok": true,
+    "text": "https://www.idealista.com/inmueble/12345/\nRemoved 3 tracking tags."
+   }
+  ],
+  "build_problems": []
+ },
+ "c1_single_en#26": {
+  "cat": "single_en",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "Coach wants us to watch for overtraining before the lifeguard certification swim. What's my resting heart rate been doing over the last month?",
+  "fixtures": {},
+  "offered_tools": [
+   "scan_event_to_calendar",
+   "system_overview",
+   "regex_test",
+   "weekly_activity",
+   "floors_climbed",
+   "move_reminder",
+   "resting_heart_trend",
+   "scan_to_reminders"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "59",
+     "58",
+     "60"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "resting_heart_trend"
+     ],
+     "args": {
+      "days": [
+       30,
+       31,
+       28
+      ]
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "resting_heart_trend",
+    "args": {
+     "days": 30
+    },
+    "ok": true,
+    "text": "Your resting heart rate averaged 59 bpm over 7 days (58 to 60). It's steady."
+   }
+  ],
+  "build_problems": []
+ },
+ "c1_single_en#27": {
+  "cat": "single_en",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "three long-haul legs back to back and I feel wrecked. how did I sleep the last 3 nights?",
+  "fixtures": {},
+  "offered_tools": [
+   "resting_heart_trend",
+   "activity_breakdown",
+   "sleep_summary",
+   "device_status",
+   "walk_time_to",
+   "currency_convert",
+   "move_reminder",
+   "meet_halfway"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "7.1",
+     "7,1",
+     "6.8",
+     "6,8"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "sleep_summary"
+     ],
+     "args": {
+      "days": 3
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "sleep_summary",
+    "args": {
+     "days": 3
+    },
+    "ok": true,
+    "text": "Over 3 nights you slept 7.1 h on average; the shortest was 6.8 h on 2026-12-04. 1 nights were under 7 h."
+   }
+  ],
+  "build_problems": []
+ },
+ "c1_single_en#28": {
+  "cat": "single_en",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "Please stop logging the places I go. I don't want the phone keeping that history anymore.",
+  "fixtures": {},
+  "offered_tools": [
+   "where_did_i_park",
+   "meet_halfway",
+   "roman_numerals",
+   "scan_event_to_calendar",
+   "start_place_tracking",
+   "password_generator",
+   "open_deep_link",
+   "qr_scan"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "off"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "start_place_tracking"
+     ],
+     "args": {
+      "on": false
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "start_place_tracking",
+    "args": {
+     "on": false
+    },
+    "ok": true,
+    "text": "Place tracking is off."
+   }
+  ],
+  "build_problems": []
+ },
+ "c1_single_en#29": {
+  "cat": "single_en",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "for my tax log I need to know where I was the past two days and how long at each, the flat on Alcala and the office mostly I think",
+  "fixtures": {},
+  "offered_tools": [
+   "photo_qr_read",
+   "url_clean",
+   "visit_timeline",
+   "copy_my_address",
+   "place_reminders",
+   "scan_business_card",
+   "case_convert",
+   "date_diff"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "19:30",
+     "100",
+     "12",
+     "08:30",
+     "41"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "visit_timeline"
+     ],
+     "args": {
+      "hours": 48
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "visit_timeline",
+    "args": {
+     "hours": 48
+    },
+    "ok": true,
+    "text": "Your places: 19:30 Calle de Alcalá 100 (12 h 0 min); 08:30 Calle de Serrano 41 (since then)."
+   }
+  ],
+  "build_problems": []
+ },
+ "c1_single_en#30": {
+  "cat": "single_en",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "I copied the venue's maps link from the couple's email. How long is it on foot from where I am? The bridesmaids want to walk.",
+  "fixtures": {
+   "@clipboard": "https://maps.apple.com/?q=museo+del+prado"
+  },
+  "offered_tools": [
+   "open_in_maps",
+   "percentage_calc",
+   "walk_time_to",
+   "clipboard_place_eta",
+   "timezone_convert",
+   "today_agenda_phone",
+   "trip_local_time",
+   "share_my_eta"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "19",
+     "1.4",
+     "1,4"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "clipboard_place_eta"
+     ],
+     "args": {
+      "transport": "walking"
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "clipboard_place_eta",
+    "args": {
+     "transport": "walking"
+    },
+    "ok": true,
+    "text": "Museo del Prado is 19 min walking (1.4 km) from here."
+   }
+  ],
+  "build_problems": []
+ },
+ "c1_single_en#31": {
+  "cat": "single_en",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "the florist note I just copied, make it a reminder for tomorrow at 6pm",
+  "fixtures": {
+   "@clipboard": "Florist: confirm 40 white peonies and the eucalyptus garland"
+  },
+  "offered_tools": [
+   "boarding_pass_scan",
+   "open_in_maps",
+   "place_reminders",
+   "loan_calculator",
+   "clipboard_to_reminder",
+   "photo_qr_read",
+   "contrast_check",
+   "scan_to_reminders"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "florist",
+     "peonies"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "clipboard_to_reminder"
+     ],
+     "args": {
+      "due": {
+       "re": "2026-12-06t18"
+      }
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "clipboard_to_reminder",
+    "args": {
+     "due": "2026-12-06T18:00"
+    },
+    "ok": true,
+    "text": "Added the reminder \"Florist: confirm 40 white peonies and the eucalyptus garland\" to Reminders."
+   }
+  ],
+  "build_problems": []
+ },
+ "c1_single_en#32": {
+  "cat": "single_en",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "Tenant in 3B just texted me about the boiler, I copied her message. Throw it in my reminders so I don't forget, no specific time.",
+  "fixtures": {
+   "@clipboard": "Hi, the boiler in 3B is making a banging noise again and there's no hot water since last night"
+  },
+  "offered_tools": [
+   "meet_halfway",
+   "passphrase_generator",
+   "clipboard_to_reminder",
+   "read_aloud",
+   "low_power_shortcut",
+   "color_convert",
+   "start_place_tracking",
+   "share_text"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "boiler"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "clipboard_to_reminder"
+     ],
+     "args": {
+      "due": {
+       "absent": true
+      }
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "clipboard_to_reminder",
+    "args": {},
+    "ok": true,
+    "text": "Added the reminder \"Hi, the boiler in 3B is making a banging noise again and there's no hot water since last night\" to Reminders."
+   }
+  ],
+  "build_problems": []
+ },
+ "c1_single_en#33": {
+  "cat": "single_en",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "Add this to my calendar, it's from the flyer the parish printed, the concert runs about an hour and a half:\nWinter Choir Concert\nSan Ginés church\n19/12/2026 19:30",
+  "fixtures": {},
+  "offered_tools": [
+   "focus_timer",
+   "whose_number",
+   "clipboard_to_reminder",
+   "park_here",
+   "scan_event_to_calendar",
+   "remind_me_at_place",
+   "boarding_pass_scan",
+   "receipt_to_expense"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "Winter Choir Concert"
+    ],
+    [
+     "19"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "scan_event_to_calendar"
+     ],
+     "args": {
+      "text": "winter choir concert",
+      "minutes": 90
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "scan_event_to_calendar",
+    "args": {
+     "text": "Winter Choir Concert\nSan Ginés church\n19/12/2026 19:30",
+     "minutes": 90
+    },
+    "ok": true,
+    "text": "Added Winter Choir Concert on 2026-12-19T19:30 at San Ginés church to Work."
+   }
+  ],
+  "build_problems": []
+ },
+ "c1_single_en#34": {
+  "cat": "single_en",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "I stuck an NFC tag on the barn door with the label barn. When I tap it I want it to run my Feed Log shortcut: shortcuts://run-shortcut?name=Feed%20Log",
+  "fixtures": {},
+  "offered_tools": [
+   "run_shortcut",
+   "text_contact",
+   "contrast_check",
+   "markdown_table",
+   "today_agenda_phone",
+   "base64_codec",
+   "nfc_tag_action",
+   "passphrase_generator"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "barn"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "nfc_tag_action"
+     ],
+     "args": {
+      "label": "barn",
+      "action": "feed%20log"
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "nfc_tag_action",
+    "args": {
+     "label": "barn",
+     "action": "shortcuts://run-shortcut?name=Feed%20Log"
+    },
+    "ok": true,
+    "text": "Tags labeled \"barn\" will now run shortcuts://run-shortcut?name=Feed%20Log."
+   }
+  ],
+  "build_problems": []
+ },
+ "c1_single_en#35": {
+  "cat": "single_en",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "Flight's in three hours, not in my calendar since crew scheduling sends it separately. Sort out my airport day: when to leave, and pack list should be Uniform, Passport, Crew ID.",
+  "fixtures": {},
+  "offered_tools": [
+   "meet_halfway",
+   "call_contact",
+   "clipboard_place_eta",
+   "commute_time",
+   "text_contact",
+   "travel_day_pack",
+   "remind_me_when_leaving",
+   "today_agenda_phone"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "Adolfo Suárez",
+     "Suárez"
+    ],
+    [
+     "10:54",
+     "36",
+     "13:30",
+     "18"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "travel_day_pack"
+     ],
+     "args": {
+      "departsInMinutes": 180,
+      "items": {
+       "re": "uniform.*passport.*crew id"
+      }
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "travel_day_pack",
+    "args": {
+     "departsInMinutes": 180,
+     "items": "Uniform, Passport, Crew ID"
+    },
+    "ok": true,
+    "text": "Leave for Adolfo Suárez Madrid-Barajas Airport T4 at 10:54, 36 min by car, 2 h before your flight at 13:30. Added 3 packing reminders. Battery 18%: charge before you go."
+   }
+  ],
+  "build_problems": []
+ },
+ "c1_single_en#36": {
+  "cat": "single_en",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "need 3 uuids for the survey participant ids, uppercase please, my lab's database is picky",
+  "fixtures": {},
+  "offered_tools": [
+   "contrast_check",
+   "json_format",
+   "date_diff",
+   "where_am_i",
+   "scan_event_to_calendar",
+   "calculator_steps",
+   "color_convert",
+   "uuid_generator"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "uuid_generator"
+     ],
+     "args": {
+      "count": 3,
+      "uppercase": true
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "uuid_generator",
+    "args": {
+     "count": 3,
+     "uppercase": true
+    },
+    "ok": true,
+    "text": "596DD8E6-2F32-42F2-96C5-8FDE376D6003\nDA1521CA-F42F-43AD-87C4-A7B6E87448F1\n496BEF6A-1D9B-4CA7-93A4-49AFDD4B7018"
+   }
+  ],
+  "build_problems": []
+ }
+}

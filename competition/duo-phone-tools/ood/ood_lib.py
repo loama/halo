@@ -4,7 +4,7 @@
 - build(spec, iid): the same builder as the 153 items (build_eval.build_row): gold calls run on the mock phone
 - Overlap: the overlap2 approach (fold, exact, word-trigram Jaccard >= 0.5, difflib >= 0.85 against the best-Jaccard
   match; turns of 3 words or fewer: exact only) against every user turn of train-run2.jsonl, tool_eval.jsonl and
-  fresh seeds 1-4.
+  fresh seeds 1-4 (OOD2: also ood-v1; OOD3, use_v3(): train-run3.jsonl instead of train-run2, plus ood-v1 and ood-v2).
 - Template distance: a pool of gen_fresh family outputs (every family, many draws, en and es). An item is a template
   hit when some family produces the same signature (category, kind, gold tool chain or forbidden tools, fixture keys)
   AND a number-masked user text with difflib >= 0.75. Signature-only matches are reported too.
@@ -42,17 +42,41 @@ CORPUS = {
 # checkout's file; a match against OOD1 is reported without its text (writers must not read OOD1 items).
 OOD1_PATHS = [os.path.join(ROOT, "data/ood-v1.jsonl"),
               os.path.join(SCRATCH, "w-ood2/competition/duo-phone-tools/data/ood-v1.jsonl")]
-HIDDEN = {"ood-v1"}
+# OOD3 (ood/v3/) is checked against train-run3 (instead of train-run2), OOD1 and OOD2. Writers run in a copy without
+# either OOD file, so fall back to the w-ood3 checkout; matches are reported without their text.
+W3 = os.path.join(SCRATCH, "w-ood3")
+OOD_PATHS = {
+    "ood-v1": [os.path.join(ROOT, "data/ood-v1.jsonl"), os.path.join(W3, "competition/duo-phone-tools/data/ood-v1.jsonl")] + OOD1_PATHS[1:],
+    "ood-v2": [os.path.join(ROOT, "data/ood-v2.jsonl"), os.path.join(W3, "competition/duo-phone-tools/data/ood-v2.jsonl")],
+}
+TRAIN_RUN3 = [os.path.join(W3, ".local/train-run3.jsonl"), os.path.join(SCRATCH, "w-halo-data3/hfcheck/train-run3.jsonl")]
+HIDDEN = {"ood-v1", "ood-v2"}
+
+
+def _add_ood(name):
+    p = next((x for x in OOD_PATHS[name] if os.path.exists(x)), None)
+    if p is None:
+        raise SystemExit(f"{name}.jsonl not found for the overlap check")
+    if CORPUS.get(name) != p:
+        CORPUS[name] = p
+        corpus.cache_clear()
 
 
 def use_ood1():
     """Add ood-v1 to the overlap corpus (for building OOD2)."""
-    p = next((x for x in OOD1_PATHS if os.path.exists(x)), None)
+    _add_ood("ood-v1")
+
+
+def use_v3():
+    """OOD3: overlap corpus is train-run3 (replacing train-run2), tool_eval, fresh seeds 1-4, ood-v1 and ood-v2."""
+    p = next((x for x in TRAIN_RUN3 if os.path.exists(x)), None)
     if p is None:
-        raise SystemExit("ood-v1.jsonl not found for the OOD2 overlap check")
-    if CORPUS.get("ood-v1") != p:
-        CORPUS["ood-v1"] = p
-        corpus.cache_clear()
+        raise SystemExit("train-run3.jsonl not found for the OOD3 overlap check")
+    CORPUS.pop("train-run2", None)
+    CORPUS["train-run3"] = p
+    corpus.cache_clear()
+    _add_ood("ood-v1")
+    _add_ood("ood-v2")
 
 
 def fold(s):  # overlap2's fold
@@ -92,7 +116,8 @@ def corpus():
 
 
 def shown(t, sources):
-    return "<hidden: an OOD1 item>" if sources & HIDDEN else t
+    h = sorted(sources & HIDDEN)
+    return f"<hidden: an {'/'.join(x.replace('ood-v', 'OOD') for x in h)} item>" if h else t
 
 
 def overlap(text):

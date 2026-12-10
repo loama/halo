@@ -1,14 +1,15 @@
-"""Counts-only overlap gate of a training file against OOD2 (data/ood-v2.jsonl, EVAL ONLY).
+"""Counts-only overlap gate of a training file against an OOD eval set (EVAL ONLY).
 
-    python3 ood/overlap_gate.py <train.jsonl> [--ood data/ood-v2.jsonl]
+    python3 ood/overlap_gate.py <train.jsonl> [--set v2|v3|v1[,...]] [--ood <file.jsonl>]
 
-For a data worker who must not see OOD2: it prints only counts, never a text, an id or a row number. Same rule as
+--set picks data/ood-<set>.jsonl next to this script (default v2; a comma list gates against each set in turn, e.g.
+--set v1,v2,v3); --ood gives a file directly. For a data worker who must not see the OOD set: it prints only counts, never a text, an id or a row number. Same rule as
 overlap2 and the OOD build: every user turn of every training row (chat "messages" rows or eval rows with
-"history"/"user") is folded (lowercase, no accents, words only) and compared with every user turn of OOD2:
+"history"/"user") is folded (lowercase, no accents, words only) and compared with every user turn of the OOD set:
   exact  same folded text
-  near   word-trigram Jaccard >= 0.5 or difflib ratio >= 0.85 (against the best-Jaccard OOD2 turn); turns of 3 words
+  near   word-trigram Jaccard >= 0.5 or difflib ratio >= 0.85 (against the best-Jaccard OOD turn); turns of 3 words
          or fewer are checked for exact matches only
-Exit code 0 when there is no hit, 1 when any training row hits, 2 on a usage error.
+Exit code 0 when there is no hit, 1 when any training row hits any set, 2 on a usage error.
 """
 import collections
 import difflib
@@ -20,7 +21,8 @@ import sys
 import unicodedata
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DEFAULT_OOD = os.path.join(os.path.dirname(HERE), "data", "ood-v2.jsonl")
+DATA = os.path.join(os.path.dirname(HERE), "data")
+SETS = {"v1": "ood-v1.jsonl", "v2": "ood-v2.jsonl", "v3": "ood-v3.jsonl"}
 
 
 def fold(s):
@@ -48,15 +50,9 @@ def user_turns(row):
     return out
 
 
-def main():
-    args = sys.argv[1:]
-    if not args or args[0].startswith("-"):
-        print(__doc__.strip().splitlines()[2].strip())
-        sys.exit(2)
-    train = args[0]
-    ood = args[args.index("--ood") + 1] if "--ood" in args else DEFAULT_OOD
+def gate(train, ood, label):
     if not os.path.exists(ood):
-        print(f"OOD2 file not found: {ood}")
+        print(f"{label} file not found: {ood}")
         sys.exit(2)
     raw = open(ood, "rb").read()
     texts = sorted({fold(t) for line in raw.decode().splitlines() if line.strip() for t in user_turns(json.loads(line))} - {""})
@@ -105,12 +101,30 @@ def main():
         if kinds:
             bad_rows += 1
             row_hits["exact" if "exact" in kinds else "near"] += 1
-    print(f"ood file sha256 {hashlib.sha256(raw).hexdigest()[:16]}  ({len(texts)} distinct OOD2 user turns)")
-    print(f"train rows {rows}, user turns {turns}")
-    print(f"rows hitting OOD2: {bad_rows} (exact {row_hits['exact']}, near only {row_hits['near']})")
-    print(f"user turns hitting OOD2: exact {turn_hits['exact']}, near {turn_hits['near']}")
-    print("PASS" if bad_rows == 0 else "FAIL: some training rows are too close to OOD2; ask the OOD2 owner, do not look")
-    sys.exit(1 if bad_rows else 0)
+    print(f"[{label}] ood file sha256 {hashlib.sha256(raw).hexdigest()[:16]}  ({len(texts)} distinct {label} user turns)")
+    print(f"[{label}] train rows {rows}, user turns {turns}")
+    print(f"[{label}] rows hitting {label}: {bad_rows} (exact {row_hits['exact']}, near only {row_hits['near']})")
+    print(f"[{label}] user turns hitting {label}: exact {turn_hits['exact']}, near {turn_hits['near']}")
+    print(f"[{label}] " + ("PASS" if bad_rows == 0 else f"FAIL: some training rows are too close to {label}; ask the {label} owner, do not look"))
+    return bad_rows
+
+
+def main():
+    args = sys.argv[1:]
+    if not args or args[0].startswith("-"):
+        print(__doc__.strip().splitlines()[2].strip())
+        sys.exit(2)
+    train = args[0]
+    if "--ood" in args:
+        targets = [(args[args.index("--ood") + 1], "OOD")]
+    else:
+        names = args[args.index("--set") + 1].split(",") if "--set" in args else ["v2"]
+        if any(n not in SETS for n in names):
+            print(f"unknown set in {names}; use {', '.join(SETS)}")
+            sys.exit(2)
+        targets = [(os.path.join(DATA, SETS[n]), "OOD" + n[1:]) for n in names]
+    bad = sum(gate(train, ood, label) for ood, label in targets)
+    sys.exit(1 if bad else 0)
 
 
 if __name__ == "__main__":

@@ -11,10 +11,12 @@ Then the kept items are cut to the per-category targets (the main eval's mix sca
 mixed categories, and written to data/ood-v1.jsonl with ids ood-<cat>-NNN. ood/freeze.json records the counts,
 the template-distance figures, the tools used and the file's sha256.
 
-    python3 ood/build_ood.py [--set v1|v2] [--no-review]
+    python3 ood/build_ood.py [--set v1|v2|v3] [--no-review]
 
 --set v2 (OOD2): batches and reviews in ood/v2/, output data/ood-v2.jsonl with ids ood2-<cat>-NNN, ood/v2/freeze.json,
 and the overlap check also runs against every user turn of data/ood-v1.jsonl.
+--set v3 (OOD3): ood/v3/, data/ood-v3.jsonl, ids ood3-<cat>-NNN, ood/v3/freeze.json; overlap against train-run3
+(instead of train-run2), tool_eval, fresh seeds 1-4, ood-v1 and ood-v2.
 """
 import collections
 import difflib
@@ -36,6 +38,9 @@ if SET == "v1":
 elif SET == "v2":
     OUT, SETDIR, PREFIX = os.path.join(L.ROOT, "data", "ood-v2.jsonl"), os.path.join(L.HERE, "v2"), "ood2"
     L.use_ood1()
+elif SET == "v3":
+    OUT, SETDIR, PREFIX = os.path.join(L.ROOT, "data", "ood-v3.jsonl"), os.path.join(L.HERE, "v3"), "ood3"
+    L.use_v3()
 else:
     raise SystemExit(f"unknown set {SET}")
 FREEZE = os.path.join(SETDIR, "freeze.json")

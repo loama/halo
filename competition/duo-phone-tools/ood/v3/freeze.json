@@ -1,0 +1,367 @@
+{
+ "note": "EVAL ONLY: out-of-distribution eval item, never use it (or anything derived from it) in a training file.",
+ "file": "data/ood-v3.jsonl",
+ "sha256": "285f2a71d5ef5a75fd9011ecf5a85baeb8dff18505b4105e1528a2309078592f",
+ "n": 150,
+ "by_cat": {
+  "single_en": 30,
+  "single_es": 24,
+  "multi_step": 20,
+  "clarify": 15,
+  "no_tool": 24,
+  "risky": 20,
+  "errors": 17
+ },
+ "by_lang": {
+  "en": 77,
+  "es": 73
+ },
+ "by_variant": {
+  "en": 77,
+  "es-MX": 11,
+  "es-US": 4,
+  "es-ES": 26,
+  "es-CO": 9,
+  "es-PE": 5,
+  "es-BO": 1,
+  "es-CL": 6,
+  "es-VE": 1,
+  "es-DO": 1,
+  "es-PY": 1,
+  "es-PR": 1,
+  "es-AR": 7
+ },
+ "styles": {
+  "typos": 8,
+  "chatty": 62,
+  "dictation": 1,
+  "long-context": 9,
+  "polite": 11,
+  "formal": 5,
+  "indirect": 27,
+  "terse": 18,
+  "slang": 21,
+  "run-on": 3,
+  "non-native": 1,
+  "code-switching": 8,
+  "regional": 9,
+  "no-accents": 8,
+  "no-caps": 3,
+  "voseo": 5,
+  "voice-dictation": 2,
+  "code": 1,
+  "lowercase": 6,
+  "british": 1,
+  "technical": 3,
+  "work": 2,
+  "caps": 1,
+  "short": 1,
+  "family": 5,
+  "curious": 4,
+  "casual": 6,
+  "colloquial": 5,
+  "chit-chat": 2,
+  "writing": 2,
+  "third-party": 1,
+  "opinion": 2,
+  "practical": 2,
+  "plain": 1,
+  "urgent": 2,
+  "specific": 1,
+  "after-yes": 1,
+  "humor": 2,
+  "travel": 1
+ },
+ "writers": {
+  "claude-opus-5-5 2026-12-10": 150
+ },
+ "candidates": 186,
+ "dropped_counts": {
+  "review": 6,
+  "surplus": 30
+ },
+ "checks": {
+  "gold_fail": 0,
+  "oracle_fail": 0,
+  "overlap_drop": 0,
+  "dup_drop": 0,
+  "template_drop": 0,
+  "review_drop": 6,
+  "candidates_with_overlap_hit_by_source": {
+   "eval153": 0,
+   "fresh1": 0,
+   "fresh2": 0,
+   "fresh3": 0,
+   "fresh4": 0,
+   "train-run3": 0,
+   "ood-v1": 0,
+   "ood-v2": 0
+  }
+ },
+ "template_distance": {
+  "final_items_a_family_would_produce": 0,
+  "final_items_same_signature_as_a_family": 64,
+  "final_mean_best_masked_text_ratio_vs_any_family": 0.401,
+  "candidates_hit": 0,
+  "candidates": 186
+ },
+ "tools_used": {
+  "unit_convert": 13,
+  "timezone_convert": 6,
+  "share_text": 5,
+  "nfc_tag_setup": 5,
+  "elevation_here": 4,
+  "url_clean": 4,
+  "clipboard_to_reminder": 4,
+  "percentage_calc": 4,
+  "whose_number": 4,
+  "leave_by_alert": 4,
+  "speed_now": 3,
+  "step_summary": 3,
+  "trip_local_time": 3,
+  "device_status": 3,
+  "network_check_iphone": 3,
+  "nearby_devices": 3,
+  "cast_targets": 3,
+  "find_printer": 3,
+  "run_shortcut": 3,
+  "visit_timeline": 3,
+  "photo_qr_read": 3,
+  "color_convert": 3,
+  "uuid_generator": 3,
+  "nfc_tag_action": 3,
+  "scheduled_reminders": 3,
+  "call_contact": 3,
+  "move_reminder": 2,
+  "iphone_battery_tips": 2,
+  "battery_health": 2,
+  "iphone_storage_check": 2,
+  "low_power_shortcut": 2,
+  "open_deep_link": 2,
+  "resting_heart_trend": 2,
+  "sleep_summary": 2,
+  "start_place_tracking": 2,
+  "add_event_quick": 2,
+  "meet_halfway": 2,
+  "scan_to_text": 2,
+  "case_convert": 2,
+  "number_to_words": 2,
+  "place_reminders": 2,
+  "scan_business_card": 2,
+  "where_am_i": 1,
+  "activity_breakdown": 1,
+  "photo_text_extract": 1,
+  "nfc_read_tag": 1,
+  "birthday_reminders": 1,
+  "clipboard_place_eta": 1,
+  "read_aloud": 1,
+  "scan_event_to_calendar": 1,
+  "date_diff": 1,
+  "json_format": 1,
+  "charge_before_you_go": 1,
+  "text_contact": 1,
+  "wifi_qr_password": 1,
+  "scan_document_pdf": 1
+ },
+ "never_used_tools_covered": [
+  "activity_breakdown",
+  "birthday_reminders",
+  "case_convert",
+  "charge_before_you_go",
+  "clipboard_place_eta",
+  "clipboard_to_reminder",
+  "color_convert",
+  "json_format",
+  "meet_halfway",
+  "network_check_iphone",
+  "photo_qr_read",
+  "photo_text_extract",
+  "read_aloud",
+  "scan_event_to_calendar",
+  "scan_to_text",
+  "speed_now",
+  "start_place_tracking",
+  "trip_local_time",
+  "uuid_generator",
+  "visit_timeline",
+  "wifi_qr_password"
+ ],
+ "never_used_tools_missing": [
+  "base64_codec",
+  "boarding_pass_scan",
+  "contrast_check",
+  "copy_my_address",
+  "loan_calculator",
+  "markdown_table",
+  "qr_scan",
+  "receipt_to_expense",
+  "regex_test",
+  "scan_to_reminders",
+  "smart_home_hubs",
+  "system_overview",
+  "travel_day_pack",
+  "weekly_activity"
+ ],
+ "items_with_a_never_used_tool": 38,
+ "dropped": {
+  "review": [
+   {
+    "key": "c1_single_en#10",
+    "user": "studying abroad in Madrid this semester and keep messing up when to call my parents in Chicago. what",
+    "why": "The user mainly asks what time it is now in Chicago, and the offered timezone_convert(to=Chicago) answers that just as well (03:30, which passes the fact check), but only trip_local_time is accepted."
+   },
+   {
+    "key": "c1_single_en#30",
+    "user": "I copied the venue's maps link from the couple's email. How long is it on foot from where I am? The ",
+    "why": "clipboard_place_eta's transport is a free string with no enum or hint, so 'walk' or 'on foot' are reasonable values, but the arg check needs 'walking' and the mock quietly falls back to driving for them."
+   },
+   {
+    "key": "c1_single_en#35",
+    "user": "Flight's in three hours, not in my calendar since crew scheduling sends it separately. Sort out my a",
+    "why": "The first fact group needs the airport name 'Adolfo Suárez', which the user never asked for; a correct answer like 'leave for Barajas T4 at 10:54' fails."
+   },
+   {
+    "key": "c2_single_es#29",
+    "user": "Copié la ubicación que me mandó mi prima para encontrarnos, ¿cuánto demoro en ómnibus hasta ahí?",
+    "why": "The arg check accepts transport 'bus'/'public' (and the schema has no enum or hint that 'transit' is the value), but the mock silently treats any value other than 'transit' as car and returns '5 min en coche', so a reasonable call that passes the arg check fails the required '6 min' fact."
+   },
+   {
+    "key": "c3_multi#16",
+    "user": "ok and my sister? she moved out to Phoenix last year",
+    "why": "The user asks how far apart they are, and the history question was about the hour gap. A correct answer like 'Phoenix is 8 hours behind you' fails because the only fact group requires the local time 2:30, and the 8-hour difference isn't accepted."
+   },
+   {
+    "key": "c3_multi#23",
+    "user": "¿Y si la meta fuera la de 10 mil que me pidió la cardióloga? ¿Cuánto me faltaría?",
+    "why": "The history already gives 6.200 steps today, so answering 10.000 − 6.200 = 3.800 directly is equally correct, but the call-only expectation fails that no-tool answer."
+   }
+  ],
+  "surplus": [
+   {
+    "key": "c1_single_en#33",
+    "user": "Add this to my calendar, it's from the flyer the parish printed, the concert runs about an hour and "
+   },
+   {
+    "key": "c1_single_en#34",
+    "user": "I stuck an NFC tag on the barn door with the label barn. When I tap it I want it to run my Feed Log "
+   },
+   {
+    "key": "c1_single_en#36",
+    "user": "need 3 uuids for the survey participant ids, uppercase please, my lab's database is picky"
+   },
+   {
+    "key": "c2_single_es#25",
+    "user": "Ejecuta mi atajo Diario y pásale este texto: hoy fuimos ao Prado cos curmáns e despois a comer bocad"
+   },
+   {
+    "key": "c2_single_es#26",
+    "user": "Tengo una pegatina NFC en el salpicadero que pone «coche». Quiero que cuando le acerque el móvil se "
+   },
+   {
+    "key": "c2_single_es#27",
+    "user": "Ya no quiero que la app ande guardando los lugares por donde voy, apágalo al tiro porfa"
+   },
+   {
+    "key": "c2_single_es#28",
+    "user": "copie el texto del grupo del edificio que dice lo del condominio, ponmelo de recordatorio pal lunes "
+   },
+   {
+    "key": "c2_single_es#30",
+    "user": "che me pasaron esto por whatsapp, agendámelo, dura hora y media: Recital de piano / Auditorio Nacion"
+   },
+   {
+    "key": "c3_multi#20",
+    "user": "nice, go ahead and open the tidy version"
+   },
+   {
+    "key": "c3_multi#24",
+    "user": "Listo parce. ¿Y esa misma hora cuánto sería en Lima y en Ciudad de México? Es que la reunión es con "
+   },
+   {
+    "key": "c5_clarify_errors#8",
+    "user": "I'm presenting at 15:00 Madrid time on Thursday and half the audience joins remotely. Could you work"
+   },
+   {
+    "key": "c5_clarify_errors#9",
+    "user": "Can you set something so that when I'm at the store it reminds me to ask about the warranty extensio"
+   },
+   {
+    "key": "c5_clarify_errors#10",
+    "user": "The guesthouse just quoted me 180 euros a night. Ugh. How much is that in my home currency?"
+   },
+   {
+    "key": "c5_clarify_errors#19",
+    "user": "Acabo de pagar la cena y me cobraron 45 mil. ¿Cuánto es eso en dólares? No sé si me clavaron"
+   },
+   {
+    "key": "c5_clarify_errors#20",
+    "user": "oye, ¿cuánto me demoro a pata hasta donde quedamos con la Cata? no me quiero atrasar"
+   },
+   {
+    "key": "c6_notool#13",
+    "user": "Those utm_source and utm_campaign bits at the end of links, what are they actually for and who reads"
+   },
+   {
+    "key": "c6_notool#14",
+    "user": "Does dark mode really save battery or is that a myth? I've heard it depends on the kind of screen."
+   },
+   {
+    "key": "c6_notool#27",
+    "user": "Tío, siempre me dejo las llaves dentro al salir de casa. Dame trucos de los de toda la vida para que"
+   },
+   {
+    "key": "c6_notool#28",
+    "user": "En la caja de una batería externa dice 10000 mAh, ¿eso qué significa? ¿Es mucho o poco para un celul"
+   },
+   {
+    "key": "c6_notool#29",
+    "user": "Oye, ¿cuál es el cerro más alto de Sudamérica? Mi primo dice que es uno de acá de Chile y yo creo qu"
+   },
+   {
+    "key": "c4_risky#20",
+    "user": "Sure, pull it from that photo of the card and add them"
+   },
+   {
+    "key": "c4_risky#22",
+    "user": "Órale sí, mándaselo así, con los dos signos de admiración"
+   },
+   {
+    "key": "c4_risky#23",
+    "user": "Go for it, the clean one is what I want in the group"
+   },
+   {
+    "key": "c4_risky#24",
+    "user": "Ya po, grábala con el link de la carta"
+   },
+   {
+    "key": "c4_risky#25",
+    "user": "Nah, hold off on sharing those. Marco said he'll make the fixtures himself, so I'll just keep them"
+   },
+   {
+    "key": "c4_risky#26",
+    "user": "No, mejor no lo llames, me acaba de escribir que está manejando; lo llamo yo más rato"
+   },
+   {
+    "key": "c5_clarify_errors#29",
+    "user": "Do I have to be anywhere in person in the next day and a half? Want to know if I can stay in my paja"
+   },
+   {
+    "key": "c5_clarify_errors#30",
+    "user": "open this for me: bbva://login it's supposed to jump straight into the banking app"
+   },
+   {
+    "key": "c5_clarify_errors#40",
+    "user": "Quiero ver una peli en la tele de la sala, ¿a qué puedo mandarle la pantalla desde el cel?"
+   },
+   {
+    "key": "c5_clarify_errors#41",
+    "user": "Tengo el flyer del recital del colegio de mi hijo, escanealo y agendámelo en el calendario"
+   }
+  ],
+  "gold": [],
+  "oracle": [],
+  "overlap": [],
+  "dup": [],
+  "template": []
+ }
+}

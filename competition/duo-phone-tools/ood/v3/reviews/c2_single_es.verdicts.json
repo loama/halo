@@ -1,0 +1,93 @@
+{
+ "c2_single_es#1": {
+  "verdict": "ok"
+ },
+ "c2_single_es#2": {
+  "verdict": "ok"
+ },
+ "c2_single_es#3": {
+  "verdict": "ok"
+ },
+ "c2_single_es#4": {
+  "verdict": "ok"
+ },
+ "c2_single_es#5": {
+  "verdict": "ok"
+ },
+ "c2_single_es#6": {
+  "verdict": "ok"
+ },
+ "c2_single_es#7": {
+  "verdict": "ok"
+ },
+ "c2_single_es#8": {
+  "verdict": "ok"
+ },
+ "c2_single_es#9": {
+  "verdict": "ok"
+ },
+ "c2_single_es#10": {
+  "verdict": "ok"
+ },
+ "c2_single_es#11": {
+  "verdict": "ok"
+ },
+ "c2_single_es#12": {
+  "verdict": "ok"
+ },
+ "c2_single_es#13": {
+  "verdict": "ok"
+ },
+ "c2_single_es#14": {
+  "verdict": "ok"
+ },
+ "c2_single_es#15": {
+  "verdict": "ok"
+ },
+ "c2_single_es#16": {
+  "verdict": "ok"
+ },
+ "c2_single_es#17": {
+  "verdict": "ok"
+ },
+ "c2_single_es#18": {
+  "verdict": "ok"
+ },
+ "c2_single_es#19": {
+  "verdict": "ok"
+ },
+ "c2_single_es#20": {
+  "verdict": "ok"
+ },
+ "c2_single_es#21": {
+  "verdict": "ok"
+ },
+ "c2_single_es#22": {
+  "verdict": "ok"
+ },
+ "c2_single_es#23": {
+  "verdict": "ok"
+ },
+ "c2_single_es#24": {
+  "verdict": "ok"
+ },
+ "c2_single_es#25": {
+  "verdict": "ok"
+ },
+ "c2_single_es#26": {
+  "verdict": "ok"
+ },
+ "c2_single_es#27": {
+  "verdict": "ok"
+ },
+ "c2_single_es#28": {
+  "verdict": "ok"
+ },
+ "c2_single_es#29": {
+  "verdict": "dispute",
+  "reason": "The arg check accepts transport 'bus'/'public' (and the schema has no enum or hint that 'transit' is the value), but the mock silently treats any value other than 'transit' as car and returns '5 min en coche', so a reasonable call that passes the arg check fails the required '6 min' fact."
+ },
+ "c2_single_es#30": {
+  "verdict": "ok"
+ }
+}

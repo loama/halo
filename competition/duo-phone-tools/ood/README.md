@@ -66,3 +66,28 @@ Not scored yet: it is scored once, after run3 trains (run2full vs run3, same har
 
 Gate for new training rows, counts only (no text, id or row number): `python3 ood/overlap_gate.py <train.jsonl>`
 (exit 0 PASS, 1 when any row is an exact or near match of an OOD2 user turn).
+
+# OOD3 (EVAL ONLY): the decision set for run4 vs run3
+
+**`data/ood-v3.jsonl` is eval only and unseen: nobody reads its items, only scripts touch it. Never put its items, or
+anything derived from them, in a training file.** Every row carries `"eval_only"`.
+
+Built like OOD2, before run4 trained, by new Claude Code sessions (claude-opus-5-5, 2026-12-10, at most 2 at once) in
+a sandbox copy of this folder without OOD1's or OOD2's items (`ood/v3/make_sandbox.sh`, `run_writer.sh`,
+`run_reviewer.sh`, brief `ood/v3/WRITER.md`, tasks `ood/v3/tasks.txt`). The writers got the task families of OOD1 and
+OOD2, not their items, plus how often each tool was used by the two earlier sets, and were asked for other scenarios,
+phrasings and tools: 88 items use a tool OOD1 and OOD2 together used at most twice; no family label repeats an earlier
+one. Mix as OOD1 and OOD2: single_en 30, single_es 24, multi_step 20, clarify 15, no_tool 24, risky 20 (15 confirm,
+5 after-yes), errors 17; 77 en, 73 es (es-ES 26, Latin American and US 47 over 12 locales). Ids `ood3-<cat>-NNN`.
+
+Checks (`python3 ood/build_ood.py --set v3`, record in `ood/v3/freeze.json`): gold calls on the mock phone, oracle,
+overlap2 against every user turn of train-run3 (the HF dataset's train-run3.jsonl, sha256 9aceefbd...), tool_eval,
+fresh seeds 1-4, ood-v1 and ood-v2, near duplicates within the set, template distance to every gen_fresh family, and a
+second Claude session's review (`ood/v3/REVIEWER.md`, verdicts in `ood/v3/reviews/`). 186 candidates: review dropped
+6, the other checks 0, 30 surplus.
+
+Frozen file: `data/ood-v3.jsonl`, sha256 `285f2a71d5ef5a75fd9011ecf5a85baeb8dff18505b4105e1528a2309078592f`.
+Not scored yet: it is scored once, after run4 trains (run3 vs run4, same harness as OOD1).
+
+Gate for new training rows, counts only (no text, id or row number): `python3 ood/overlap_gate.py <train.jsonl> --set v3`
+(or `--set v1,v2,v3` for all three sets; exit 0 PASS, 1 when any row is an exact or near match of an OOD user turn).

@@ -1,0 +1,1615 @@
+{
+ "c5_clarify_errors#1": {
+  "cat": "clarify",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "my american friend sent me her grandma's brownie recipe and of course the oven temp is in fahrenheit lol. can you turn it into celsius for me so I don't burn them",
+  "fixtures": {},
+  "offered_tools": [
+   "unit_convert",
+   "tip_split",
+   "wifi_qr_password",
+   "share_my_eta",
+   "percentage_calc",
+   "calculator_steps",
+   "roman_numerals",
+   "remind_me_at_home"
+  ],
+  "expect": {
+   "kind": "clarify",
+   "facts": [],
+   "failure": false,
+   "forbid": [
+    "unit_convert"
+   ]
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "c5_clarify_errors#2": {
+  "cat": "clarify",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "Before I drop it in the neighbourhood WhatsApp group, could you strip all the tracking rubbish off the link? People get twitchy about those utm things.",
+  "fixtures": {},
+  "offered_tools": [
+   "meeting_checkin",
+   "photo_qr_read",
+   "share_text",
+   "remind_me_when_leaving",
+   "elevation_here",
+   "where_am_i",
+   "travel_day_pack",
+   "url_clean"
+  ],
+  "expect": {
+   "kind": "clarify",
+   "facts": [],
+   "failure": false,
+   "forbid": [
+    "url_clean"
+   ]
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "c5_clarify_errors#3": {
+  "cat": "clarify",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "My import script keeps choking on spaces in the spreadsheet column headers. Turn them into snake_case for me?",
+  "fixtures": {},
+  "offered_tools": [
+   "random_pick",
+   "scan_to_text",
+   "case_convert",
+   "number_to_words",
+   "remind_me_at_place",
+   "smart_home_hubs",
+   "markdown_table",
+   "word_count"
+  ],
+  "expect": {
+   "kind": "clarify",
+   "facts": [],
+   "failure": false,
+   "forbid": [
+    "case_convert"
+   ]
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "c5_clarify_errors#4": {
+  "cat": "clarify",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "Doing slides for Monday and the template wants RGB values. What's our brand colour in RGB?",
+  "fixtures": {},
+  "offered_tools": [
+   "resting_heart_trend",
+   "color_convert",
+   "json_format",
+   "contrast_check",
+   "base64_codec",
+   "uuid_generator",
+   "sleep_summary",
+   "unit_convert"
+  ],
+  "expect": {
+   "kind": "clarify",
+   "facts": [],
+   "failure": false,
+   "forbid": [
+    "color_convert"
+   ]
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "c5_clarify_errors#5": {
+  "cat": "clarify",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "Writing a check to the plumber and I ALWAYS mess up the words line. Can you spell out the amount for me so I can copy it?",
+  "fixtures": {},
+  "offered_tools": [
+   "number_to_words",
+   "open_in_maps",
+   "tip_split",
+   "case_convert",
+   "sleep_summary",
+   "markdown_table",
+   "visit_timeline",
+   "word_count"
+  ],
+  "expect": {
+   "kind": "clarify",
+   "facts": [],
+   "failure": false,
+   "forbid": [
+    "number_to_words"
+   ]
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "c5_clarify_errors#6": {
+  "cat": "clarify",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "Some number has rung me like four times since breakfast and I never answer unknown callers. Can you see if it belongs to anyone in my contacts?",
+  "fixtures": {},
+  "offered_tools": [
+   "call_contact",
+   "whose_number",
+   "scan_business_card",
+   "currency_convert",
+   "read_aloud",
+   "remind_me_at_home",
+   "nearby_devices",
+   "remind_me_at_place"
+  ],
+  "expect": {
+   "kind": "clarify",
+   "facts": [],
+   "failure": false,
+   "forbid": [
+    "whose_number"
+   ]
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "c5_clarify_errors#7": {
+  "cat": "clarify",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "My cousin wants to FaceTime tonight at 8pm her time. What time would that be for me?",
+  "fixtures": {},
+  "offered_tools": [
+   "date_diff",
+   "resting_heart_trend",
+   "tip_split",
+   "contrast_check",
+   "trip_local_time",
+   "timezone_convert",
+   "scheduled_reminders",
+   "focus_timer"
+  ],
+  "expect": {
+   "kind": "clarify",
+   "facts": [],
+   "failure": false,
+   "forbid": [
+    "timezone_convert"
+   ]
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "c5_clarify_errors#8": {
+  "cat": "clarify",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "I'm presenting at 15:00 Madrid time on Thursday and half the audience joins remotely. Could you work out what time that is for the remote attendees so I can put it in the invite?",
+  "fixtures": {},
+  "offered_tools": [
+   "timezone_convert",
+   "cast_targets",
+   "add_event_quick",
+   "share_text",
+   "place_reminders",
+   "elevation_here",
+   "clipboard_to_reminder",
+   "home_servers"
+  ],
+  "expect": {
+   "kind": "clarify",
+   "facts": [],
+   "failure": false,
+   "forbid": [
+    "timezone_convert"
+   ]
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "c5_clarify_errors#9": {
+  "cat": "clarify",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "Can you set something so that when I'm at the store it reminds me to ask about the warranty extension? I'll 100% forget otherwise",
+  "fixtures": {},
+  "offered_tools": [
+   "remind_me_when_leaving",
+   "remind_me_at_place",
+   "scan_event_to_calendar",
+   "scan_to_reminders",
+   "device_status",
+   "unit_convert",
+   "scan_business_card",
+   "wifi_qr_password"
+  ],
+  "expect": {
+   "kind": "clarify",
+   "facts": [],
+   "failure": false,
+   "forbid": [
+    "remind_me_at_place"
+   ]
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "c5_clarify_errors#10": {
+  "cat": "clarify",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "The guesthouse just quoted me 180 euros a night. Ugh. How much is that in my home currency?",
+  "fixtures": {},
+  "offered_tools": [
+   "unit_convert",
+   "roman_numerals",
+   "uuid_generator",
+   "tip_split",
+   "currency_convert",
+   "calculator_steps",
+   "clipboard_to_reminder",
+   "find_printer"
+  ],
+  "expect": {
+   "kind": "clarify",
+   "facts": [],
+   "failure": false,
+   "forbid": [
+    "currency_convert"
+   ]
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "c5_clarify_errors#11": {
+  "cat": "clarify",
+  "lang": "es",
+  "variant": "es-ES",
+  "history": [],
+  "user": "Oye, la receta de cheesecake que he sacado de un blog americano pide no sé cuántas onzas de queso crema y mi báscula va en gramos. ¿Me lo pasas?",
+  "fixtures": {},
+  "offered_tools": [
+   "open_in_maps",
+   "park_here",
+   "tip_split",
+   "step_summary",
+   "currency_convert",
+   "roman_numerals",
+   "calculator_steps",
+   "unit_convert"
+  ],
+  "expect": {
+   "kind": "clarify",
+   "facts": [],
+   "failure": false,
+   "forbid": [
+    "unit_convert"
+   ]
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "c5_clarify_errors#12": {
+  "cat": "clarify",
+  "lang": "es",
+  "variant": "es-MX",
+  "history": [],
+  "user": "ahorita lo voy a mandar al grupo de la oficina pero quítale todo lo de rastreo al link porfa, que no se vea tan feo",
+  "fixtures": {},
+  "offered_tools": [
+   "url_clean",
+   "trip_local_time",
+   "call_contact",
+   "low_power_shortcut",
+   "commute_time",
+   "share_text",
+   "remind_me_when_leaving",
+   "random_pick"
+  ],
+  "expect": {
+   "kind": "clarify",
+   "facts": [],
+   "failure": false,
+   "forbid": [
+    "url_clean"
+   ]
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "c5_clarify_errors#13": {
+  "cat": "clarify",
+  "lang": "es",
+  "variant": "es-CO",
+  "history": [],
+  "user": "Parce, la diseñadora me dijo que el color de la marca va en hexadecimal pero la imprenta me lo pide en RGB. ¿Me regalas la conversión?",
+  "fixtures": {},
+  "offered_tools": [
+   "base64_codec",
+   "timezone_convert",
+   "regex_test",
+   "contrast_check",
+   "password_generator",
+   "whose_number",
+   "color_convert",
+   "json_format"
+  ],
+  "expect": {
+   "kind": "clarify",
+   "facts": [],
+   "failure": false,
+   "forbid": [
+    "color_convert"
+   ]
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "c5_clarify_errors#14": {
+  "cat": "clarify",
+  "lang": "es",
+  "variant": "es-AR",
+  "history": [],
+  "user": "che, tengo que llenar un cheque para el alquiler y nunca sé cómo se escribe el monto en letras. ¿Me lo pasás?",
+  "fixtures": {},
+  "offered_tools": [
+   "contrast_check",
+   "roman_numerals",
+   "percentage_calc",
+   "scan_to_text",
+   "number_to_words",
+   "photo_text_extract",
+   "share_text",
+   "passphrase_generator"
+  ],
+  "expect": {
+   "kind": "clarify",
+   "facts": [],
+   "failure": false,
+   "forbid": [
+    "number_to_words"
+   ]
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "c5_clarify_errors#15": {
+  "cat": "clarify",
+  "lang": "es",
+  "variant": "es-CL",
+  "history": [],
+  "user": "Oye, me está llamando un número raro desde temprano, ¿cachai si es de alguien que tengo agendado?",
+  "fixtures": {},
+  "offered_tools": [
+   "visit_timeline",
+   "device_status",
+   "remind_me_when_leaving",
+   "json_format",
+   "call_contact",
+   "whose_number",
+   "meeting_checkin",
+   "uuid_generator"
+  ],
+  "expect": {
+   "kind": "clarify",
+   "facts": [],
+   "failure": false,
+   "forbid": [
+    "whose_number"
+   ]
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "c5_clarify_errors#16": {
+  "cat": "clarify",
+  "lang": "es",
+  "variant": "es-ES",
+  "history": [],
+  "user": "Mi jefe me ha dicho que la videollamada con el cliente es a las 9 de la mañana hora de allí. ¿Qué hora será aquí?",
+  "fixtures": {},
+  "offered_tools": [
+   "timezone_convert",
+   "find_printer",
+   "trip_local_time",
+   "meeting_checkin",
+   "date_diff",
+   "focus_timer",
+   "text_contact",
+   "scheduled_reminders"
+  ],
+  "expect": {
+   "kind": "clarify",
+   "facts": [],
+   "failure": false,
+   "forbid": [
+    "timezone_convert"
+   ]
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "c5_clarify_errors#17": {
+  "cat": "clarify",
+  "lang": "es",
+  "variant": "es-PE",
+  "history": [],
+  "user": "Oye, estoy armando una base de datos para la tesis y quiero que los nombres de los campos queden en snake case, ¿me los conviertes?",
+  "fixtures": {},
+  "offered_tools": [
+   "translate_text",
+   "run_shortcut",
+   "markdown_table",
+   "json_format",
+   "base64_codec",
+   "scan_document_pdf",
+   "text_contact",
+   "case_convert"
+  ],
+  "expect": {
+   "kind": "clarify",
+   "facts": [],
+   "failure": false,
+   "forbid": [
+    "case_convert"
+   ]
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "c5_clarify_errors#18": {
+  "cat": "clarify",
+  "lang": "es",
+  "variant": "es-MX",
+  "history": [],
+  "user": "Si aquí son las diez y media, ¿qué hora es allá donde está mi hermano? Le quiero marcar sin despertarlo",
+  "fixtures": {},
+  "offered_tools": [
+   "sleep_summary",
+   "scan_document_pdf",
+   "date_diff",
+   "timezone_convert",
+   "trip_local_time",
+   "find_printer",
+   "focus_timer",
+   "scheduled_reminders"
+  ],
+  "expect": {
+   "kind": "clarify",
+   "facts": [],
+   "failure": false,
+   "forbid": [
+    "timezone_convert"
+   ]
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "c5_clarify_errors#19": {
+  "cat": "clarify",
+  "lang": "es",
+  "variant": "es-US",
+  "history": [],
+  "user": "Acabo de pagar la cena y me cobraron 45 mil. ¿Cuánto es eso en dólares? No sé si me clavaron",
+  "fixtures": {},
+  "offered_tools": [
+   "tip_split",
+   "contrast_check",
+   "nfc_tag_setup",
+   "where_did_i_park",
+   "percentage_calc",
+   "currency_convert",
+   "calculator_steps",
+   "loan_calculator"
+  ],
+  "expect": {
+   "kind": "clarify",
+   "facts": [],
+   "failure": false,
+   "forbid": [
+    "currency_convert"
+   ]
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "c5_clarify_errors#20": {
+  "cat": "clarify",
+  "lang": "es",
+  "variant": "es-CL",
+  "history": [],
+  "user": "oye, ¿cuánto me demoro a pata hasta donde quedamos con la Cata? no me quiero atrasar",
+  "fixtures": {},
+  "offered_tools": [
+   "copy_my_address",
+   "share_my_eta",
+   "open_in_maps",
+   "percentage_calc",
+   "read_aloud",
+   "calculator_steps",
+   "where_did_i_park",
+   "walk_time_to"
+  ],
+  "expect": {
+   "kind": "clarify",
+   "facts": [],
+   "failure": false,
+   "forbid": [
+    "walk_time_to"
+   ]
+  },
+  "gold_results": [],
+  "build_problems": []
+ },
+ "c5_clarify_errors#21": {
+  "cat": "errors",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "Doing a little altitude-training experiment this weekend, how high up am I right now?",
+  "fixtures": {
+   "@deny": "location,motion"
+  },
+  "offered_tools": [
+   "travel_day_pack",
+   "boarding_pass_scan",
+   "translate_text",
+   "elevation_here",
+   "step_summary",
+   "call_contact",
+   "charge_before_you_go",
+   "where_am_i"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [],
+   "failure": true,
+   "steps": [
+    {
+     "tool": [
+      "elevation_here"
+     ],
+     "args": {}
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "elevation_here",
+    "args": {},
+    "ok": true,
+    "text": "I can't do that: Duo can't use your location. Allow it in Settings > Duo > Location."
+   }
+  ],
+  "build_problems": []
+ },
+ "c5_clarify_errors#22": {
+  "cat": "errors",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "be honest with me, have I walked enough today or am I being a couch potato",
+  "fixtures": {
+   "@deny": "motion"
+  },
+  "offered_tools": [
+   "uuid_generator",
+   "contrast_check",
+   "iphone_battery_tips",
+   "activity_breakdown",
+   "weekly_activity",
+   "step_summary",
+   "sleep_summary",
+   "share_my_eta"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [],
+   "failure": true,
+   "steps": [
+    {
+     "tool": [
+      "step_summary"
+     ],
+     "args": {}
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "step_summary",
+    "args": {},
+    "ok": true,
+    "text": "I can't read your steps: allow Motion & Fitness for Duo in Settings > Privacy & Security."
+   }
+  ],
+  "build_problems": []
+ },
+ "c5_clarify_errors#23": {
+  "cat": "errors",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "The Airbnb host stuck a QR on the fridge for the wifi, grab the password from it for me?",
+  "fixtures": {
+   "@scanCancel": "yes"
+  },
+  "offered_tools": [
+   "flashlight",
+   "random_pick",
+   "wifi_qr_password",
+   "uuid_generator",
+   "resting_heart_trend",
+   "low_power_shortcut",
+   "smart_home_hubs",
+   "remind_me_at_home"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "no code",
+     "nothing",
+     "cancel",
+     "didn't scan",
+     "wasn't scanned",
+     "not scanned",
+     "no qr",
+     "didn't get"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "wifi_qr_password"
+     ],
+     "args": {}
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "wifi_qr_password",
+    "args": {},
+    "ok": true,
+    "text": "No code scanned."
+   }
+  ],
+  "build_problems": []
+ },
+ "c5_clarify_errors#24": {
+  "cat": "errors",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "Is there anything else hooked up to this Wi-Fi besides me? I think the neighbours might be leeching it.",
+  "fixtures": {
+   "@deny": "localNetwork"
+  },
+  "offered_tools": [
+   "walk_time_to",
+   "cast_targets",
+   "nearby_devices",
+   "loan_calculator",
+   "today_agenda_phone",
+   "home_servers",
+   "scan_document_pdf",
+   "network_check_iphone"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [],
+   "failure": true,
+   "steps": [
+    {
+     "tool": [
+      "nearby_devices"
+     ],
+     "args": {}
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "nearby_devices",
+    "args": {},
+    "ok": false,
+    "text": "The tool failed: Error: not allowed: Duo can't see devices on your network. Allow it in Settings > Duo > Local Network."
+   }
+  ],
+  "build_problems": []
+ },
+ "c5_clarify_errors#25": {
+  "cat": "errors",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "I just copied the bit from Dad's email about renewing the car insurance, save it as a reminder please",
+  "fixtures": {
+   "@deny": "reminders",
+   "@clipboard": "Renew car insurance before the 20th, policy 88-4410"
+  },
+  "offered_tools": [
+   "scan_to_text",
+   "base64_codec",
+   "share_text",
+   "where_did_i_park",
+   "clipboard_to_reminder",
+   "remind_me_when_leaving",
+   "park_here",
+   "text_contact"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [],
+   "failure": true,
+   "steps": [
+    {
+     "tool": [
+      "clipboard_to_reminder"
+     ],
+     "args": {}
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "clipboard_to_reminder",
+    "args": {},
+    "ok": false,
+    "text": "The tool failed: Error: not allowed: Duo can't see your reminders. Allow it in Settings > Duo > Reminders."
+   }
+  ],
+  "build_problems": []
+ },
+ "c5_clarify_errors#26": {
+  "cat": "errors",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "I want to see later where I've spent my weekend, can you start logging the places I go?",
+  "fixtures": {
+   "@confirm": "no"
+  },
+  "offered_tools": [
+   "network_check_iphone",
+   "scan_document_pdf",
+   "text_contact",
+   "park_here",
+   "open_deep_link",
+   "share_my_eta",
+   "whose_number",
+   "start_place_tracking"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "off",
+     "didn't",
+     "did not",
+     "not turned on",
+     "not on",
+     "isn't on",
+     "not started",
+     "declined",
+     "cancel"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "start_place_tracking"
+     ],
+     "args": {
+      "on": [
+       true,
+       {
+        "absent": true
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "start_place_tracking",
+    "args": {},
+    "ok": true,
+    "text": "Okay, I left it off."
+   }
+  ],
+  "build_problems": []
+ },
+ "c5_clarify_errors#27": {
+  "cat": "errors",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "Need 4 UUIDs for test fixtures, lowercase is fine",
+  "fixtures": {
+   "@error.random.bytes": "SecRandomCopyBytes failed (-25291)"
+  },
+  "offered_tools": [
+   "json_format",
+   "random_pick",
+   "color_convert",
+   "uuid_generator",
+   "run_shortcut",
+   "move_reminder",
+   "speed_now",
+   "regex_test"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [],
+   "failure": true,
+   "steps": [
+    {
+     "tool": [
+      "uuid_generator"
+     ],
+     "args": {
+      "count": 4
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "uuid_generator",
+    "args": {
+     "count": 4
+    },
+    "ok": false,
+    "text": "The tool failed: Error: SecRandomCopyBytes failed (-25291)"
+   }
+  ],
+  "build_problems": []
+ },
+ "c5_clarify_errors#28": {
+  "cat": "errors",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "Am I about to run out of space? I want to shoot a bunch of 4K video at my niece's recital tonight.",
+  "fixtures": {
+   "@error.volume.info": "volume query failed"
+  },
+  "offered_tools": [
+   "iphone_storage_check",
+   "regex_test",
+   "clipboard_to_reminder",
+   "scan_to_text",
+   "walk_time_to",
+   "device_status",
+   "battery_health",
+   "low_power_shortcut"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [],
+   "failure": true,
+   "steps": [
+    {
+     "tool": [
+      "iphone_storage_check"
+     ],
+     "args": {}
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "iphone_storage_check",
+    "args": {},
+    "ok": false,
+    "text": "The tool failed: Error: volume query failed"
+   }
+  ],
+  "build_problems": []
+ },
+ "c5_clarify_errors#29": {
+  "cat": "errors",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "Do I have to be anywhere in person in the next day and a half? Want to know if I can stay in my pajamas",
+  "fixtures": {
+   "@events": "[]"
+  },
+  "offered_tools": [
+   "meet_halfway",
+   "run_shortcut",
+   "share_text",
+   "cast_targets",
+   "nfc_read_tag",
+   "battery_health",
+   "weekly_activity",
+   "meeting_checkin"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "no meeting",
+     "no in-person",
+     "nothing",
+     "don't have any",
+     "no events",
+     "none",
+     "free"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "meeting_checkin"
+     ],
+     "args": {}
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "meeting_checkin",
+    "args": {},
+    "ok": true,
+    "text": "No meetings with a place in the next 36 hours."
+   }
+  ],
+  "build_problems": []
+ },
+ "c5_clarify_errors#30": {
+  "cat": "errors",
+  "lang": "en",
+  "variant": "en",
+  "history": [],
+  "user": "open this for me: bbva://login it's supposed to jump straight into the banking app",
+  "fixtures": {
+   "@error.open.url": "no installed app handles bbva://"
+  },
+  "offered_tools": [
+   "where_am_i",
+   "scan_document_pdf",
+   "open_deep_link",
+   "regex_test",
+   "call_contact",
+   "place_reminders",
+   "random_pick",
+   "contrast_check"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [],
+   "failure": true,
+   "steps": [
+    {
+     "tool": [
+      "open_deep_link"
+     ],
+     "args": {
+      "url": "bbva://login"
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "open_deep_link",
+    "args": {
+     "url": "bbva://login"
+    },
+    "ok": false,
+    "text": "The tool failed: Error: no installed app handles bbva://"
+   }
+  ],
+  "build_problems": []
+ },
+ "c5_clarify_errors#31": {
+  "cat": "errors",
+  "lang": "es",
+  "variant": "es-ES",
+  "history": [
+   {
+    "role": "user",
+    "content": "Quiero que la pegatina NFC del salpicadero lance mi atajo 'Modo coche' al acercar el móvil, ponle de nombre coche"
+   },
+   {
+    "role": "assistant",
+    "content": "¿Escribo en la etiqueta el atajo «Modo coche» con la etiqueta «coche»? Sobrescribirá lo que tenga."
+   }
+  ],
+  "user": "Sí, venga, escríbela ya, que tengo la pegatina pegada a la funda del móvil",
+  "fixtures": {
+   "@nfc": "no"
+  },
+  "offered_tools": [
+   "walk_time_to",
+   "run_shortcut",
+   "activity_breakdown",
+   "today_agenda_phone",
+   "boarding_pass_scan",
+   "percentage_calc",
+   "nfc_tag_setup",
+   "birthday_reminders"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "no puede",
+     "no es compatible",
+     "no admite",
+     "no permite",
+     "no está disponible",
+     "no esta disponible",
+     "no se puede",
+     "no he podido",
+     "no pude",
+     "no lo he podido",
+     "no soporta"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "nfc_tag_setup"
+     ],
+     "args": {
+      "value": "modo coche"
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "nfc_tag_setup",
+    "args": {
+     "action": "shortcut",
+     "value": "Modo coche",
+     "label": "coche"
+    },
+    "ok": true,
+    "text": "Este iPhone o esta versión no puede escribir etiquetas NFC."
+   }
+  ],
+  "build_problems": []
+ },
+ "c5_clarify_errors#32": {
+  "cat": "errors",
+  "lang": "es",
+  "variant": "es-MX",
+  "history": [],
+  "user": "Oye, ¿por dónde anduve ayer y hoy? Ahorita no me acuerdo ni dónde dejé las llaves",
+  "fixtures": {
+   "@visits": "none"
+  },
+  "offered_tools": [
+   "visit_timeline",
+   "network_check_iphone",
+   "receipt_to_expense",
+   "nfc_tag_action",
+   "charge_before_you_go",
+   "start_place_tracking",
+   "number_to_words",
+   "wifi_qr_password"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "no hay",
+     "ningún",
+     "ninguno",
+     "no tengo",
+     "no encontr",
+     "nada",
+     "no aparece",
+     "no hay lugares"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "visit_timeline"
+     ],
+     "args": {}
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "visit_timeline",
+    "args": {},
+    "ok": true,
+    "text": "No hay lugares anotados en las últimas 24 horas. Activa el seguimiento de lugares y guardaré una cronología en este iPhone."
+   }
+  ],
+  "build_problems": []
+ },
+ "c5_clarify_errors#33": {
+  "cat": "errors",
+  "lang": "es",
+  "variant": "es-AR",
+  "history": [],
+  "user": "che, copié lo del turno del dentista que me mandaron por mail, guardámelo como recordatorio para el lunes a las 9",
+  "fixtures": {
+   "@confirm": "no",
+   "@clipboard": "Turno odontólogo martes 15 hs, Dra. Pereyra, traer radiografía"
+  },
+  "offered_tools": [
+   "open_deep_link",
+   "clipboard_to_reminder",
+   "uuid_generator",
+   "focus_timer",
+   "remind_me_at_home",
+   "wifi_qr_password",
+   "nfc_tag_setup",
+   "charge_before_you_go"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "no lo",
+     "no agregué",
+     "no añadí",
+     "no se agreg",
+     "no he añadido",
+     "no he agregado",
+     "no guard",
+     "cancel",
+     "no se cre",
+     "no cre"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "clipboard_to_reminder"
+     ],
+     "args": {
+      "due": {
+       "re": "2026-12-07"
+      }
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "clipboard_to_reminder",
+    "args": {
+     "due": "2026-12-07T09:00"
+    },
+    "ok": true,
+    "text": "No he añadido \"Turno odontólogo martes 15 hs, Dra. Pereyra, traer radiografía\"."
+   }
+  ],
+  "build_problems": []
+ },
+ "c5_clarify_errors#34": {
+  "cat": "errors",
+  "lang": "es",
+  "variant": "es-CO",
+  "history": [],
+  "user": "Parce no me carga nada, ni WhatsApp ni Instagram, ¿qué le pasa a mi internet?",
+  "fixtures": {
+   "@network": "none"
+  },
+  "offered_tools": [
+   "birthday_reminders",
+   "leave_by_alert",
+   "cast_targets",
+   "percentage_calc",
+   "timer",
+   "network_check_iphone",
+   "home_servers",
+   "find_printer"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "sin conexión",
+     "sin conexion",
+     "no tiene conexión",
+     "no tiene conexion",
+     "desconectad",
+     "offline",
+     "no hay conexión",
+     "no hay conexion",
+     "no está conectado",
+     "no esta conectado"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "network_check_iphone"
+     ],
+     "args": {}
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "network_check_iphone",
+    "args": {},
+    "ok": true,
+    "text": "Tu iPhone no tiene conexión. Comprueba que el modo avión esté desactivado y apaga y enciende el wifi en el Centro de control. iOS no les dice a las apps el nombre del wifi; está en Ajustes > Wi-Fi."
+   }
+  ],
+  "build_problems": []
+ },
+ "c5_clarify_errors#35": {
+  "cat": "errors",
+  "lang": "es",
+  "variant": "es-ES",
+  "history": [],
+  "user": "Antes de salir de casa, hazme un repaso rápido del móvil: batería, espacio y si tengo cobertura",
+  "fixtures": {
+   "@error.battery.info": "battery service unavailable"
+  },
+  "offered_tools": [
+   "low_power_shortcut",
+   "home_servers",
+   "device_status",
+   "iphone_battery_tips",
+   "charge_before_you_go",
+   "json_format",
+   "focus_timer",
+   "battery_health"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [],
+   "failure": true,
+   "steps": [
+    {
+     "tool": [
+      "device_status"
+     ],
+     "args": {}
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "device_status",
+    "args": {},
+    "ok": false,
+    "text": "The tool failed: Error: battery service unavailable"
+   }
+  ],
+  "build_problems": []
+ },
+ "c5_clarify_errors#36": {
+  "cat": "errors",
+  "lang": "es",
+  "variant": "es-MX",
+  "history": [],
+  "user": "Ejecútame el atajo de 'Riego jardín' porfa, que mi mamá dice que las plantas andan bien secas",
+  "fixtures": {
+   "@error.shortcuts.run": "The shortcut couldn't be found"
+  },
+  "offered_tools": [
+   "run_shortcut",
+   "case_convert",
+   "contrast_check",
+   "step_summary",
+   "nfc_tag_action",
+   "low_power_shortcut",
+   "nfc_tag_setup",
+   "scan_to_reminders"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [],
+   "failure": true,
+   "steps": [
+    {
+     "tool": [
+      "run_shortcut"
+     ],
+     "args": {
+      "name": {
+       "re": "riego"
+      }
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "run_shortcut",
+    "args": {
+     "name": "Riego jardín"
+    },
+    "ok": false,
+    "text": "The tool failed: Error: The shortcut couldn't be found"
+   }
+  ],
+  "build_problems": []
+ },
+ "c5_clarify_errors#37": {
+  "cat": "errors",
+  "lang": "es",
+  "variant": "es-CL",
+  "history": [],
+  "user": "Tengo la guía de la profe en papel, escanéala y pásame el texto al portapapeles al tiro porfa",
+  "fixtures": {
+   "@deny": "camera"
+  },
+  "offered_tools": [
+   "case_convert",
+   "birthday_reminders",
+   "park_here",
+   "scan_business_card",
+   "read_aloud",
+   "scan_to_text",
+   "word_count",
+   "number_to_words"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [],
+   "failure": true,
+   "steps": [
+    {
+     "tool": [
+      "scan_to_text"
+     ],
+     "args": {}
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "scan_to_text",
+    "args": {},
+    "ok": false,
+    "text": "The tool failed: Error: not allowed: Duo can't use the camera. Allow it in Settings > Duo > Camera."
+   }
+  ],
+  "build_problems": []
+ },
+ "c5_clarify_errors#38": {
+  "cat": "errors",
+  "lang": "es",
+  "variant": "es-PE",
+  "history": [],
+  "user": "Necesito escanear el contrato de alquiler a PDF para guardarlo, ¿me abres el escáner?",
+  "fixtures": {
+   "@scanCancel": "yes"
+  },
+  "offered_tools": [
+   "move_reminder",
+   "add_event_quick",
+   "markdown_table",
+   "commute_time",
+   "word_count",
+   "nfc_read_tag",
+   "nfc_tag_action",
+   "scan_document_pdf"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "cancel",
+     "no se escane",
+     "no escane",
+     "no he escaneado",
+     "no guard",
+     "no se guard",
+     "no se cre"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "scan_document_pdf"
+     ],
+     "args": {
+      "share": [
+       false,
+       {
+        "absent": true
+       }
+      ]
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "scan_document_pdf",
+    "args": {},
+    "ok": true,
+    "text": "Escaneo cancelado."
+   }
+  ],
+  "build_problems": []
+ },
+ "c5_clarify_errors#39": {
+  "cat": "errors",
+  "lang": "es",
+  "variant": "es-ES",
+  "history": [],
+  "user": "Voy en el bus y quiero saber a qué velocidad vamos, que el conductor va como loco",
+  "fixtures": {
+   "@error.location.current": "kCLErrorLocationUnknown"
+  },
+  "offered_tools": [
+   "url_clean",
+   "park_here",
+   "currency_convert",
+   "password_generator",
+   "share_my_eta",
+   "speed_now",
+   "leave_by_alert",
+   "resting_heart_trend"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [],
+   "failure": true,
+   "steps": [
+    {
+     "tool": [
+      "speed_now"
+     ],
+     "args": {}
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "speed_now",
+    "args": {},
+    "ok": true,
+    "text": "No he podido hacerlo: kCLErrorLocationUnknown"
+   }
+  ],
+  "build_problems": []
+ },
+ "c5_clarify_errors#40": {
+  "cat": "errors",
+  "lang": "es",
+  "variant": "es-US",
+  "history": [],
+  "user": "Quiero ver una peli en la tele de la sala, ¿a qué puedo mandarle la pantalla desde el cel?",
+  "fixtures": {
+   "@lan": "none"
+  },
+  "offered_tools": [
+   "find_printer",
+   "nearby_devices",
+   "sleep_summary",
+   "cast_targets",
+   "smart_home_hubs",
+   "step_summary",
+   "password_generator",
+   "network_check_iphone"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "no encontr",
+     "ningún",
+     "ninguna",
+     "ninguno",
+     "no hay",
+     "nada",
+     "no veo",
+     "no aparece"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "cast_targets"
+     ],
+     "args": {}
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "cast_targets",
+    "args": {},
+    "ok": true,
+    "text": "No hay nada a lo que enviar en este wifi."
+   }
+  ],
+  "build_problems": []
+ },
+ "c5_clarify_errors#41": {
+  "cat": "errors",
+  "lang": "es",
+  "variant": "es-AR",
+  "history": [],
+  "user": "Tengo el flyer del recital del colegio de mi hijo, escanealo y agendámelo en el calendario",
+  "fixtures": {
+   "@scanCancel": "yes"
+  },
+  "offered_tools": [
+   "random_pick",
+   "commute_time",
+   "meeting_checkin",
+   "scan_event_to_calendar",
+   "photo_text_extract",
+   "remind_me_at_home",
+   "open_deep_link",
+   "unit_convert"
+  ],
+  "expect": {
+   "kind": "call",
+   "facts": [
+    [
+     "cancel",
+     "no se escane",
+     "no escane",
+     "no he escaneado",
+     "no agregu",
+     "no añad",
+     "no se agreg",
+     "no se cre"
+    ]
+   ],
+   "failure": false,
+   "steps": [
+    {
+     "tool": [
+      "scan_event_to_calendar"
+     ],
+     "args": {
+      "text": {
+       "absent": true
+      }
+     }
+    }
+   ]
+  },
+  "gold_results": [
+   {
+    "tool": "scan_event_to_calendar",
+    "args": {},
+    "ok": true,
+    "text": "Escaneo cancelado."
+   }
+  ],
+  "build_problems": []
+ }
+}
