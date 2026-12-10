@@ -85,6 +85,20 @@ The gain comes from not offering tools nobody needs (none 65.5 to 90.5, near-mis
 
 For reference, Duo's own Qwen3.5-4B student trained on Claude-written rows (not this entry, not Halo) reaches 0.958 on the 240; trained on GLM-5 rows only it reached 0.871.
 
+### Independent rerun and a stricter overlap check
+
+A second agent that did not build the model reran the eval on the published adapter (branch `verify-mac`, `verification/README.md`): 240 held-out 73.2 to 88.2, check-76 75.0 to 89.9, and a new fresh seed 104 that nobody had used, 81.0 to 93.0 (3 seeds each).
+
+Our overlap filter (exact and word-set Jaccard) finds no training prompt near any eval case. A stricter check (difflib ratio 0.85 or more on the user turn) flags a few eval cases with a similar training prompt: 4 of the 240, 5 of the 76 and 4 of fresh seed 104. Scores with and without those cases (verifier job, 3 seeds, `results/near-dup-rescore/report.txt`):
+
+| Set | Base, all | Base, without flagged | Adapter, all | Adapter, without flagged |
+|---|---|---|---|---|
+| 240 held-out | 73.2 | 73.2 (236) | 88.2 | 88.4 (236) |
+| check-76 | 75.0 | 74.6 (71) | 89.9 | 90.6 (71) |
+| fresh seed 104 | 81.0 | 80.2 (96) | 93.0 | 93.8 (96) |
+
+The gain does not come from those cases.
+
 ### General check (run 2b, `results/general-run2b/`)
 
 | Benchmark | n | Base | Adapter | Delta [95% CI] |

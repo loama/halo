@@ -1,0 +1,784 @@
+{
+  "hashes": {
+    "adapter": {
+      "adapter_config.json": {
+        "recorded": "2b6d002ae3799e18a38e20e7abcf1e5a3b4db71e9fc510c42d2fcfcdd07b76c1",
+        "hub_manifest": "2b6d002ae3799e18a38e20e7abcf1e5a3b4db71e9fc510c42d2fcfcdd07b76c1",
+        "hub_bytes": "2b6d002ae3799e18a38e20e7abcf1e5a3b4db71e9fc510c42d2fcfcdd07b76c1",
+        "checkpoint_bytes": "2b6d002ae3799e18a38e20e7abcf1e5a3b4db71e9fc510c42d2fcfcdd07b76c1",
+        "match": true
+      },
+      "adapter_model.safetensors": {
+        "recorded": "2fe8d139f444933593587e540f5b39f3dc21f73b37cead53756f356952781d1c",
+        "hub_manifest": "2fe8d139f444933593587e540f5b39f3dc21f73b37cead53756f356952781d1c",
+        "hub_bytes": "2fe8d139f444933593587e540f5b39f3dc21f73b37cead53756f356952781d1c",
+        "checkpoint_bytes": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "match": false
+      }
+    },
+    "eval": {
+      "check-76-cases.jsonl": {
+        "git_bytes": "cfad5afe422ec046fd76ebeb2248bf576a871d70042ffda41fe4e30c4ad4db16",
+        "hub_bytes": "cfad5afe422ec046fd76ebeb2248bf576a871d70042ffda41fe4e30c4ad4db16",
+        "match": true
+      },
+      "check-76-prompts.jsonl": {
+        "git_bytes": "17bcfd4a46e182abdacb42dee417dcf98458a0213cfc90de839444b0b7bc84dc",
+        "hub_bytes": "17bcfd4a46e182abdacb42dee417dcf98458a0213cfc90de839444b0b7bc84dc",
+        "match": true,
+        "pinned_renderer": "17bcfd4a46e182abdacb42dee417dcf98458a0213cfc90de839444b0b7bc84dc"
+      },
+      "eval-240-cases.jsonl": {
+        "git_bytes": "8f6793ad9671215d7cb3fc901d5875efe43bf311515026199ed4ce1b32946ee4",
+        "hub_bytes": "8f6793ad9671215d7cb3fc901d5875efe43bf311515026199ed4ce1b32946ee4",
+        "match": true
+      },
+      "eval-240-prompts.jsonl": {
+        "git_bytes": "58fd734827a8619f85b89318e313cd9d1b3ba952899fc9285172f7a10d8951ed",
+        "hub_bytes": "58fd734827a8619f85b89318e313cd9d1b3ba952899fc9285172f7a10d8951ed",
+        "match": true,
+        "pinned_renderer": "58fd734827a8619f85b89318e313cd9d1b3ba952899fc9285172f7a10d8951ed"
+      },
+      "fresh-seed101.jsonl": {
+        "pinned_generator": "e8f9557927e5b2123930c6d6210bf745eebca8a8a0624f4cecfd6a31caf940a1",
+        "hub_bytes": "e8f9557927e5b2123930c6d6210bf745eebca8a8a0624f4cecfd6a31caf940a1",
+        "match": true,
+        "json_match": true
+      },
+      "fresh-seed102.jsonl": {
+        "pinned_generator": "105898e7a471a521cb374adf33bec138fff2f9c962a5696649beeebf2f307b79",
+        "hub_bytes": "105898e7a471a521cb374adf33bec138fff2f9c962a5696649beeebf2f307b79",
+        "match": true,
+        "json_match": true
+      },
+      "fresh-seed103.jsonl": {
+        "pinned_generator": "8b70ad398b6b2fbe95c42a370762bf85a0246fc4610cf0abef0f43dee002fae0",
+        "hub_bytes": "8b70ad398b6b2fbe95c42a370762bf85a0246fc4610cf0abef0f43dee002fae0",
+        "match": true,
+        "json_match": true
+      }
+    }
+  },
+  "provenance": {
+    "train-if1000.jsonl": {
+      "rows": 4388,
+      "teachers": {
+        "deepseek.v3.2": 1126,
+        "z-ai/glm-5": 1135,
+        "moonshotai.kimi-k2.5": 1127,
+        "HuggingFaceTB/smoltalk smol-constraints (Qwen2.5-72B-Instruct)": 1000
+      },
+      "missing_or_unexpected_teachers": [],
+      "sample_seed": 104,
+      "sample": [
+        {
+          "id": "tr-glm5-0044-02",
+          "teacher": "z-ai/glm-5"
+        },
+        {
+          "id": "tr-glm5-0077-03",
+          "teacher": "z-ai/glm-5"
+        },
+        {
+          "id": "tr-v3.2-0031-08",
+          "teacher": "deepseek.v3.2"
+        },
+        {
+          "id": "tr-kimi-k2.5-0108-04",
+          "teacher": "moonshotai.kimi-k2.5"
+        },
+        {
+          "id": "smol-0650",
+          "teacher": "HuggingFaceTB/smoltalk smol-constraints (Qwen2.5-72B-Instruct)"
+        },
+        {
+          "id": "tr-glm5-0084-11",
+          "teacher": "z-ai/glm-5"
+        },
+        {
+          "id": "smol-0081",
+          "teacher": "HuggingFaceTB/smoltalk smol-constraints (Qwen2.5-72B-Instruct)"
+        },
+        {
+          "id": "tr-kimi-k2.5-0015-11",
+          "teacher": "moonshotai.kimi-k2.5"
+        },
+        {
+          "id": "tr-glm5-0075-05",
+          "teacher": "z-ai/glm-5"
+        },
+        {
+          "id": "tr-kimi-k2.5-0031-03",
+          "teacher": "moonshotai.kimi-k2.5"
+        },
+        {
+          "id": "tr-glm5-0107-12",
+          "teacher": "z-ai/glm-5"
+        },
+        {
+          "id": "tr-glm5-0076-06",
+          "teacher": "z-ai/glm-5"
+        },
+        {
+          "id": "tr-kimi-k2.5-0084-03",
+          "teacher": "moonshotai.kimi-k2.5"
+        },
+        {
+          "id": "tr-glm5-0004-07",
+          "teacher": "z-ai/glm-5"
+        },
+        {
+          "id": "tr-glm5-0077-00",
+          "teacher": "z-ai/glm-5"
+        },
+        {
+          "id": "tr-v3.2-0103-02",
+          "teacher": "deepseek.v3.2"
+        },
+        {
+          "id": "tr-kimi-k2.5-0082-02",
+          "teacher": "moonshotai.kimi-k2.5"
+        },
+        {
+          "id": "smol-0798",
+          "teacher": "HuggingFaceTB/smoltalk smol-constraints (Qwen2.5-72B-Instruct)"
+        },
+        {
+          "id": "tr-glm5-0044-01",
+          "teacher": "z-ai/glm-5"
+        },
+        {
+          "id": "tr-kimi-k2.5-0049-10",
+          "teacher": "moonshotai.kimi-k2.5"
+        },
+        {
+          "id": "tr-kimi-k2.5-0056-01",
+          "teacher": "moonshotai.kimi-k2.5"
+        },
+        {
+          "id": "tr-kimi-k2.5-0109-04",
+          "teacher": "moonshotai.kimi-k2.5"
+        },
+        {
+          "id": "tr-v3.2-0056-02",
+          "teacher": "deepseek.v3.2"
+        },
+        {
+          "id": "tr-glm5-0091-05",
+          "teacher": "z-ai/glm-5"
+        },
+        {
+          "id": "tr-kimi-k2.5-0043-01",
+          "teacher": "moonshotai.kimi-k2.5"
+        },
+        {
+          "id": "tr-v3.2-0076-06",
+          "teacher": "deepseek.v3.2"
+        },
+        {
+          "id": "tr-v3.2-0085-05",
+          "teacher": "deepseek.v3.2"
+        },
+        {
+          "id": "tr-glm5-0106-03",
+          "teacher": "z-ai/glm-5"
+        },
+        {
+          "id": "tr-kimi-k2.5-0065-09",
+          "teacher": "moonshotai.kimi-k2.5"
+        },
+        {
+          "id": "tr-glm5-0084-04",
+          "teacher": "z-ai/glm-5"
+        },
+        {
+          "id": "tr-v3.2-0026-07",
+          "teacher": "deepseek.v3.2"
+        },
+        {
+          "id": "smol-0807",
+          "teacher": "HuggingFaceTB/smoltalk smol-constraints (Qwen2.5-72B-Instruct)"
+        },
+        {
+          "id": "tr-v3.2-0027-06",
+          "teacher": "deepseek.v3.2"
+        },
+        {
+          "id": "smol-0686",
+          "teacher": "HuggingFaceTB/smoltalk smol-constraints (Qwen2.5-72B-Instruct)"
+        },
+        {
+          "id": "tr-kimi-k2.5-0031-06",
+          "teacher": "moonshotai.kimi-k2.5"
+        },
+        {
+          "id": "tr-v3.2-0097-07",
+          "teacher": "deepseek.v3.2"
+        },
+        {
+          "id": "tr-kimi-k2.5-0106-00",
+          "teacher": "moonshotai.kimi-k2.5"
+        },
+        {
+          "id": "tr-glm5-0020-05",
+          "teacher": "z-ai/glm-5"
+        },
+        {
+          "id": "tr-kimi-k2.5-0024-09",
+          "teacher": "moonshotai.kimi-k2.5"
+        },
+        {
+          "id": "tr-kimi-k2.5-0073-04",
+          "teacher": "moonshotai.kimi-k2.5"
+        },
+        {
+          "id": "smol-0125",
+          "teacher": "HuggingFaceTB/smoltalk smol-constraints (Qwen2.5-72B-Instruct)"
+        },
+        {
+          "id": "tr-kimi-k2.5-0061-05",
+          "teacher": "moonshotai.kimi-k2.5"
+        },
+        {
+          "id": "tr-kimi-k2.5-0109-00",
+          "teacher": "moonshotai.kimi-k2.5"
+        },
+        {
+          "id": "smol-0625",
+          "teacher": "HuggingFaceTB/smoltalk smol-constraints (Qwen2.5-72B-Instruct)"
+        },
+        {
+          "id": "tr-glm5-0041-09",
+          "teacher": "z-ai/glm-5"
+        },
+        {
+          "id": "tr-glm5-0000-03",
+          "teacher": "z-ai/glm-5"
+        },
+        {
+          "id": "tr-v3.2-0106-01",
+          "teacher": "deepseek.v3.2"
+        },
+        {
+          "id": "tr-v3.2-0074-10",
+          "teacher": "deepseek.v3.2"
+        },
+        {
+          "id": "smol-0014",
+          "teacher": "HuggingFaceTB/smoltalk smol-constraints (Qwen2.5-72B-Instruct)"
+        },
+        {
+          "id": "smol-0382",
+          "teacher": "HuggingFaceTB/smoltalk smol-constraints (Qwen2.5-72B-Instruct)"
+        }
+      ],
+      "mentions": [
+        {
+          "id": "tr-kimi-k2.5-0014-04",
+          "fields": [
+            "messages[1].content"
+          ]
+        }
+      ]
+    },
+    "train.jsonl": {
+      "rows": 3688,
+      "teachers": {
+        "moonshotai.kimi-k2.5": 1127,
+        "deepseek.v3.2": 1126,
+        "HuggingFaceTB/smoltalk smol-constraints (Qwen2.5-72B-Instruct)": 300,
+        "z-ai/glm-5": 1135
+      },
+      "missing_or_unexpected_teachers": [],
+      "sample_seed": 104,
+      "sample": [
+        {
+          "id": "tr-glm5-0047-01",
+          "teacher": "z-ai/glm-5"
+        },
+        {
+          "id": "tr-kimi-k2.5-0017-04",
+          "teacher": "moonshotai.kimi-k2.5"
+        },
+        {
+          "id": "tr-v3.2-0073-06",
+          "teacher": "deepseek.v3.2"
+        },
+        {
+          "id": "tr-v3.2-0042-03",
+          "teacher": "deepseek.v3.2"
+        },
+        {
+          "id": "tr-kimi-k2.5-0071-06",
+          "teacher": "moonshotai.kimi-k2.5"
+        },
+        {
+          "id": "tr-kimi-k2.5-0071-02",
+          "teacher": "moonshotai.kimi-k2.5"
+        },
+        {
+          "id": "tr-kimi-k2.5-0076-04",
+          "teacher": "moonshotai.kimi-k2.5"
+        },
+        {
+          "id": "tr-glm5-0002-05",
+          "teacher": "z-ai/glm-5"
+        },
+        {
+          "id": "tr-kimi-k2.5-0090-05",
+          "teacher": "moonshotai.kimi-k2.5"
+        },
+        {
+          "id": "tr-kimi-k2.5-0074-06",
+          "teacher": "moonshotai.kimi-k2.5"
+        },
+        {
+          "id": "tr-v3.2-0066-03",
+          "teacher": "deepseek.v3.2"
+        },
+        {
+          "id": "tr-v3.2-0030-05",
+          "teacher": "deepseek.v3.2"
+        },
+        {
+          "id": "tr-kimi-k2.5-0027-04",
+          "teacher": "moonshotai.kimi-k2.5"
+        },
+        {
+          "id": "tr-glm5-0002-07",
+          "teacher": "z-ai/glm-5"
+        },
+        {
+          "id": "tr-v3.2-0063-06",
+          "teacher": "deepseek.v3.2"
+        },
+        {
+          "id": "tr-glm5-0058-08",
+          "teacher": "z-ai/glm-5"
+        },
+        {
+          "id": "tr-glm5-0038-03",
+          "teacher": "z-ai/glm-5"
+        },
+        {
+          "id": "tr-glm5-0064-05",
+          "teacher": "z-ai/glm-5"
+        },
+        {
+          "id": "tr-kimi-k2.5-0034-06",
+          "teacher": "moonshotai.kimi-k2.5"
+        },
+        {
+          "id": "tr-kimi-k2.5-0016-07",
+          "teacher": "moonshotai.kimi-k2.5"
+        },
+        {
+          "id": "tr-v3.2-0076-07",
+          "teacher": "deepseek.v3.2"
+        },
+        {
+          "id": "tr-glm5-0100-00",
+          "teacher": "z-ai/glm-5"
+        },
+        {
+          "id": "tr-glm5-0086-11",
+          "teacher": "z-ai/glm-5"
+        },
+        {
+          "id": "tr-kimi-k2.5-0089-02",
+          "teacher": "moonshotai.kimi-k2.5"
+        },
+        {
+          "id": "tr-v3.2-0043-06",
+          "teacher": "deepseek.v3.2"
+        },
+        {
+          "id": "smol-0117",
+          "teacher": "HuggingFaceTB/smoltalk smol-constraints (Qwen2.5-72B-Instruct)"
+        },
+        {
+          "id": "tr-glm5-0096-09",
+          "teacher": "z-ai/glm-5"
+        },
+        {
+          "id": "tr-kimi-k2.5-0023-01",
+          "teacher": "moonshotai.kimi-k2.5"
+        },
+        {
+          "id": "tr-kimi-k2.5-0079-04",
+          "teacher": "moonshotai.kimi-k2.5"
+        },
+        {
+          "id": "smol-0231",
+          "teacher": "HuggingFaceTB/smoltalk smol-constraints (Qwen2.5-72B-Instruct)"
+        },
+        {
+          "id": "tr-v3.2-0053-00",
+          "teacher": "deepseek.v3.2"
+        },
+        {
+          "id": "smol-0146",
+          "teacher": "HuggingFaceTB/smoltalk smol-constraints (Qwen2.5-72B-Instruct)"
+        },
+        {
+          "id": "tr-glm5-0052-04",
+          "teacher": "z-ai/glm-5"
+        },
+        {
+          "id": "tr-kimi-k2.5-0100-02",
+          "teacher": "moonshotai.kimi-k2.5"
+        },
+        {
+          "id": "tr-glm5-0021-04",
+          "teacher": "z-ai/glm-5"
+        },
+        {
+          "id": "tr-v3.2-0075-07",
+          "teacher": "deepseek.v3.2"
+        },
+        {
+          "id": "tr-kimi-k2.5-0092-09",
+          "teacher": "moonshotai.kimi-k2.5"
+        },
+        {
+          "id": "tr-v3.2-0004-11",
+          "teacher": "deepseek.v3.2"
+        },
+        {
+          "id": "tr-v3.2-0029-07",
+          "teacher": "deepseek.v3.2"
+        },
+        {
+          "id": "smol-0179",
+          "teacher": "HuggingFaceTB/smoltalk smol-constraints (Qwen2.5-72B-Instruct)"
+        },
+        {
+          "id": "tr-v3.2-0038-06",
+          "teacher": "deepseek.v3.2"
+        },
+        {
+          "id": "tr-kimi-k2.5-0080-04",
+          "teacher": "moonshotai.kimi-k2.5"
+        },
+        {
+          "id": "tr-kimi-k2.5-0048-03",
+          "teacher": "moonshotai.kimi-k2.5"
+        },
+        {
+          "id": "tr-kimi-k2.5-0070-03",
+          "teacher": "moonshotai.kimi-k2.5"
+        },
+        {
+          "id": "tr-v3.2-0044-08",
+          "teacher": "deepseek.v3.2"
+        },
+        {
+          "id": "tr-glm5-0067-07",
+          "teacher": "z-ai/glm-5"
+        },
+        {
+          "id": "tr-v3.2-0026-06",
+          "teacher": "deepseek.v3.2"
+        },
+        {
+          "id": "tr-v3.2-0106-06",
+          "teacher": "deepseek.v3.2"
+        },
+        {
+          "id": "tr-v3.2-0021-00",
+          "teacher": "deepseek.v3.2"
+        },
+        {
+          "id": "tr-v3.2-0008-07",
+          "teacher": "deepseek.v3.2"
+        }
+      ],
+      "mentions": [
+        {
+          "id": "tr-kimi-k2.5-0014-04",
+          "fields": [
+            "messages[1].content"
+          ]
+        }
+      ]
+    }
+  },
+  "training_user_turns": 4388,
+  "teacher_disagreements_with_source": [],
+  "source_and_verifier_scan": {
+    "raw/raw-deepseek.jsonl": {
+      "rows": 1248,
+      "mentions": []
+    },
+    "raw/raw-glm5.jsonl": {
+      "rows": 1259,
+      "mentions": []
+    },
+    "raw/raw-kimi.jsonl": {
+      "rows": 1252,
+      "mentions": [
+        {
+          "id": "tr-kimi-k2.5-0014-04",
+          "fields": [
+            "screen"
+          ]
+        }
+      ]
+    },
+    "verify/verify-deepseek.jsonl": {
+      "rows": 1248,
+      "mentions": []
+    },
+    "verify/verify-glm5.jsonl": {
+      "rows": 1259,
+      "mentions": []
+    },
+    "verify/verify-kimi.jsonl": {
+      "rows": 1252,
+      "mentions": []
+    }
+  },
+  "reused_fresh_104_items_ignoring_id_source_and_time": [
+    "fr104-004",
+    "fr104-025",
+    "fr104-041",
+    "fr104-054",
+    "fr104-055",
+    "fr104-060",
+    "fr104-061",
+    "fr104-063",
+    "fr104-065",
+    "fr104-074",
+    "fr104-079",
+    "fr104-081",
+    "fr104-084",
+    "fr104-092"
+  ],
+  "overlap": {
+    "eval-240": {
+      "eval_items": 240,
+      "exact": [],
+      "near_jaccard": [],
+      "near_difflib": [
+        {
+          "train": "tr-kimi-k2.5-0091-03",
+          "turn": 1,
+          "task": "tool",
+          "eval": "ev-w2-028",
+          "similarity": 0.8696
+        },
+        {
+          "train": "tr-kimi-k2.5-0053-08",
+          "turn": 1,
+          "task": "tool",
+          "eval": "ev-w2-028",
+          "similarity": 0.875
+        },
+        {
+          "train": "tr-v3.2-0071-03",
+          "turn": 1,
+          "task": "tool",
+          "eval": "ev-w2-028",
+          "similarity": 0.8846
+        },
+        {
+          "train": "tr-kimi-k2.5-0011-03",
+          "turn": 1,
+          "task": "tool",
+          "eval": "ev-w2-028",
+          "similarity": 0.9167
+        },
+        {
+          "train": "tr-v3.2-0015-03",
+          "turn": 1,
+          "task": "tool",
+          "eval": "ev-w2-028",
+          "similarity": 0.8846
+        },
+        {
+          "train": "tr-v3.2-0004-04",
+          "turn": 1,
+          "task": "tool",
+          "eval": "ev-w1-016",
+          "similarity": 0.8519
+        },
+        {
+          "train": "tr-glm5-0096-03",
+          "turn": 1,
+          "task": "tool",
+          "eval": "ev-w5-030",
+          "similarity": 0.8913
+        },
+        {
+          "train": "tr-v3.2-0069-05",
+          "turn": 1,
+          "task": "tool",
+          "eval": "ev-w1-016",
+          "similarity": 0.8519
+        },
+        {
+          "train": "tr-glm5-0021-03",
+          "turn": 1,
+          "task": "tool",
+          "eval": "ev-w1-018",
+          "similarity": 0.8966
+        },
+        {
+          "train": "tr-v3.2-0051-02",
+          "turn": 1,
+          "task": "tool",
+          "eval": "ev-w1-016",
+          "similarity": 0.9
+        },
+        {
+          "train": "tr-kimi-k2.5-0080-05",
+          "turn": 1,
+          "task": "tool",
+          "eval": "ev-w1-016",
+          "similarity": 0.8511
+        },
+        {
+          "train": "tr-v3.2-0085-02",
+          "turn": 1,
+          "task": "tool",
+          "eval": "ev-w2-028",
+          "similarity": 0.9091
+        }
+      ]
+    },
+    "check-76": {
+      "eval_items": 76,
+      "exact": [],
+      "near_jaccard": [],
+      "near_difflib": [
+        {
+          "train": "tr-glm5-0074-07",
+          "turn": 1,
+          "task": "tool",
+          "eval": "ev-t-010",
+          "similarity": 0.9524
+        },
+        {
+          "train": "tr-glm5-0105-10",
+          "turn": 1,
+          "task": "tool",
+          "eval": "ev-t-026",
+          "similarity": 0.9054
+        },
+        {
+          "train": "tr-kimi-k2.5-0108-09",
+          "turn": 1,
+          "task": "tool",
+          "eval": "ev-t-021",
+          "similarity": 0.9286
+        },
+        {
+          "train": "tr-v3.2-0098-11",
+          "turn": 1,
+          "task": "tool",
+          "eval": "ev-t-011",
+          "similarity": 0.866
+        },
+        {
+          "train": "tr-kimi-k2.5-0024-04",
+          "turn": 1,
+          "task": "tool",
+          "eval": "ev-t-011",
+          "similarity": 0.8608
+        },
+        {
+          "train": "tr-glm5-0077-07",
+          "turn": 1,
+          "task": "tool",
+          "eval": "ev-t-019",
+          "similarity": 0.9459
+        },
+        {
+          "train": "tr-kimi-k2.5-0056-04",
+          "turn": 1,
+          "task": "tool",
+          "eval": "ev-t-011",
+          "similarity": 0.8608
+        }
+      ]
+    },
+    "fresh-seed104": {
+      "eval_items": 100,
+      "exact": [],
+      "near_jaccard": [],
+      "near_difflib": [
+        {
+          "train": "tr-v3.2-0059-03",
+          "turn": 1,
+          "task": "tool",
+          "eval": "fr104-097",
+          "similarity": 0.8615
+        },
+        {
+          "train": "tr-v3.2-0059-03",
+          "turn": 1,
+          "task": "tool",
+          "eval": "fr104-098",
+          "similarity": 0.8615
+        },
+        {
+          "train": "tr-v3.2-0006-06",
+          "turn": 1,
+          "task": "tool",
+          "eval": "fr104-097",
+          "similarity": 0.8615
+        },
+        {
+          "train": "tr-v3.2-0006-06",
+          "turn": 1,
+          "task": "tool",
+          "eval": "fr104-098",
+          "similarity": 0.8615
+        },
+        {
+          "train": "tr-kimi-k2.5-0108-09",
+          "turn": 1,
+          "task": "tool",
+          "eval": "fr104-047",
+          "similarity": 0.9286
+        },
+        {
+          "train": "tr-v3.2-0009-08",
+          "turn": 1,
+          "task": "tool",
+          "eval": "fr104-055",
+          "similarity": 0.8608
+        },
+        {
+          "train": "tr-kimi-k2.5-0084-04",
+          "turn": 1,
+          "task": "tool",
+          "eval": "fr104-097",
+          "similarity": 0.8667
+        },
+        {
+          "train": "tr-kimi-k2.5-0084-04",
+          "turn": 1,
+          "task": "tool",
+          "eval": "fr104-098",
+          "similarity": 0.8667
+        }
+      ]
+    }
+  },
+  "ifeval": {
+    "n": 200,
+    "base": 84.5,
+    "adapter": 80.5,
+    "delta": -4.0,
+    "ci": [
+      -9.5,
+      1.5
+    ],
+    "wins": 12,
+    "losses": 20,
+    "ties": 168,
+    "per_item_sha256": "79c4aba31ff6c666d94fd4aa0d62081b69e3f06fb9dc113c75f420a3870c566f",
+    "matches_recorded": true
+  }
+}
