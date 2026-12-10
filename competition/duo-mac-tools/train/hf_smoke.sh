@@ -9,12 +9,12 @@ T0=$(date +%s)
 export HF_HOME=/tmp/hf
 cd /code; python3 -c "import halo, transformers, peft; print('halo at', halo.__file__, 'transformers', transformers.__version__, 'peft', peft.__version__)" 2>&1 | tail -1
 nvidia-smi --query-gpu=name,memory.total --format=csv,noheader
-echo "== render check"; python3 train/check_render.py train/smoke_rows.jsonl --n 4 2>&1 | grep -v -E "it/s|B/s|examples/s" | tail -40
+echo "== render check"; python3 train/check_render.py train/smoke_rows.jsonl --n 2 2>&1 | grep -E "^(row|eos|span|[0-9]+/)" | tail -12
 echo "check exit ${PIPESTATUS[0]}"
 echo "== sft smoke"
 OUT=/outputs/duo-mac-tools-sft/$TAG
 mkdir -p $OUT
-sed -e "s#^dataset: .*#dataset: /code/train/smoke_rows.jsonl#" -e "s#^test_size: .*#test_size: 0.0#" train/sft-e4b-lora.yaml > /tmp/sft-smoke.yaml
+sed -e "s#^dataset: .*#dataset: /code/train/smoke_rows.jsonl#" train/sft-e4b-lora.yaml > /tmp/sft-smoke.yaml
 halo launch sft /tmp/sft-smoke.yaml -- --output_dir=$OUT --max_steps=12 --save_strategy=steps --save_steps=12 > /tmp/sft.log 2>&1
 echo "sft exit $?"; grep -v -E "it/s\]|B/s\]" /tmp/sft.log | grep -i -E "warn|error|exclud|lora|trainable|loss|step|memory|attn|sdpa|eos|template|Traceback" | head -80 | cut -c1-300
 tail -30 /tmp/sft.log | cut -c1-300

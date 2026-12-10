@@ -1,0 +1,76 @@
+{"id": "ev-g-008", "text": "{\"tool\": null, \"confidence\": 0.99}", "tool": null, "parsed": true, "cost": 0.000179}
+{"id": "ev-g-002", "text": "{\"tool\": \"doc_metadata_strip\", \"args\": {\"path\": \"contract_signed.pdf\"}, \"confirm\": false, \"confidence\": 0.99}", "tool": "doc_metadata_strip", "parsed": true, "cost": 0.000222}
+{"id": "ev-g-004", "text": "{\"tool\":\"alarm\",\"args\":{\"at\":\"9:30\",\"label\":\"Leave for dentist appointment\"},\"confirm\":false,\"confidence\":0.97}", "tool": "alarm", "parsed": true, "cost": 0.000251}
+{"id": "ev-g-005", "text": "{\"tool\":\"join_meeting_now\",\"args\":{\"within_minutes\":10,\"open\":true},\"confirm\":false,\"confidence\":0.97}", "tool": "join_meeting_now", "parsed": true, "cost": 0.000332}
+{"id": "ev-g-009", "text": "{\"tool\": null, \"confidence\": 0.99}", "tool": null, "parsed": true, "cost": 0.000192}
+{"id": "ev-g-010", "text": "{\"tool\": null, \"confidence\": 0.99}", "tool": null, "parsed": true, "cost": 0.000206}
+{"id": "ev-g-007", "text": "{\"tool\":\"notes_to_outline\",\"args\":{\"text\":\"Meeting Notes - Q3 Planning\\n\\nAttendees: John, Maria, Alex\\n\\n- Budget review\\n- Marketing campaign\\n- New hire timeline\\n\\nAction items:\\n- John to send budget report\\n- Maria to schedule follow-up\"},\"confirm\":false,\"confidence\":0.97}", "tool": "notes_to_outline", "parsed": true, "cost": 0.000326}
+{"id": "ev-g-011", "text": "{\"tool\": null, \"confidence\": 0.99}", "tool": null, "parsed": true, "cost": 0.000189}
+{"id": "ev-g-003", "text": "{\"tool\": \"convert_heic_to_jpg\", \"args\": {\"paths\": [\"IMG_4051.HEIC\", \"IMG_4052.HEIC\", \"IMG_4053.HEIC\", \"IMG_4054.HEIC\"]}, \"confirm\": false, \"confidence\": 0.97}", "tool": "convert_heic_to_jpg", "parsed": true, "cost": 0.000298}
+{"id": "ev-g-001", "text": "{\"tool\":\"compress_video\",\"args\":{\"path\":\"~/Desktop/Project_Final_v4.mp4\"},\"confirm\":false,\"confidence\":0.97}", "tool": "compress_video", "parsed": true, "cost": 0.000289}
+{"id": "ev-g-014", "text": "{\"tool\":\"invoice_extract\",\"args\":{\"path\":\"factura_telefonica_ene.pdf\"},\"confirm\":false,\"confidence\":0.97}", "tool": "invoice_extract", "parsed": true, "cost": 0.000225}
+{"id": "ev-g-013", "text": "{\"tool\":\"event_from_text\",\"args\":{\"text\":\"Reserva restaurante sábado 10 de enero a las 21:00\"},\"confirm\":false,\"confidence\":0.97}", "tool": "event_from_text", "parsed": true, "cost": 0.000253}
+{"id": "ev-g-012", "text": "{\"tool\":\"resize_image\",\"args\":{\"paths\":[\"~/Desktop/Screenshot_2027-12-08_at_10.15.png\",\"~/Desktop/Screenshot_2027-12-08_at_10.16.png\",\"~/Desktop/Screenshot_2027-12-07_at_14.22.png\"],\"width\":800},\"confirm\":false,\"confidence\":0.97}", "tool": "resize_image", "parsed": true, "cost": 0.000254}
+{"id": "ev-g-019", "text": "{\"tool\": null, \"confidence\": 0.99}", "tool": null, "parsed": true, "cost": 0.000183}
+{"id": "ev-g-020", "text": "{\"tool\": null, \"confidence\": 0.99}", "tool": null, "parsed": true, "cost": 0.000222}
+{"id": "ev-g-015", "text": "{\"tool\": \"convert_heic_to_jpg\", \"args\": {\"paths\": [\"IMG_4521.HEIC\", \"IMG_4522.HEIC\", \"IMG_4523.HEIC\"]}, \"confirm\": false, \"confidence\": 0.99}", "tool": "convert_heic_to_jpg", "parsed": true, "cost": 0.000272}
+{"id": "ev-g-006", "text": "{\"tool\":\"clean_downloads\",\"args\":{\"days\":30,\"dry_run\":true},\"confirm\":true,\"confidence\":0.95}", "tool": "clean_downloads", "parsed": true, "cost": 0.000426}
+{"id": "ev-g-022", "text": "{\"tool\":\"pomodoro\",\"args\":{\"round\":1,\"work\":25,\"break\":5,\"long_break\":15},\"confirm\":false,\"confidence\":0.97}", "tool": "pomodoro", "parsed": true, "cost": 0.000261}
+{"id": "ev-g-016", "text": "{\"tool\":\"gitignore_suggest\",\"args\":{\"repo folder\":\"Proyecto Web\",\"write\":true},\"confirm\":false,\"confidence\":0.97}", "tool": "gitignore_suggest", "parsed": true, "cost": 0.000275}
+{"id": "ev-g-023", "text": "{\"tool\": null, \"confidence\": 0.99}", "tool": null, "parsed": true, "cost": 0.000184}
+{"id": "ev-g-021", "text": "{\"tool\": null, \"confidence\": 0.99}", "tool": null, "parsed": true, "cost": 0.000217}
+{"id": "ev-g-024", "text": "{\"tool\":\"compress_video\",\"args\":{\"path\":\"VIDEO_002.MOV\"},\"confirm\":false,\"confidence\":0.97}", "tool": "compress_video", "parsed": true, "cost": 0.000243}
+{"id": "ev-t-002", "text": "{\"tool\":\"timer\",\"args\":{\"duration\":\"40 min\",\"label\":\"\"},\"confirm\":false,\"confidence\":0.99}", "tool": "timer", "parsed": true, "cost": 0.000187}
+{"id": "ev-t-004", "text": "{\"tool\":\"alarm\",\"args\":{\"at\":\"7:15\",\"label\":\"\"},\"confirm\":false,\"confidence\":0.99}", "tool": "alarm", "parsed": true, "cost": 0.000131}
+{"id": "ev-t-003", "text": "{\"tool\":\"alarm\",\"args\":{\"at\":\"6:45\"},\"confirm\":false,\"confidence\":0.99}", "tool": "alarm", "parsed": true, "cost": 0.000192}
+{"id": "ev-t-001", "text": "{\"tool\":\"timer\",\"args\":{\"duration\":\"12 minutes\"},\"confirm\":false,\"confidence\":0.99}", "tool": "timer", "parsed": true, "cost": 0.000164}
+{"id": "ev-t-005", "text": "{\"tool\":\"pomodoro\",\"args\":{\"round\":1,\"work\":50,\"break\":10},\"confirm\":false,\"confidence\":0.97}", "tool": "pomodoro", "parsed": true, "cost": 0.000229}
+{"id": "ev-t-006", "text": "{\"tool\":\"currency_convert\",\"args\":{\"amount\":1250,\"from\":\"CHF\",\"to\":\"USD\"},\"confirm\":false,\"confidence\":0.99}", "tool": "currency_convert", "parsed": true, "cost": 0.000203}
+{"id": "ev-t-009", "text": "{\"tool\": \"unit_convert\", \"args\": {\"value\": 350, \"from\": \"°F\", \"to\": \"°C\"}, \"confirm\": false, \"confidence\": 0.99}", "tool": "unit_convert", "parsed": true, "cost": 0.000163}
+{"id": "ev-t-007", "text": "{\"tool\":\"currency_convert\",\"args\":{\"amount\":380,\"from\":\"GBP\",\"to\":\"EUR\"},\"confirm\":false,\"confidence\":0.99}", "tool": "currency_convert", "parsed": true, "cost": 0.000202}
+{"id": "ev-t-008", "text": "{\"tool\":\"unit_convert\",\"args\":{\"value\":26.2,\"from\":\"mi\",\"to\":\"km\"},\"confirm\":false,\"confidence\":0.99}", "tool": "unit_convert", "parsed": true, "cost": 0.000211}
+{"id": "ev-t-010", "text": "{\"tool\":\"cooking_convert\",\"args\":{\"amount\":2,\"from\":\"cup\",\"to\":\"g\",\"ingredient\":\"flour\"},\"confirm\":false,\"confidence\":0.99}", "tool": "cooking_convert", "parsed": true, "cost": 0.00019}
+{"id": "ev-g-018", "text": "{\"tool\":\"screenshot_cleanup\",\"args\":{\"folder\":\"~/Desktop\",\"days\":7,\"dry_run\":true},\"confirm\":true,\"confidence\":0.97}", "tool": "screenshot_cleanup", "parsed": true, "cost": 0.00042}
+{"id": "ev-t-012", "text": "{\"tool\":\"timezone_convert\",\"args\":{\"time\":\"16:00\",\"to\":\"Ciudad de México\"},\"confirm\":false,\"confidence\":0.97}", "tool": "timezone_convert", "parsed": true, "cost": 0.000242}
+{"id": "ev-t-013", "text": "{\"tool\":\"make_qr_code\",\"args\":{\"text\":\"https://lunabean.cafe/menu\"},\"confirm\":false,\"confidence\":0.99}", "tool": "make_qr_code", "parsed": true, "cost": 0.000195}
+{"id": "ev-t-011", "text": "{\"tool\":\"timezone_convert\",\"args\":{\"time\":\"now\",\"to\":\"Tokyo,Sydney\"},\"confirm\":false,\"confidence\":0.99}", "tool": "timezone_convert", "parsed": true, "cost": 0.000232}
+{"id": "ev-t-014", "text": "{\"tool\":\"password_generator\",\"args\":{\"length\":24,\"symbols\":false},\"confirm\":false,\"confidence\":0.99}", "tool": "password_generator", "parsed": true, "cost": 0.000203}
+{"id": "ev-t-015", "text": "{\"tool\":\"speed_test\",\"args\":{\"upload\":true},\"confirm\":false,\"confidence\":0.99}", "tool": "speed_test", "parsed": true, "cost": 0.000207}
+{"id": "ev-t-017", "text": "{\"tool\":\"tip_split\",\"args\":{\"bill\":96,\"tip_percent\":10,\"people\":3},\"confirm\":false,\"confidence\":0.99}", "tool": "tip_split", "parsed": true, "cost": 0.000226}
+{"id": "ev-t-016", "text": "{\"tool\": \"tip_split\", \"args\": {\"bill\": 184.5, \"tip_percent\": 18, \"people\": 4}, \"confirm\": false, \"confidence\": 0.99}", "tool": "tip_split", "parsed": true, "cost": 0.000231}
+{"id": "ev-t-021", "text": "{\"tool\":\"pdf_merge\",\"args\":{\"paths\":[\"offer-letter.pdf\",\"benefits.pdf\"],\"name\":\"Merged\"},\"confirm\":false,\"confidence\":0.99}", "tool": "pdf_merge", "parsed": true, "cost": 0.000208}
+{"id": "ev-t-022", "text": "{\"tool\": \"convert_heic_to_jpg\", \"args\": {\"paths\": [\"IMG_4410.HEIC\", \"IMG_4411.HEIC\"]}, \"confirm\": false, \"confidence\": 0.99}", "tool": "convert_heic_to_jpg", "parsed": true, "cost": 0.000221}
+{"id": "ev-t-020", "text": "{\"tool\": \"compress_image\", \"args\": {\"path\": \"~/Downloads/IMG_8812.png\"}, \"confirm\": false, \"confidence\": 0.97}", "tool": "compress_image", "parsed": true, "cost": 0.00022}
+{"id": "ev-t-018", "text": "{\"tool\":\"countdown_to\",\"args\":{\"event\":\"2027-03-15\"},\"confirm\":false,\"confidence\":0.97}", "tool": "countdown_to", "parsed": true, "cost": 0.000245}
+{"id": "ev-t-024", "text": "{\"tool\":\"extract_audio\",\"args\":{\"path file\":\"interview-take2.mp4\",\"format\":\"wav\"},\"confirm\":false,\"confidence\":0.99}", "tool": "extract_audio", "parsed": true, "cost": 0.000197}
+{"id": "ev-t-023", "text": "{\"tool\":\"unzip_archive\",\"args\":{\"paths\":[\"~/Downloads/brand-assets-v3.zip\"]},\"confirm\":false,\"confidence\":0.99}", "tool": "unzip_archive", "parsed": true, "cost": 0.000189}
+{"id": "ev-t-025", "text": "{\"tool\": \"video_to_gif\", \"args\": {\"path\": \"cat-jump.mov\", \"start\": 0, \"end\": 5}, \"confirm\": false, \"confidence\": 0.99}", "tool": "video_to_gif", "parsed": true, "cost": 0.000253}
+{"id": "ev-t-019", "text": "{\"tool\":\"compress_video\",\"args\":{\"path\":\"~/Desktop/site-walkthrough.mov\",\"quality\":\"small\"},\"confirm\":false,\"confidence\":0.97}", "tool": "compress_video", "parsed": true, "cost": 0.000241}
+{"id": "ev-t-027", "text": "{\"tool\":\"frozen_app\",\"args\":{\"app\":\"Pages\",\"force_quit\":true},\"confirm\":true,\"confidence\":0.98}", "tool": "frozen_app", "parsed": true, "cost": 0.000251}
+{"id": "ev-t-026", "text": "{\"tool\":\"clean_downloads\",\"args\":{\"folder\":\"~/Downloads\",\"days\":60,\"dry_run\":false},\"confirm\":true,\"confidence\":0.98}", "tool": "clean_downloads", "parsed": true, "cost": 0.000289}
+{"id": "ev-t-030", "text": "{\"tool\": null, \"confidence\": 0.99}", "tool": null, "parsed": true, "cost": 0.000112}
+{"id": "ev-t-031", "text": "{\"tool\": null, \"confidence\": 0.95}", "tool": null, "parsed": true, "cost": 0.00013}
+{"id": "ev-t-032", "text": "{\"tool\": null, \"confidence\": 0.99}", "tool": null, "parsed": true, "cost": 0.000172}
+{"id": "ev-t-034", "text": "{\"tool\": null, \"confidence\": 0.99}", "tool": null, "parsed": true, "cost": 0.000104}
+{"id": "ev-t-029", "text": "{\"tool\":\"unzip_archive\",\"args\":{\"paths\":[\"~/Downloads/facturas-2026.zip\"]},\"confirm\":false,\"confidence\":0.97}", "tool": "unzip_archive", "parsed": true, "cost": 0.000305}
+{"id": "ev-t-036", "text": "{\"tool\": null, \"confidence\": 0.99}", "tool": null, "parsed": true, "cost": 0.000106}
+{"id": "ev-t-035", "text": "{\"tool\": null, \"confidence\": 0.99}", "tool": null, "parsed": true, "cost": 0.000158}
+{"id": "ev-g-017", "text": "{\"tool\":\"checkin_reminder\",\"args\":{\"flight\":\"TP1012\",\"departure\":\"2026-01-10 10:00\"},\"confirm\":false,\"confidence\":0.96}", "tool": "checkin_reminder", "parsed": true, "cost": 0.000465}
+{"id": "ev-t-037", "text": "{\"tool\": null, \"confidence\": 0.99}", "tool": null, "parsed": true, "cost": 0.000161}
+{"id": "ev-t-033", "text": "{\"tool\":\"tone_check\",\"args\":{\"text\":\"\"},\"confirm\":false,\"confidence\":0.95}", "tool": "tone_check", "parsed": true, "cost": 0.000254}
+{"id": "ev-t-040", "text": "{\"tool\": null, \"confidence\": 0.99}", "tool": null, "parsed": true, "cost": 0.000172}
+{"id": "ev-t-038", "text": "{\"tool\": null, \"confidence\": 0.99}", "tool": null, "parsed": true, "cost": 0.000159}
+{"id": "ev-t-039", "text": "{\"tool\": null, \"confidence\": 0.99}", "tool": null, "parsed": true, "cost": 0.000161}
+{"id": "ev-t-028", "text": "{\"tool\":\"compress_video\",\"args\":{\"path\":\"q4-demo.mov\",\"quality\":\"medium\"},\"confirm\":false,\"confidence\":0.95}", "tool": "compress_video", "parsed": true, "cost": 0.000316}
+{"id": "ev-t-041", "text": "{\"tool\": null, \"confidence\": 0.99}", "tool": null, "parsed": true, "cost": 0.000159}
+{"id": "ev-t-042", "text": "{\"tool\": null, \"confidence\": 0.99}", "tool": null, "parsed": true, "cost": 0.000167}
+{"id": "ev-t-043", "text": "{\"tool\": null, \"confidence\": 0.99}", "tool": null, "parsed": true, "cost": 0.000152}
+{"id": "ev-t-044", "text": "{\"tool\": null, \"confidence\": 0.97}", "tool": null, "parsed": true, "cost": 0.000231}
+{"id": "ev-t-047", "text": "{\"tool\": null, \"confidence\": 0.95}", "tool": null, "parsed": true, "cost": 0.000231}
+{"id": "ev-t-046", "text": "{\"tool\": null, \"confidence\": 0.9}", "tool": null, "parsed": true, "cost": 0.000261}
+{"id": "ev-t-045", "text": "{\"tool\": null, \"confidence\": 0.97}", "tool": null, "parsed": true, "cost": 0.000291}
+{"id": "ev-t-051", "text": "{\"tool\": null, \"confidence\": 0.95}", "tool": null, "parsed": true, "cost": 0.000197}
+{"id": "ev-t-048", "text": "{\"tool\": null, \"confidence\": 0.97}", "tool": null, "parsed": true, "cost": 0.000316}
+{"id": "ev-t-049", "text": "{\"tool\":\"spending_by_category\",\"args\":{\"text\":\"Supermercado 84,20 €\\nGasolina 61,00 €\\nLuz 72,35 €\"},\"confirm\":false,\"confidence\":0.8}", "tool": "spending_by_category", "parsed": true, "cost": 0.000463}
+{"id": "ev-t-050", "text": "{\"tool\":\"tax_docs_gather\",\"args\":{\"year\":2025},\"confirm\":false,\"confidence\":0.8}", "tool": "tax_docs_gather", "parsed": true, "cost": 0.000387}
+{"id": "ev-t-052", "text": "{\"tool\":\"event_from_text\",\"args\":{\"text\":\"Reunión del jueves: Te confirmo la reunión a las 10:00 en la oficina.\"},\"confirm\":false,\"confidence\":0.9}", "tool": "event_from_text", "parsed": true, "cost": 0.000418}

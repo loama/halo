@@ -1,0 +1,38 @@
+{
+ "deepseek.v3.2:data": {
+  "calls": 109,
+  "in": 164235,
+  "out": 275309,
+  "usd": 0.61115
+ },
+ "moonshotai.kimi-k2.5:data": {
+  "calls": 111,
+  "in": 162563,
+  "out": 279356,
+  "usd": 0.93565
+ },
+ "openai.gpt-oss-120b-1:0:verify": {
+  "calls": 3835,
+  "in": 3524753,
+  "out": 852471,
+  "usd": 1.04013
+ },
+ "qwen.qwen3-next-80b-a3b:verify": {
+  "calls": 76,
+  "in": 62942,
+  "out": 3143,
+  "usd": 0.01322
+ },
+ "deepseek.v3.2:verify": {
+  "calls": 1,
+  "in": 931,
+  "out": 14,
+  "usd": 0.0006
+ },
+ "unrecorded-margin:race": {
+  "calls": 0,
+  "in": 0,
+  "out": 0,
+  "usd": 0.05
+ }
+}
