@@ -1,0 +1,20 @@
+{
+  "../../.git/verify-run4/verify-run4-standard/base/fresh-seed1": {
+    "items": 100,
+    "passes_by_seed": [
+      71,
+      72,
+      72
+    ],
+    "mean_pct": 71.7
+  },
+  "../../.git/verify-run4/verify-run4-standard/adapter/fresh-seed1": {
+    "items": 100,
+    "passes_by_seed": [
+      92,
+      93,
+      92
+    ],
+    "mean_pct": 92.3
+  }
+}
