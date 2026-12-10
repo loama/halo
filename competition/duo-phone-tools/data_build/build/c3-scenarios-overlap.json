@@ -1,0 +1,65 @@
+{
+ "checked": 1240,
+ "reference_texts": 670,
+ "fresh_file": "/Volumes/SSD 2TB/duo-training-scratch/w-halo-data3/ref-all.jsonl",
+ "exact": 1,
+ "near": 6,
+ "hits": [
+  {
+   "id": "c3-00107",
+   "text": "Yes please.",
+   "kind": "near",
+   "ref_source": "eval",
+   "ref": "Yes please",
+   "score": 1.0
+  },
+  {
+   "id": "c3-00235",
+   "text": "Convert 500 dollars to EUR.",
+   "kind": "near",
+   "ref_source": "eval",
+   "ref": "Convert 50 dollars to euros",
+   "score": 0.926
+  },
+  {
+   "id": "c3-00236",
+   "text": "How much is 150 euros in yen?",
+   "kind": "near",
+   "ref_source": "fresh",
+   "ref": "How much is 500 euros in pounds?",
+   "score": 0.852
+  },
+  {
+   "id": "c3-00275",
+   "text": "¿Cuántos días faltan para Nochevieja?",
+   "kind": "exact",
+   "ref_source": "fresh",
+   "ref": "¿Cuántos días faltan para Nochevieja?",
+   "score": 1.0
+  },
+  {
+   "id": "c3-00490",
+   "text": "LLamar a Bea",
+   "kind": "near",
+   "ref_source": "fresh",
+   "ref": "Llama a Bea",
+   "score": 0.957
+  },
+  {
+   "id": "c3-00733",
+   "text": "Remind me to text Bea when I leave here.",
+   "kind": "near",
+   "ref_source": "fresh",
+   "ref": "Remind me to buy bread when I leave here",
+   "score": 0.875
+  },
+  {
+   "id": "c3-00936",
+   "text": "Go ahead.",
+   "kind": "near",
+   "ref_source": "eval",
+   "ref": "Go ahead",
+   "score": 1.0
+  }
+ ]
+}

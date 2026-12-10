@@ -1,0 +1,41 @@
+{
+ "rows": 51,
+ "records_kept": 24,
+ "by_task": {
+  "risky": 11,
+  "multi": 10,
+  "error": 6,
+  "clarify": 6,
+  "single": 14,
+  "no_tool": 4
+ },
+ "by_step": {
+  "text": 30,
+  "call": 21
+ },
+ "by_lang": {
+  "en": 27,
+  "es": 24
+ },
+ "by_teacher": {
+  "v3.2": 47,
+  "glm-5": 4
+ },
+ "stats": {
+  "records": 60,
+  "drop_failed_execution_or_validity_check": 14,
+  "records_kept": 24,
+  "rows_risky": 11,
+  "rows_multi": 10,
+  "rows_error": 6,
+  "rows_clarify": 6,
+  "rows_single": 14,
+  "rows_no_tool": 4,
+  "drop_scenario_already_used": 22
+ },
+ "render_check": {
+  "tokenizer": "Qwen/Qwen3.5-4B",
+  "rows_checked": 51,
+  "mismatches": 0
+ }
+}

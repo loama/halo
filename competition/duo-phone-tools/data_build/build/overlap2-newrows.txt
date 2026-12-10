@@ -1,0 +1,49 @@
+train rows 1600 unique user turns 523
+
+eval153: eval user turns 161 (>3 words: 142); EXACT 3: ['yes please', 'go ahead', 'si']
+  near jaccard>=0.5: 0  >=0.4: 0  >=0.3: 0  difflib>=0.85 (of best-jaccard match): 0  difflib>=0.75: 0
+   top J=0.29 r=0.54
+     E: what s my altitude right now
+     T: what s my altitude right now and then give me my street address for the taxi
+   top J=0.29 r=0.51
+     E: what s on my calendar today
+     T: what s on my calendar today and then share today s events with bea ruiz please
+   top J=0.27 r=0.53
+     E: find a pharmacy near me
+     T: find a pharmacy near me and open the closest one in google maps
+
+fresh1: eval user turns 110 (>3 words: 99); EXACT 1: ['adelante']
+  near jaccard>=0.5: 0  >=0.4: 0  >=0.3: 0  difflib>=0.85 (of best-jaccard match): 0  difflib>=0.75: 1
+   top J=0.25 r=0.76
+     E: que tengo hoy en el calendario y cuanto tardo en llegar andando
+     T: dime que tengo hoy en el calendario y luego cuanto tardare en llegar al trabajo desde aqui
+   top J=0.17 r=0.52
+     E: where am i right now and how long would it take to walk to chamartin station
+     T: where am i right now and then open parque del retiro in apple maps please
+   top J=0.14 r=0.38
+     E: what s my altitude
+     T: what s my altitude right now and then give me my street address for the taxi
+
+fresh2: eval user turns 109 (>3 words: 100); EXACT 0: []
+  near jaccard>=0.5: 0  >=0.4: 1  >=0.3: 1  difflib>=0.85 (of best-jaccard match): 0  difflib>=0.75: 1
+   top J=0.44 r=0.61
+     E: what time is it in new york right now
+     T: what time is it in new york right now and then text mama what the time difference is
+   top J=0.22 r=0.62
+     E: what s on my calendar today and how long will it take me to walk there
+     T: what s on my calendar today and then share today s events with bea ruiz please
+   top J=0.21 r=0.80
+     E: find a gym near me and open it in maps
+     T: find a gym nearby and open it in apple maps please
+
+fresh3: eval user turns 109 (>3 words: 98); EXACT 0: []
+  near jaccard>=0.5: 0  >=0.4: 0  >=0.3: 0  difflib>=0.85 (of best-jaccard match): 0  difflib>=0.75: 1
+   top J=0.25 r=0.76
+     E: que tengo hoy en el calendario y cuanto tardo en llegar andando
+     T: dime que tengo hoy en el calendario y luego cuanto tardare en llegar al trabajo desde aqui
+   top J=0.23 r=0.43
+     E: where am i right now
+     T: where am i right now and then open parque del retiro in apple maps please
+   top J=0.17 r=0.59
+     E: where am i right now and how long would it take to walk to retiro park
+     T: where am i right now and then open parque del retiro in apple maps please

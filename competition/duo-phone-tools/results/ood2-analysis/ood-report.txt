@@ -1,0 +1,14 @@
+group             n         run2full             run3
+overall         150       78.7 (0.0)       79.3 (0.0)
+clarify          15       66.7 (0.0)       73.3 (0.0)
+errors           17       82.4 (0.0)       82.4 (0.0)
+multi_step       20       70.0 (0.0)       65.0 (0.0)
+no_tool          24       83.3 (0.0)       79.2 (0.0)
+risky            20       80.0 (0.0)       90.0 (0.0)
+single_en        30       86.7 (0.0)       83.3 (0.0)
+single_es        24       75.0 (0.0)       79.2 (0.0)
+lang_en          77       80.5 (0.0)       83.1 (0.0)
+lang_es          73       76.7 (0.0)       75.3 (0.0)
+
+paired delta (pp), bootstrap over items, 10000 resamples, 95% CI
+  run3 vs run2full: +0.7 pp  [-3.3, +4.7]  items better 6, worse 5

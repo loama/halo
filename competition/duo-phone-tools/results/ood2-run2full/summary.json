@@ -1,0 +1,121 @@
+{
+ "args": {
+  "model": "Qwen/Qwen3.5-4B",
+  "adapter": "/tmp/duo-adapter-7z7n4l76",
+  "tokenizer": "Qwen/Qwen3.5-4B",
+  "seeds": 3,
+  "out": "/tmp/out",
+  "items": [
+   "data/ood-v2.jsonl"
+  ],
+  "fresh_seed": [],
+  "fresh_n": 100,
+  "limit": 0,
+  "policy": "vllm",
+  "base_url": null,
+  "render": "local",
+  "extra_body": "",
+  "temperature": 0.0,
+  "max_tokens": 600,
+  "workers": 16,
+  "request_timeout": 600,
+  "port": 8123,
+  "dtype": "bfloat16",
+  "max_model_len": 8192,
+  "gpu_memory_utilization": 0.85,
+  "max_lora_rank": null,
+  "vllm_arg": [],
+  "server_timeout": 1800,
+  "skip_base": true,
+  "no_probe": false,
+  "no_install_node": false,
+  "dry_run": false
+ },
+ "models": {
+  "adapter": {
+   "ood-v2": {
+    "per_seed": [
+     {
+      "overall": 78.7,
+      "n": 150,
+      "by_cat": {
+       "clarify": 66.7,
+       "errors": 82.4,
+       "multi_step": 70.0,
+       "no_tool": 83.3,
+       "risky": 80.0,
+       "single_en": 86.7,
+       "single_es": 75.0
+      },
+      "tool_choice": 96.9,
+      "schema_valid": 100.0,
+      "args_ok": 95.8,
+      "no_tool_recall": 75.9,
+      "no_tool_precision": 97.6,
+      "confirm_rate": 73.3,
+      "grounded": 83.3,
+      "errors": 0,
+      "tokens_in": 368338,
+      "tokens_out": 14498,
+      "latency_s_mean": 2.172,
+      "tool_calls": 128,
+      "model_turns": 276
+     },
+     {
+      "overall": 78.7,
+      "n": 150,
+      "by_cat": {
+       "clarify": 66.7,
+       "errors": 82.4,
+       "multi_step": 70.0,
+       "no_tool": 83.3,
+       "risky": 80.0,
+       "single_en": 86.7,
+       "single_es": 75.0
+      },
+      "tool_choice": 96.9,
+      "schema_valid": 100.0,
+      "args_ok": 95.8,
+      "no_tool_recall": 75.9,
+      "no_tool_precision": 97.6,
+      "confirm_rate": 73.3,
+      "grounded": 83.3,
+      "errors": 0,
+      "tokens_in": 368338,
+      "tokens_out": 14365,
+      "latency_s_mean": 1.498,
+      "tool_calls": 128,
+      "model_turns": 276
+     },
+     {
+      "overall": 78.7,
+      "n": 150,
+      "by_cat": {
+       "clarify": 66.7,
+       "errors": 82.4,
+       "multi_step": 70.0,
+       "no_tool": 83.3,
+       "risky": 80.0,
+       "single_en": 86.7,
+       "single_es": 75.0
+      },
+      "tool_choice": 96.9,
+      "schema_valid": 100.0,
+      "args_ok": 95.8,
+      "no_tool_recall": 75.9,
+      "no_tool_precision": 97.6,
+      "confirm_rate": 73.3,
+      "grounded": 83.3,
+      "errors": 0,
+      "tokens_in": 368338,
+      "tokens_out": 14489,
+      "latency_s_mean": 1.506,
+      "tool_calls": 128,
+      "model_turns": 276
+     }
+    ],
+    "mean_overall": 78.7
+   }
+  }
+ }
+}

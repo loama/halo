@@ -1,0 +1,113 @@
+[base] tool_eval: 153 items, 3 seed(s)
+category              n  seed1    seed2    seed3      mean    std
+overall             153     80.4     80.4     80.4    80.4    0.0
+clarify              15     66.7     66.7     66.7    66.7    0.0
+errors               16     87.5     87.5     87.5    87.5    0.0
+multi_step           20     80.0     80.0     80.0    80.0    0.0
+no_tool              25     88.0     88.0     88.0    88.0    0.0
+risky                20     35.0     35.0     35.0    35.0    0.0
+single_en            32     90.6     90.6     90.6    90.6    0.0
+single_es            25    100.0    100.0    100.0   100.0    0.0
+
+tool_choice                100.0    100.0    100.0   100.0    0.0
+args_ok                     99.0     99.0     99.0    99.0    0.0
+schema_valid               100.0    100.0    100.0   100.0    0.0
+grounded                    90.0     90.0     90.0    90.0    0.0
+confirm_rate                16.7     16.7     16.7    16.7    0.0
+no_tool_recall              73.6     73.6     73.6    73.6    0.0
+no_tool_precision          100.0    100.0    100.0   100.0    0.0
+
+[base] ood-v2: 150 items, 3 seed(s)
+category              n  seed1    seed2    seed3      mean    std
+overall             150     64.0     64.0     64.7    64.2    0.4
+clarify              15     26.7     26.7     26.7    26.7    0.0
+errors               17     64.7     64.7     64.7    64.7    0.0
+multi_step           20     60.0     60.0     60.0    60.0    0.0
+no_tool              24     70.8     70.8     70.8    70.8    0.0
+risky                20     30.0     30.0     35.0    31.7    2.9
+single_en            30     86.7     86.7     86.7    86.7    0.0
+single_es            24     83.3     83.3     83.3    83.3    0.0
+
+tool_choice                 92.7     92.7     92.7    92.7    0.0
+args_ok                     91.7     91.7     91.7    91.7    0.0
+schema_valid               100.0    100.0    100.0   100.0    0.0
+grounded                    84.9     84.9     84.9    84.9    0.0
+confirm_rate                 6.7      6.7     13.3     8.9    3.8
+no_tool_recall              46.3     46.3     46.3    46.3    0.0
+no_tool_precision           83.3     83.3     83.3    83.3    0.0
+
+[base] fresh-seed1: 100 items, 3 seed(s)
+category              n  seed1    seed2    seed3      mean    std
+overall             100     71.0     71.0     71.0    71.0    0.0
+clarify              10     40.0     40.0     40.0    40.0    0.0
+errors               11     81.8     81.8     81.8    81.8    0.0
+multi_step           13     61.5     61.5     61.5    61.5    0.0
+no_tool              16     93.8     93.8     93.8    93.8    0.0
+risky                14     21.4     21.4     21.4    21.4    0.0
+single_en            20    100.0    100.0    100.0   100.0    0.0
+single_es            16     75.0     75.0     75.0    75.0    0.0
+
+tool_choice                100.0    100.0    100.0   100.0    0.0
+args_ok                     95.2     95.2     95.2    95.2    0.0
+schema_valid               100.0    100.0    100.0   100.0    0.0
+grounded                    84.1     84.1     84.1    84.1    0.0
+confirm_rate                 0.0      0.0      0.0     0.0    0.0
+no_tool_recall              64.9     64.9     64.9    64.9    0.0
+no_tool_precision          100.0    100.0    100.0   100.0    0.0
+
+[adapter] tool_eval: 153 items, 3 seed(s)
+category              n  seed1    seed2    seed3      mean    std
+overall             153     98.0     96.7     97.4    97.4    0.7
+clarify              15    100.0    100.0    100.0   100.0    0.0
+errors               16    100.0    100.0    100.0   100.0    0.0
+multi_step           20     95.0     90.0     95.0    93.3    2.9
+no_tool              25     96.0     96.0     96.0    96.0    0.0
+risky                20     95.0     95.0     95.0    95.0    0.0
+single_en            32    100.0     96.9    100.0    99.0    1.8
+single_es            25    100.0    100.0     96.0    98.7    2.3
+
+tool_choice                100.0    100.0    100.0   100.0    0.0
+args_ok                    100.0    100.0    100.0   100.0    0.0
+schema_valid               100.0    100.0    100.0   100.0    0.0
+grounded                   100.0     98.0     99.0    99.0    1.0
+confirm_rate                91.7     91.7     91.7    91.7    0.0
+no_tool_recall              94.3     94.3     94.3    94.3    0.0
+no_tool_precision          100.0    100.0    100.0   100.0    0.0
+
+[adapter] ood-v2: 150 items, 3 seed(s)
+category              n  seed1    seed2    seed3      mean    std
+overall             150     79.3     79.3     78.7    79.1    0.3
+clarify              15     73.3     73.3     73.3    73.3    0.0
+errors               17     82.4     82.4     82.4    82.4    0.0
+multi_step           20     65.0     65.0     65.0    65.0    0.0
+no_tool              24     79.2     79.2     79.2    79.2    0.0
+risky                20     90.0     90.0     90.0    90.0    0.0
+single_en            30     83.3     83.3     83.3    83.3    0.0
+single_es            24     79.2     79.2     75.0    77.8    2.4
+
+tool_choice                 96.9     96.9     96.9    96.9    0.0
+args_ok                     94.8     94.8     94.8    94.8    0.0
+schema_valid                99.1     99.1     99.1    99.1    0.0
+grounded                    84.2     84.2     83.2    83.9    0.6
+confirm_rate                86.7     86.7     86.7    86.7    0.0
+no_tool_recall              79.6     79.6     79.6    79.6    0.0
+no_tool_precision           97.7     97.7     97.7    97.7    0.0
+
+[adapter] fresh-seed1: 100 items, 3 seed(s)
+category              n  seed1    seed2    seed3      mean    std
+overall             100     94.0     94.0     94.0    94.0    0.0
+clarify              10    100.0    100.0    100.0   100.0    0.0
+errors               11    100.0    100.0    100.0   100.0    0.0
+multi_step           13     84.6     84.6     84.6    84.6    0.0
+no_tool              16     93.8     93.8     93.8    93.8    0.0
+risky                14     92.9     92.9     92.9    92.9    0.0
+single_en            20    100.0    100.0    100.0   100.0    0.0
+single_es            16     87.5     87.5     87.5    87.5    0.0
+
+tool_choice                 98.4     98.4     98.4    98.4    0.0
+args_ok                     98.4     98.4     98.4    98.4    0.0
+schema_valid               100.0    100.0    100.0   100.0    0.0
+grounded                    93.7     93.7     93.7    93.7    0.0
+confirm_rate                90.9     90.9     90.9    90.9    0.0
+no_tool_recall              91.9     91.9     91.9    91.9    0.0
+no_tool_precision           97.1     97.1     97.1    97.1    0.0

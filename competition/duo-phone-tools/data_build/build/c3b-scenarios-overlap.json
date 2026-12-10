@@ -1,0 +1,49 @@
+{
+ "checked": 691,
+ "reference_texts": 670,
+ "fresh_file": "/Volumes/SSD 2TB/duo-training-scratch/w-halo-data3/ref-all.jsonl",
+ "exact": 2,
+ "near": 3,
+ "hits": [
+  {
+   "id": "c3b-00013",
+   "text": "Llamar a Mamá.",
+   "kind": "near",
+   "ref_source": "fresh",
+   "ref": "Llama a mamá",
+   "score": 0.923
+  },
+  {
+   "id": "c3b-00483",
+   "text": "Share My ETA",
+   "kind": "exact",
+   "ref_source": "eval",
+   "ref": "Share my ETA",
+   "score": 1.0
+  },
+  {
+   "id": "c3b-00553",
+   "text": "What time is it in Tokyo right now?",
+   "kind": "exact",
+   "ref_source": "eval",
+   "ref": "What time is it in Tokyo right now?",
+   "score": 1.0
+  },
+  {
+   "id": "c3b-00599",
+   "text": "How many pounds is 72 kilos?",
+   "kind": "near",
+   "ref_source": "fresh",
+   "ref": "How many pounds is 68 kilos?",
+   "score": 0.929
+  },
+  {
+   "id": "c3b-00643",
+   "text": "Che, ¿cuánto tardo en llegar caminando?",
+   "kind": "near",
+   "ref_source": "eval",
+   "ref": "¿Cuánto tardo en llegar andando?",
+   "score": 0.87
+  }
+ ]
+}

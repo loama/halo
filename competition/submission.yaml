@@ -7,7 +7,7 @@
 # are. Section 7 also says which submission is judged.
 #
 # You submit by pushing your final code, with this file filled in, to your public fork before the cutoff,
-# Dec 10, 11:59 PM CET. Pull requests are not submissions, and nothing replies when you push. The judges
+# Dec 13, 11:59 PM PT (Dec 14, 7:59 AM UTC). Pull requests are not submissions, and nothing replies when you push. The judges
 # rerun and measure your submission after the cutoff.
 #
 # Nothing checks this file before then. Keep to the fields below and to the type of each value: a key this
@@ -23,7 +23,7 @@ schema: 1
 #   optimization    opt-<model>   make Halo train that model faster or with less memory
 #   post-training   ft-<model>    post-train that model with Halo so it gets better at something useful
 # The models: gpt-oss, gemma, mistral, inkling, nemotron, hf, meta.
-track: ""
+track: "ft-hf"
 
 # Best-use tracks this project also enters, one per partner platform you used:
 #   modal, baseten, nebius (Token Factory), openrouter, firecrawl, lovable, white-circle
@@ -31,20 +31,21 @@ track: ""
 partner_tracks: []
 
 # One line naming what you did, for example "Fused MoE router removes two host syncs per layer".
-title: ""
+title: "Duo Phone Tools: Qwen3.5-4B LoRA that calls 96 iPhone tools and asks before risky actions, in English and Spanish"
 
 # What you changed, where, and why it is better. Anyone can read it once you push this file to your public fork.
-description: ""
+description: "Halo SFT (LoRA r32) on Qwen/Qwen3.5-4B with 6,544 synthetic, execution-checked tool-use conversations in English and Spanish. Teachers are open-weight models on AWS Bedrock (GLM-5, DeepSeek V3.2, Kimi K2.5). A conversation is kept only if the real tool scripts run on a fake iPhone and a deterministic scorer passes every turn. The base model picks the right tool but rarely asks before texting, calling or deleting; the adapter does. Halo itself is unchanged: all work is under competition/duo-phone-tools/ (training config, data pipeline, eval, results)."
 
 # The commit of whitecircle/halo's competition branch that your work starts from: 40 lowercase hex
 # characters. It has to be a Halo commit, not one of your own. setup.sh fills it in. Everything between it
 # and the submitted commit is your submission.
-base_commit: ""
+base_commit: "85b2d5569cf63d621ebe72243f0675e353854675"
 
 # ------------------------------------------------------------------------------------------------------------
 # 2. How we run it                                                                              (every track)
 # ------------------------------------------------------------------------------------------------------------
-# We run this from a clean checkout on the public Halo image, on a single node, and compare with what you
+# We run this from a clean checkout on the public Halo image of the release base_commit is on (1.3.0 before the
+# branch moved to 1.3.1, 1.3.1 after), on a single node, and compare with what you
 # report in section 3. Apart from retraining and evaluating a model, the whole rerun has 30 minutes. In that
 # time your command runs at least twice on the base commit and twice on yours, so keep it to a few minutes.
 # The same command runs on the base commit, so use only scripts and config keys that exist there: Halo refuses
@@ -54,11 +55,11 @@ base_commit: ""
 # With a reference row, this is its `compare.py measure` command at one point, or the trainer's launch line of
 # an rl or weight-sync row (README, "Measuring an optimization").
 run:
-  command: ""       # ONE command that reproduces your result
-  config: ""        # path of the configuration it uses, if any
-  gpus: 1           # GPUs it needs, 1 to 8, on one node
-  hardware: ""      # GPU type you measured on: H100 | H200 | B200 | B300 | RTX 6000 PRO. You are ranked per type.
-  minutes: null     # how long the command takes on that hardware
+  command: "bash competition/duo-phone-tools/reproduce.sh /tmp/dpt-out"
+  config: "competition/duo-phone-tools/train/sft-run3.yaml"
+  gpus: 1
+  hardware: "RTX 6000 PRO"
+  minutes: 9
 
 # ------------------------------------------------------------------------------------------------------------
 # 3. What you measured                                                                          (every track)
@@ -68,18 +69,33 @@ run:
 # and the same data. With a reference row, python scripts/benchmarks/reference/compare.py run measures both,
 # and compare.py report prints the block for this section (README, "Measuring an optimization").
 result:
-  metric: ""        # what you measured, for example "tokens per second per GPU" or "task success"
-  unit: ""
-  baseline: null    # headline number WITHOUT your change (base commit, or the base model)
-  value: null       # the same WITH it
-  repeats: null     # how many times you measured each side. At least 3.
-  seed: null
-  conditions: ""    # anything else that fixes the measurement: batch size, context length, sampling settings
+  metric: "pass rate on the 153 hand-written Duo Phone Tools items (tool, arguments, behaviour and grounding must all pass)"
+  unit: "percent of items"
+  baseline: 80.4
+  value: 97.4
+  repeats: 3
+  seed: 3407
+  conditions: "Base Qwen/Qwen3.5-4B vs base plus the run 3 adapter, same job, same server (results/reproduce-run3/report.txt), mean of 3 request seeds. RTX PRO 6000, vLLM 0.32.0 in halo:vllm-0.32.0-1.3.0, greedy decoding, bf16, max 600 new tokens, fixed clock Sat 2026-12-05 10:30 Europe/Madrid. Seed 3407 is the training seed."
   # Every point you measured, slowdowns included, and every point your category requires. A submission that
   # leaves one out isn't judged. For SFT step time the required points are sequence lengths 1k, 2k, 4k, 8k,
   # 16k and 32k, each at batch size 1 and at the largest batch that fits. Long-context work also needs 64k
   # and 128k.
-  points: []        # - {label: "seq 4k, batch 1", baseline: 41200, value: 48900}
+  points:
+    - {label: "153 hand-written items, overall", baseline: 80.4, value: 97.4}
+    - {label: "fresh seed 1 (100 template items), overall", baseline: 71.0, value: 94.0}
+    - {label: "OOD v2 (150 items, eval only), overall, reproduce job", baseline: 64.2, value: 79.1}
+    - {label: "OOD v2 overall, decision job (run 3 only, base from reproduce job)", baseline: 64.2, value: 79.3}
+    - {label: "153, risky", baseline: 35.0, value: 95.0}
+    - {label: "153, clarify", baseline: 66.7, value: 100.0}
+    - {label: "153, confirm_rate (asks before a risky action)", baseline: 16.7, value: 91.7}
+    - {label: "OOD v2, risky", baseline: 31.7, value: 90.0}
+    - {label: "OOD v2, clarify", baseline: 26.7, value: 73.3}
+    - {label: "OOD v2, multi_step", baseline: 60.0, value: 65.0}
+    - {label: "OOD v2, no_tool", baseline: 70.8, value: 79.2}
+    - {label: "IFEval strict prompt, n 200 (general check, its own base run)", baseline: 84.5, value: 79.5}
+    - {label: "MMLU-Pro, n 500", baseline: 67.4, value: 69.0}
+    - {label: "GSM8K, n 300", baseline: 90.3, value: 91.3}
+    - {label: "BFCL v3 simple and multiple, n 200", baseline: 90.5, value: 93.5}
 
 # ------------------------------------------------------------------------------------------------------------
 # 4. Optimization tracks                                                                         (opt-* only)
@@ -102,16 +118,16 @@ optimization:
 # 5. Post-training tracks                                                                         (ft-* only)
 # ------------------------------------------------------------------------------------------------------------
 finetune:
-  checkpoint: ""        # HuggingFace repo with your checkpoint or adapter. Private while you work;
+  checkpoint: "eduardolopezamaya/duo-phone-tools-qwen3.5-4b-lora"
                         # make it public for your final submission.
-  recipe: ""            # path of the Halo config you trained with
-  command: ""           # the training command you ran. Its seed goes in result.seed.
-  dataset: ""           # where your FULL training dataset is, on HuggingFace
-  dataset_code: ""      # path of the code that generated it
-  generated_with: []    # models that generated the data, each as "<service>: <model>"
-  eval_command: ""      # ONE command that scores a model. We run it on the base model and on yours, 3 seeds.
-  eval_data: ""         # where your eval data is. Scores for the base model and yours go in result.baseline/.value
-  post: ""              # FOR YOUR FINAL SUBMISSION: address of your post on X (https://x.com/<you>/status/<number>)
+  recipe: "competition/duo-phone-tools/train/sft-run3.yaml"
+  command: "halo launch sft /configs/sft-run3.yaml  (HF Jobs, flavor rtx-pro-6000, image public.ecr.aws/whitecircle/halo:blackwell-1.3.0, train folder mounted at /configs, dataset mounted at /data; full command in competition/duo-phone-tools/train/run3_launch.sh and WRITEUP.md). Seed 3407."
+  dataset: "eduardolopezamaya/duo-phone-tools-sft (config run3 = train-run3.jsonl, 6544 rows)"
+  dataset_code: "competition/duo-phone-tools/data_build"
+  generated_with: ["AWS Bedrock: zai.glm-5", "AWS Bedrock: deepseek.v3.2", "AWS Bedrock: moonshotai.kimi-k2.5", "Hugging Face: HuggingFaceTB/smoltalk smol-constraints (400 rows, existing dataset, answers by Qwen2.5-72B-Instruct)"]
+  eval_command: "cd competition/duo-phone-tools && python3 -m duo_phone_tools.eval --model Qwen/Qwen3.5-4B --adapter eduardolopezamaya/duo-phone-tools-qwen3.5-4b-lora --seeds 3 --fresh-seed 1 --items data/tool_eval.jsonl data/ood-v2.jsonl --out /tmp/dpt-out"
+  eval_data: "eduardolopezamaya/duo-phone-tools-eval (same files in competition/duo-phone-tools/data/)"
+  post: "TODO-EDUARDO: https://x.com/<you>/status/<number> after the writeup is public"
                         # about what you fine-tuned with Halo, with a link to your writeup
 
 # ------------------------------------------------------------------------------------------------------------
@@ -138,7 +154,7 @@ partner:
 #   - Before the cutoff, for the judged submission: publish your writeup (below), post on X for a
 #     post-training track (finetune.post), push your final code to your public fork, and make your HuggingFace
 #     model and datasets public. Push nothing after the cutoff, to GitHub or to HuggingFace.
-final_review: false
+final_review: true
 # TRAJECTORIES. Some tracks judge how you worked with coding agents and models. If you used agents and don't
 # submit your trajectories, you're not in those tracks. A submission without trajectories is still judged.
 # Trajectories are the session logs your agents saved while you worked, from your own harness too. Send only
@@ -148,18 +164,18 @@ final_review: false
 #   3. Upload the archive to a Hugging Face repository, public by your final submission, and list its
 #      https://huggingface.co/ address here. An archive under 10 MB can be committed instead: list its path,
 #      for example trajectories.tar.gz.
-trajectories: []
-builds_on: []       # anyone else's published work you reused. You only get credit for what you add on top.
-writeup: ""         # address of your writeup on your HuggingFace Space or on Lovable, open to anyone
+trajectories: []   # TODO-EDUARDO decides: agent sessions exist but were not copied (may hold private data), see competition/SUBMISSION.md
+builds_on: ["Qwen/Qwen3.5-4B (base model, Apache-2.0)", "HuggingFaceTB/smoltalk smol-constraints (400 instruction-following training rows, Apache-2.0)", "Halo SFT trainer and the public Halo 1.3.0 images"]
+writeup: "TODO-EDUARDO: public URL of the writeup (HF Space or Lovable)"
                     # without signing in. Required with final_review: true. Keep it online until results
                     # are out. Cover: what you did and why, method, results, how to
                     # reproduce, third-party materials, your team lead (Team lead: @your-github-handle), and
                     # a "Platforms used" section.
-artifacts: []       # paths with logs, traces or profiles
-agents: []          # coding agents used: - {name: "Claude Code", model: "..."}
-notes: ""           # free form: anything else the judges should know
-limitations: ""     # free form: where it does not help, what it costs, what you did not test
+artifacts: ["competition/duo-phone-tools/results/reproduce-run3", "competition/duo-phone-tools/results/ood2-analysis", "competition/duo-phone-tools/results/general-run3.md"]
+agents: [{name: "Claude Code", model: "claude-opus-5-5, claude-sonnet-5-5"}]
+notes: "Run 3 beat run 2 on OOD v2 by 0.7 points, 95% CI [-3.3, +4.7], 6 items won and 5 lost: a tie overall. It was chosen by a rule set before scoring because it gains on clarify (+6.7) and risky (+10.0) items. IFEval drops about 5 points against the base. The 96 tool scripts in competition/duo-phone-tools/tools/packages come from the Duo iPhone app. OOD v1 and v2 eval items were written by Claude Code sessions (eval only, not training data). No Claude output is in the training data. Halo is at base_commit unchanged (release 1.3.0); the reproduce command runs in the 1.3.0 vLLM image. Full numbers: competition/duo-phone-tools/WRITEUP.md."
+limitations: "Small, narrow eval with our own scorer; scores on the 153 and fresh sets are near the scorer's ceiling and do not separate run 2 from run 3. OOD v2 is a tie. IFEval -5.0 against the base [-11.0, +0.5]. Not tested on a phone, on long context or on safety. One training seed. Teacher conversations are checked for behaviour and grounding, not wording."
 # Name the exact model you worked on as `model` under `extra`, by its Hub ID: submissions are compared on the same
 # model and GPU type. If you measured with a reference row, also name it as `reference_row`.
 # Every value under `extra` is a quoted string.
-extra: {}           # for example {model: "openai/gpt-oss-20b", reference_row: "gpt-oss-20b-sft-ep8"}
+extra: {model: "Qwen/Qwen3.5-4B"}

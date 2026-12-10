@@ -1,0 +1,177 @@
+{
+ "checked": 2893,
+ "reference_texts": 161,
+ "fresh_file": null,
+ "exact": 0,
+ "near": 21,
+ "hits": [
+  {
+   "id": "s00061",
+   "text": "What's 15% of 47.50?",
+   "kind": "near",
+   "ref_source": "eval",
+   "ref": "What's 15% of 240?",
+   "score": 0.895
+  },
+  {
+   "id": "s00161",
+   "text": "¿Cuánto tardo en llegar a casa?",
+   "kind": "near",
+   "ref_source": "eval",
+   "ref": "¿Cuánto tardo en llegar andando?",
+   "score": 0.852
+  },
+  {
+   "id": "s00191",
+   "text": "¿A cuánto están 100 libras en euros?",
+   "kind": "near",
+   "ref_source": "eval",
+   "ref": "¿Cuánto son 100 libras en euros?",
+   "score": 0.909
+  },
+  {
+   "id": "s00198",
+   "text": "How many days until Christmas?",
+   "kind": "near",
+   "ref_source": "eval",
+   "ref": "How many days are left until Christmas?",
+   "score": 0.87
+  },
+  {
+   "id": "s00503",
+   "text": "What's 18% of 2450?",
+   "kind": "near",
+   "ref_source": "eval",
+   "ref": "What's 15% of 240?",
+   "score": 0.919
+  },
+  {
+   "id": "s00628",
+   "text": "What's 2026 in Roman numerals?",
+   "kind": "near",
+   "ref_source": "eval",
+   "ref": "What's 1999 in Roman numerals?",
+   "score": 0.867
+  },
+  {
+   "id": "s00846",
+   "text": "set a timer for 20 minutes",
+   "kind": "near",
+   "ref_source": "eval",
+   "ref": "Set a timer for 10 minutes",
+   "score": 0.962
+  },
+  {
+   "id": "s00847",
+   "text": "pon un temporizador de 5 minutos para las lentejas",
+   "kind": "near",
+   "ref_source": "eval",
+   "ref": "Pon un temporizador de 8 minutos para los huevos",
+   "score": 0.857
+  },
+  {
+   "id": "s00858",
+   "text": "What time is it in New York right now?",
+   "kind": "near",
+   "ref_source": "eval",
+   "ref": "What time is it in Tokyo right now?",
+   "score": 0.877
+  },
+  {
+   "id": "s00867",
+   "text": "¿A qué hora es en Nueva York?",
+   "kind": "near",
+   "ref_source": "eval",
+   "ref": "¿Qué hora es ahora en Nueva York?",
+   "score": 0.867
+  },
+  {
+   "id": "s00879",
+   "text": "What's on my agenda today?",
+   "kind": "near",
+   "ref_source": "eval",
+   "ref": "What's on my calendar today?",
+   "score": 0.926
+  },
+  {
+   "id": "s01509",
+   "text": "Find printers on my wifi",
+   "kind": "near",
+   "ref_source": "eval",
+   "ref": "Find the printers on my Wi-Fi",
+   "score": 0.906
+  },
+  {
+   "id": "s01511",
+   "text": "Busca impresoras en la red wifi",
+   "kind": "near",
+   "ref_source": "eval",
+   "ref": "Busca impresoras en mi wifi",
+   "score": 0.862
+  },
+  {
+   "id": "s01750",
+   "text": "¿cuánto son 75 libras en euros?",
+   "kind": "near",
+   "ref_source": "eval",
+   "ref": "¿Cuánto son 100 libras en euros?",
+   "score": 0.918
+  },
+  {
+   "id": "s01756",
+   "text": "How many days until Christmas?",
+   "kind": "near",
+   "ref_source": "eval",
+   "ref": "How many days are left until Christmas?",
+   "score": 0.87
+  },
+  {
+   "id": "s02185",
+   "text": "What's 2026 in Roman numerals?",
+   "kind": "near",
+   "ref_source": "eval",
+   "ref": "What's 1999 in Roman numerals?",
+   "score": 0.867
+  },
+  {
+   "id": "s02403",
+   "text": "set a timer for 20 minutes for the laundry",
+   "kind": "near",
+   "ref_source": "eval",
+   "ref": "Set a timer for 12 minutes for the pasta",
+   "score": 0.854
+  },
+  {
+   "id": "s02413",
+   "text": "Set a timer for 15 minutes",
+   "kind": "near",
+   "ref_source": "eval",
+   "ref": "Set a timer for 10 minutes",
+   "score": 0.962
+  },
+  {
+   "id": "s02415",
+   "text": "what time is it in London right now",
+   "kind": "near",
+   "ref_source": "eval",
+   "ref": "What time is it in Tokyo right now?",
+   "score": 0.886
+  },
+  {
+   "id": "s02436",
+   "text": "what's on my agenda today",
+   "kind": "near",
+   "ref_source": "eval",
+   "ref": "What's on my calendar today?",
+   "score": 0.906
+  },
+  {
+   "id": "s02884",
+   "text": "Is it bad to charge my phone overnight every night?",
+   "kind": "near",
+   "ref_source": "eval",
+   "ref": "Is it bad to charge my iPhone overnight?",
+   "score": 0.857
+  }
+ ]
+}

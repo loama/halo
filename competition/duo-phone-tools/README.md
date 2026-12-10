@@ -7,6 +7,12 @@ iPhone. It runs on Linux and macOS.
 
 This folder is private until Eduardo approves publishing the tool packages.
 
+## Submission (Halo competition, track ft-hf)
+
+The submitted model is run 3 (`train/sft-run3.yaml`, LoRA r32 alpha 32; the config described under "Training with Halo" below is the earlier smoke config).
+Start with `WRITEUP.md`, then `../submission.yaml` and `../SUBMISSION.md`. One command: `bash reproduce.sh`. Data pipeline: `data_build/`.
+Results of every run named in the writeup: `results/`. OOD v1 and v2 (eval only): `ood/`, `data/ood-v1.jsonl`, `data/ood-v2.jsonl`.
+
 ## Run it
 
 ```bash

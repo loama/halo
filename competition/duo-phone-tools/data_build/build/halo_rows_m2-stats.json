@@ -1,0 +1,31 @@
+{
+ "rows": 2516,
+ "records_kept": 776,
+ "by_task": {
+  "multi": 2516
+ },
+ "by_step": {
+  "call": 1596,
+  "text": 920
+ },
+ "by_lang": {
+  "en": 1245,
+  "es": 1271
+ },
+ "by_teacher": {
+  "v3.2": 1968,
+  "glm-5": 548
+ },
+ "stats": {
+  "records": 2642,
+  "drop_failed_execution_or_validity_check": 1866,
+  "records_kept": 776,
+  "rows_multi": 2516,
+  "drop_duplicate_row": 11
+ },
+ "render_check": {
+  "tokenizer": "Qwen/Qwen3.5-4B",
+  "rows_checked": 2516,
+  "mismatches": 0
+ }
+}

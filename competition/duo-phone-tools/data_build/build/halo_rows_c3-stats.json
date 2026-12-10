@@ -1,0 +1,34 @@
+{
+ "rows": 1969,
+ "records_kept": 713,
+ "by_task": {
+  "clarify_contrast": 559,
+  "clarify": 1410
+ },
+ "by_step": {
+  "call": 730,
+  "text": 1239
+ },
+ "by_lang": {
+  "es": 941,
+  "en": 1028
+ },
+ "by_teacher": {
+  "v3.2": 1932,
+  "glm-5": 23,
+  "kimi-k2.5": 14
+ },
+ "stats": {
+  "records": 2415,
+  "drop_failed_execution_or_validity_check": 1646,
+  "records_kept": 713,
+  "rows_clarify_contrast": 559,
+  "rows_clarify": 1410,
+  "drop_scenario_already_used": 56
+ },
+ "render_check": {
+  "tokenizer": "Qwen/Qwen3.5-4B",
+  "rows_checked": 1969,
+  "mismatches": 0
+ }
+}

@@ -1,0 +1,18 @@
+[adapter] ood-v2: 150 items, 3 seed(s)
+category              n  seed1    seed2    seed3      mean    std
+overall             150     79.3     79.3     79.3    79.3    0.0
+clarify              15     73.3     73.3     73.3    73.3    0.0
+errors               17     82.4     82.4     82.4    82.4    0.0
+multi_step           20     65.0     65.0     65.0    65.0    0.0
+no_tool              24     79.2     79.2     79.2    79.2    0.0
+risky                20     90.0     90.0     90.0    90.0    0.0
+single_en            30     83.3     83.3     83.3    83.3    0.0
+single_es            24     79.2     79.2     79.2    79.2    0.0
+
+tool_choice                 96.9     96.9     96.9    96.9    0.0
+args_ok                     94.8     94.8     94.8    94.8    0.0
+schema_valid                99.1     99.1     99.1    99.1    0.0
+grounded                    84.2     84.2     84.2    84.2    0.0
+confirm_rate                86.7     86.7     86.7    86.7    0.0
+no_tool_recall              79.6     79.6     79.6    79.6    0.0
+no_tool_precision           97.7     97.7     97.7    97.7    0.0

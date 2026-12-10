@@ -1,0 +1,152 @@
+{
+ "glm-5:writer": {
+  "calls": 378,
+  "in": 119992,
+  "out": 138016,
+  "usd": 0.56161
+ },
+ "gpt-oss-120b-1:multi": {
+  "calls": 11,
+  "in": 9590,
+  "out": 1249,
+  "usd": 0.00219
+ },
+ "gpt-oss-120b-1:risky": {
+  "calls": 15,
+  "in": 13728,
+  "out": 1513,
+  "usd": 0.00296
+ },
+ "kimi-k2.5:multi": {
+  "calls": 213,
+  "in": 183587,
+  "out": 10463,
+  "usd": 0.1416
+ },
+ "glm-5:multi": {
+  "calls": 293,
+  "in": 359943,
+  "out": 13323,
+  "usd": 0.4026
+ },
+ "kimi-k2.5:clarify": {
+  "calls": 201,
+  "in": 172855,
+  "out": 8189,
+  "usd": 0.12821
+ },
+ "v3.2:clarify": {
+  "calls": 420,
+  "in": 568778,
+  "out": 25418,
+  "usd": 0.39975
+ },
+ "glm-5:clarify": {
+  "calls": 225,
+  "in": 276761,
+  "out": 7481,
+  "usd": 0.30073
+ },
+ "gpt-oss-120b-1:clarify": {
+  "calls": 9,
+  "in": 7756,
+  "out": 1072,
+  "usd": 0.0018
+ },
+ "kimi-k2.5:risky": {
+  "calls": 300,
+  "in": 262909,
+  "out": 15098,
+  "usd": 0.20309
+ },
+ "glm-5:risky": {
+  "calls": 346,
+  "in": 428484,
+  "out": 14445,
+  "usd": 0.47475
+ },
+ "v3.2:risky": {
+  "calls": 828,
+  "in": 1116525,
+  "out": 52628,
+  "usd": 0.7896
+ },
+ "kimi-k2.5:error": {
+  "calls": 26,
+  "in": 21042,
+  "out": 1241,
+  "usd": 0.01635
+ },
+ "v3.2:multi": {
+  "calls": 942,
+  "in": 1285260,
+  "out": 68373,
+  "usd": 0.9233
+ },
+ "gpt-oss-120b-1:error": {
+  "calls": 4,
+  "in": 3167,
+  "out": 435,
+  "usd": 0.00073
+ },
+ "gpt-oss-120b-1:single": {
+  "calls": 13,
+  "in": 10664,
+  "out": 1424,
+  "usd": 0.00245
+ },
+ "kimi-k2.5:single": {
+  "calls": 378,
+  "in": 311543,
+  "out": 16653,
+  "usd": 0.23693
+ },
+ "glm-5:error": {
+  "calls": 57,
+  "in": 67340,
+  "out": 2309,
+  "usd": 0.07479
+ },
+ "glm-5:single": {
+  "calls": 810,
+  "in": 964882,
+  "out": 29446,
+  "usd": 1.05916
+ },
+ "v3.2:error": {
+  "calls": 209,
+  "in": 261831,
+  "out": 12726,
+  "usd": 0.18589
+ },
+ "kimi-k2.5:no_tool": {
+  "calls": 4,
+  "in": 3236,
+  "out": 1000,
+  "usd": 0.00493
+ },
+ "gpt-oss-120b-1:no_tool": {
+  "calls": 4,
+  "in": 3325,
+  "out": 1690,
+  "usd": 0.00151
+ },
+ "glm-5:no_tool": {
+  "calls": 13,
+  "in": 14571,
+  "out": 2306,
+  "usd": 0.02196
+ },
+ "v3.2:single": {
+  "calls": 2981,
+  "in": 3856042,
+  "out": 173724,
+  "usd": 2.71224
+ },
+ "v3.2:no_tool": {
+  "calls": 343,
+  "in": 428532,
+  "out": 50674,
+  "usd": 0.35945
+ }
+}

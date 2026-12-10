@@ -1,0 +1,17 @@
+{
+ "checked": 1325,
+ "reference_texts": 443,
+ "fresh_file": "/Volumes/SSD 2TB/duo-training-scratch/w-halo-data2/evalbranch/fresh-all.jsonl",
+ "exact": 0,
+ "near": 1,
+ "hits": [
+  {
+   "id": "m2-0017",
+   "text": "how much did i sleep this week",
+   "kind": "near",
+   "ref_source": "eval",
+   "ref": "How did I sleep this week?",
+   "score": 0.5
+  }
+ ]
+}
