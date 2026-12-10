@@ -1,0 +1,16 @@
+{
+  "items": 150,
+  "seeds_per_run": 3,
+  "run3_pct": 85.8,
+  "run4_pct": 91.1,
+  "delta_pp": 5.3,
+  "ci95_pp": [
+    1.6,
+    9.6
+  ],
+  "wins": 11,
+  "losses": 2,
+  "ties": 137,
+  "bootstrap_resamples": 50000,
+  "bootstrap_seed": 20261210
+}

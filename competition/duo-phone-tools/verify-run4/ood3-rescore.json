@@ -1,0 +1,20 @@
+{
+  "../../.git/verify-run4/verify-run4-ood3-run3/adapter/ood-v3": {
+    "items": 150,
+    "passes_by_seed": [
+      129,
+      128,
+      129
+    ],
+    "mean_pct": 85.8
+  },
+  "../../.git/verify-run4/verify-run4-ood3-run4/adapter/ood-v3": {
+    "items": 150,
+    "passes_by_seed": [
+      138,
+      136,
+      136
+    ],
+    "mean_pct": 91.1
+  }
+}

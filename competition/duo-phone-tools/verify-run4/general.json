@@ -1,0 +1,42 @@
+{
+  "IFEval": {
+    "items": 200,
+    "base_passes": 165,
+    "adapter_passes": 159,
+    "delta_pp": -3.0,
+    "ci95_pp": [
+      -8.0,
+      2.0
+    ]
+  },
+  "MMLU-Pro": {
+    "items": 500,
+    "base_passes": 336,
+    "adapter_passes": 349,
+    "delta_pp": 2.6,
+    "ci95_pp": [
+      -0.4,
+      5.6
+    ]
+  },
+  "GSM8K": {
+    "items": 300,
+    "base_passes": 273,
+    "adapter_passes": 272,
+    "delta_pp": -0.3,
+    "ci95_pp": [
+      -2.3,
+      1.7
+    ]
+  },
+  "BFCL": {
+    "items": 200,
+    "base_passes": 181,
+    "adapter_passes": 188,
+    "delta_pp": 3.5,
+    "ci95_pp": [
+      0.5,
+      7.0
+    ]
+  }
+}
