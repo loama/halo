@@ -85,14 +85,14 @@ The OOD sets are eval only and are not in any training file. Because a Claude mo
 |---|---|---|---|---|
 | 153 hand-written | 80.4 | 96.3 | 96.1 | 97.4 |
 | fresh seed 1 | 71.0 | 90.0 | 92.0 | 94.0 |
-| fresh seed 2 | not measured | not measured | 91.0 | not measured |
-| fresh seed 3 | not measured | not measured | 93.0 | not measured |
+| fresh seed 2 | 73.3 | 86.7 | 91.0 | not measured |
+| fresh seed 3 | 74.3 | 94.7 | 93.0 | not measured |
 | OOD v1 | 70.0 | 81.3 | 85.1 | not scored |
 | OOD v2 | 64.2 | not scored | 78.7 | 79.3 |
 
 Sources (files in `competition/duo-phone-tools/results/`):
 - Base, run 3 on 153, fresh 1 and OOD v2 (base 64.2, run 3 79.1 in this job): `reproduce-run3/report.txt`. One job, same server, so base and run 3 are directly comparable. Earlier base runs of the 153 gave 79.9 to 80.8 (`hf-jobs-base-qwen3.5-4b/report.txt`, `hf-jobs-verify-a/report.txt`).
-- Run 1 (checkpoint 930), independent rerun: `hf-jobs-verify-a/report.txt`.
+- Run 1 (checkpoint 930), independent rerun: `hf-jobs-verify-a/report.txt`. Base and run 1 on fresh seeds 2 and 3 (one job): `hf-jobs-general-full/fresh-seed2.txt`, `fresh-seed3.txt`.
 - Run 2: 153 and fresh 1 to 3 from our own eval (`run2full-eval/report.txt`: 96.1, 92.0, 91.0, 93.0) and from an independent verifier run, `verify-run2/main/report.txt` (96.5, 92.7, 90.7, 93.0). On a fourth fresh seed used once (`verify-run2/fresh4-*/report.txt`): run 2 95.3, run 1 91.0.
 - OOD v1: `ood-v1-scores/ood-report.txt`. OOD v2: `ood2-analysis/ood-report.txt`.
 
