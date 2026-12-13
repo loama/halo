@@ -126,7 +126,7 @@ finetune:
   generated_with: ["OpenRouter: z-ai/glm-5 (1,259 cases, written for Duo w3 on 2026-12-06)", "AWS Bedrock: deepseek.v3.2", "AWS Bedrock: moonshotai.kimi-k2.5", "AWS Bedrock: openai.gpt-oss-120b-1:0 (second opinion, filter only)", "Hugging Face: HuggingFaceTB/smoltalk smol-constraints (1,000 rows, answers by Qwen2.5-72B-Instruct)"]
   eval_command: "cd competition/duo-mac-tools && python3 -m duo_mac_tools.eval --model google/gemma-4-E4B-it --adapter eduardolopezamaya/duo-mac-tools-gemma-4-e4b-lora --seeds 3 --fresh-seed 101 --out /tmp/dmt-out"
   eval_data: "eduardolopezamaya/duo-mac-tools-eval (same files in competition/duo-mac-tools/data/)"
-  post: "TODO-EDUARDO: https://x.com/<you>/status/<number> after the writeup is public"
+  post: "https://x.com/edu_ardo_lopez/status/2132225969960432016"
                         # about what you fine-tuned with Halo, with a link to your writeup
 
 # ------------------------------------------------------------------------------------------------------------
