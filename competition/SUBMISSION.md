@@ -7,7 +7,7 @@
 
 ## What changed
 
-Duo Phone Tools calls 96 iPhone tools in English and Spanish. It asks for missing arguments and requests confirmation before risky actions. We trained checkpoint 1808 with Halo SFT on 7,378 rows. Run 4 adds 434 checked tool rows and 400 instruction-following rows. Training ran for 50 min 59 s on one RTX PRO 6000. [Training recipe](duo-phone-tools/train/sft-run4.yaml) [Data build](duo-phone-tools/data_build/README-data.md) [Job metadata](duo-phone-tools/results/run4-jobs.json)
+Duo Phone Tools calls 96 iPhone tools in English and Spanish. It asks for missing arguments and requests confirmation before risky actions. I trained checkpoint 1808 with Halo SFT on 7,378 rows. Run 4 adds 434 checked tool rows and 400 instruction-following rows. Training ran for 50 min 59 s on one RTX PRO 6000. [Training recipe](duo-phone-tools/train/sft-run4.yaml) [Data build](duo-phone-tools/data_build/README-data.md) [Job metadata](duo-phone-tools/results/run4-jobs.json)
 
 ## Results
 
@@ -36,4 +36,4 @@ Claude Code agents (claude-opus-5-5 and claude-sonnet-5-5) wrote the code and da
 
 ## Limits
 
-The evaluation uses a fake phone and a scorer built for these tools. We trained with one seed. Phone deployment, long context, vision and general safety are untested. Trajectory release is an open decision.
+The evaluation uses a fake phone and a scorer built for these tools. I trained with one seed. Phone deployment, long context, vision and general safety are untested. Trajectory release is an open decision.

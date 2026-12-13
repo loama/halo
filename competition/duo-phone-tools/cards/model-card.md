@@ -2,7 +2,7 @@
 base_model: Qwen/Qwen3.5-4B
 library_name: peft
 pipeline_tag: text-generation
-license: apache-2.0
+license: cc-by-4.0
 language: [en, es]
 datasets:
 - eduardolopezamaya/duo-phone-tools-sft
@@ -81,15 +81,15 @@ General check against the base (percentage points, 95% CI): IFEval -3.0 [-8.0, +
 ## Limits
 
 - Narrow: 96 iPhone tools of one app, a fake phone with one clock, 18 places and invented contacts. It is not a general assistant.
-- The eval is our own. OOD v3 is the comparison used to select run 4.
-- OOD sets were written by a Claude model and scored by our scorer without human review.
+- The eval is my own. OOD v3 is the comparison used to select run 4.
+- OOD sets were written by a Claude model and scored by my scorer without human review.
 - IFEval was 3 points lower than the base, with a confidence interval that includes zero. Not tested on long context, vision or safety.
 - One training seed. Not tested on a phone.
 - Batched vLLM is not bit exact, so scores move by a few tenths between jobs.
 
 ## License and provenance
 
-- Adapter: Apache-2.0, like the base model Qwen/Qwen3.5-4B (Apache-2.0).
+- Adapter: CC BY 4.0. The base model Qwen/Qwen3.5-4B keeps its own license (Apache-2.0).
 - Training data: CC BY 4.0 (owner to confirm). Teacher models: GLM-5 and DeepSeek V3.2 (MIT), Kimi K2.5 (modified MIT, attribution clause for very large products), Qwen2.5-72B-Instruct (Qwen license) for the 800 smol-constraints answers.
 - Tool scripts and descriptions come from the Duo iPhone app.
 

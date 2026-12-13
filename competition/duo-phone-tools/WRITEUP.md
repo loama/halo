@@ -10,9 +10,11 @@ Track: ft-hf (post-training a small Hugging Face model with Halo). Team lead: @l
 
 ## What this is and why
 
+This model calls iPhone tools: once the user asks for something, it picks which of 96 tools to use and how, fills the arguments, asks before risky actions and asks when something is missing. My second entry (Duo Mac Tools, Gemma 4 E4B) solves a different problem: deciding whether to offer one of 333 Mac tools at all. I entered solo; the work was done by Claude Code agents I directed.
+
 A phone assistant has to do more than pick a tool. It has to fill the arguments correctly, ask before it texts, calls, shares or deletes anything, ask when the user left something out, answer without a tool when none is needed, and say so plainly when a tool fails. A small model that does this well can run on the phone itself, with no server and no data leaving the device.
 
-Qwen3.5-4B is good at choosing the right tool already. Its weak spot is behaviour. On our hand-written eval it picks the right tool 100% of the time, but it asks before a risky action only 17% of the time and passes 35% of the risky items. We fine-tuned it with Halo SFT on synthetic, checked conversations until it behaves.
+Qwen3.5-4B is good at choosing the right tool already. Its weak spot is behaviour. On my hand-written eval it picks the right tool 100% of the time, but it asks before a risky action only 17% of the time and passes 35% of the risky items. I fine-tuned it with Halo SFT on synthetic, checked conversations until it behaves.
 
 This is a prototype of one product's tool layer (the Duo iPhone app). The 96 tools are real tool scripts from that app. It is not a general benchmark.
 
@@ -37,11 +39,11 @@ Halo SFT, LoRA, one RTX PRO 6000. Config: `competition/duo-phone-tools/train/sft
 | Seed | 3407 |
 | Size | 7,378 rows, 1,808 steps, 50 min 59 s |
 
-Rows are in the OpenAI message format with a `tools` column. We checked that Halo's own renderer produces the same text and the same trained tokens as the Qwen3.5 chat template on the app's prompt format (`train/check_render.py`, 24 of 24 rows byte for byte; the data builder checked every row it kept).
+Rows are in the OpenAI message format with a `tools` column. I checked that Halo's own renderer produces the same text and the same trained tokens as the Qwen3.5 chat template on the app's prompt format (`train/check_render.py`, 24 of 24 rows byte for byte; the data builder checked every row it kept).
 
 The training settings and time come from [sft-run4.yaml](train/sft-run4.yaml) and [HF job metadata](results/run4-jobs.json).
 
-### How we got to run 4
+### How I got to run 4
 
 - Run 1: 3,791 rows. Scored 96.3 on the 153 items, but weak on multi-step chains.
 - Run 2 (`run2full`): run 1 plus 1,600 multi-step rows plus 400 instruction-following rows. The 400 rows are there to protect IFEval.
@@ -73,13 +75,13 @@ How a conversation gets in:
 4. Failed scenarios go to a second and then a third teacher.
 5. Check for exact and near duplicates against the eval items. The full run 4 training file passed the counts-only OOD gates. [Data build](data_build/README-data.md)
 
-Yield is low, and we report it: DeepSeek V3.2 alone passed 70.8% of the first 2,872 scenarios; for multi-step 776 of 1,324 scenarios were kept; for clarify, the ask scenarios passed at 33% on the first teacher. Scenarios no teacher solved are not trained on.
+Yield is low, and I report it: DeepSeek V3.2 alone passed 70.8% of the first 2,872 scenarios; for multi-step 776 of 1,324 scenarios were kept; for clarify, the ask scenarios passed at 33% on the first teacher. Scenarios no teacher solved are not trained on.
 
 Estimated teacher spend (tokens x list price, `spend*.json`): about 9.0 + 11.0 + 6.4 + 3.4 = 29.8 USD over four rounds. [Run 4 spend](data_build/spend-run4.json)
 
 ## Evaluation
 
-We built our own eval because no public one covers this task. The scorer needs no judge model. Each item offers 8 tools, optional history, one user message and a fake phone state. The model's calls run in node on the real tool scripts. An item passes only if every applicable check passes: tool, arguments, behaviour, grounding. Greedy decoding, 3 request seeds (batched vLLM is not bit exact, so seeds can differ slightly).
+I built my own eval because no public one covers this task. The scorer needs no judge model. Each item offers 8 tools, optional history, one user message and a fake phone state. The model's calls run in node on the real tool scripts. An item passes only if every applicable check passes: tool, arguments, behaviour, grounding. Greedy decoding, 3 request seeds (batched vLLM is not bit exact, so seeds can differ slightly).
 
 | Set | Items | Origin |
 |---|---|---|
@@ -109,7 +111,7 @@ Pass rates are percentages. The run 4 and paired base scores on the 153 and fres
 Sources (files in `competition/duo-phone-tools/results/`):
 - Base, run 3 on 153, fresh 1 and OOD v2 (base 64.2, run 3 79.1 in this job): `reproduce-run3/report.txt`. One job, same server, so base and run 3 are directly comparable. Earlier base runs of the 153 gave 79.9 to 80.8 (`hf-jobs-base-qwen3.5-4b/report.txt`, `hf-jobs-verify-a/report.txt`).
 - Run 1 (checkpoint 930), independent rerun: `hf-jobs-verify-a/report.txt`. Base and run 1 on fresh seeds 2 and 3 (one job): `hf-jobs-general-full/fresh-seed2.txt`, `fresh-seed3.txt`.
-- Run 2: 153 and fresh 1 to 3 from our own eval (`run2full-eval/report.txt`: 96.1, 92.0, 91.0, 93.0) and from an independent verifier run, `verify-run2/main/report.txt` (96.5, 92.7, 90.7, 93.0). On a fourth fresh seed used once (`verify-run2/fresh4-*/report.txt`): run 2 95.3, run 1 91.0.
+- Run 2: 153 and fresh 1 to 3 from my own eval (`run2full-eval/report.txt`: 96.1, 92.0, 91.0, 93.0) and from an independent verifier run, `verify-run2/main/report.txt` (96.5, 92.7, 90.7, 93.0). On a fourth fresh seed used once (`verify-run2/fresh4-*/report.txt`): run 2 95.3, run 1 91.0.
 - OOD v1: `ood-v1-scores/ood-report.txt`. OOD v2: `ood2-analysis/ood-report.txt`.
 
 - Run 4 and its paired base on the 153 and fresh 1, and both OOD v3 comparisons. [Independent verification](results/verify-run4/README.md)
@@ -142,7 +144,7 @@ The table uses the verifier's item-level rescore for the original jobs because t
 
 ### General check
 
-We ran a short general set on the base and on each adapter (`general_job.sh`, `duo_phone_tools/general.py`; tables in `results/general-run3.md` and `results/general-run2full.md`). IFEval strict prompt (n 200), MMLU-Pro (n 500), GSM8K (n 300), BFCL v3 simple and multiple (n 200). Each model is compared with a base run in the same job.
+I ran a short general set on the base and on each adapter (`general_job.sh`, `duo_phone_tools/general.py`; tables in `results/general-run3.md` and `results/general-run2full.md`). IFEval strict prompt (n 200), MMLU-Pro (n 500), GSM8K (n 300), BFCL v3 simple and multiple (n 200). Each model is compared with a base run in the same job.
 
 | Benchmark | Run 2 minus base [95% CI] | Run 3 minus base [95% CI] | Run 4 minus base [95% CI] |
 |---|---|---|---|
@@ -155,7 +157,7 @@ Run 4's BFCL interval is above zero. The other run 4 intervals include zero. [Ru
 
 ### Efficiency
 
-We did not claim fewer tokens or fewer tool calls. For run 1 we measured tokens per answer and latency (`results/hf-jobs-general-full/efficiency.md`): the adapter answers a little longer than the base (72.6 vs 59.2 tokens per answer).
+I did not claim fewer tokens or fewer tool calls. For run 1 I measured tokens per answer and latency (`results/hf-jobs-general-full/efficiency.md`): the adapter answers a little longer than the base (72.6 vs 59.2 tokens per answer).
 
 ## Reproduce
 
@@ -207,15 +209,15 @@ Rebuild the data: `competition/duo-phone-tools/data_build/README-data.md` lists 
 - **Claude Code** (Anthropic): coding agent for the pipeline, the scorer and the eval harness, and the writer of the OOD eval items. No Claude output was used as training data.
 - **GitHub** (private repo `loama/halo-private` while working, public fork at submission).
 
-We did not use Modal, Baseten, Nebius, OpenRouter, Firecrawl, Lovable or White Circle's reward API.
+I did not use Modal, Baseten, Nebius, OpenRouter, Firecrawl, Lovable or White Circle's reward API.
 
 ## Limits
 
 - A small, narrow eval. Scores on the 153 and on fresh sets are close to the ceiling that the scorer allows (an oracle policy scores 95.4 on the 153), so the selection uses OOD v3.
-- The OOD sets were written by a Claude model and scored with our own scorer. No human review.
+- The OOD sets were written by a Claude model and scored with my own scorer. No human review.
 - The fake phone covers 96 tools, one clock, 18 places and invented contacts. Real use will meet cases it does not.
 - The loop stops after 4 model turns.
 - IFEval was 3 points lower than the base, with a confidence interval that includes zero. The adapter was not tested on long context, vision or safety.
-- We trained one seed (3407) for run 4.
+- I trained one seed (3407) for run 4.
 - Teacher quality: a conversation is kept when the scorer passes it, which checks behaviour and grounding, not wording quality. All scenarios were written by one model (GLM-5), so phrasing is less varied than human text.
 - Not tested on a phone. A 3-bit quantised build of a different, earlier Duo model exists; it is not this adapter and is not part of this submission.

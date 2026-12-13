@@ -42,4 +42,4 @@ Categories: single_en, single_es, multi_step, clarify, no_tool, risky, errors. L
 
 Numbers for the model on these sets are in the model card and in the writeup (link added when the writeup is published).
 
-License: CC BY 4.0 (owner to confirm before this is made public).
+License: CC BY 4.0.
