@@ -8,7 +8,7 @@
 - Reference row (optimization tracks): not applicable
 - Best-use tracks: none
 - Team lead: @loama
-- Branch of the public fork that holds the final code: TODO-EDUARDO (this work is on branch ft-gemma-duo-mac-tools of the private repo)
+- Branch of the public fork that holds the final code: `ft-gemma-duo-mac-tools`
 
 ## What changed and why
 

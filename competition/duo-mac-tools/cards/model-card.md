@@ -21,8 +21,8 @@ A LoRA adapter for **google/gemma-4-E4B-it** that decides, from what the user is
 
 **Made for the WhiteCircle Halo competition (track ft-gemma). Trained with Halo SFT** (`halo launch sft`, Halo 1.3.0). Currently private; it is made public for the final submission.
 
-- Writeup: TODO public URL
-- Code and configs: TODO public fork, folder `competition/duo-mac-tools/`
+- Writeup: https://huggingface.co/spaces/eduardolopezamaya/duo-mac-tools-halo
+- Code and configs: https://github.com/loama/halo/tree/ft-gemma-duo-mac-tools/competition/duo-mac-tools
 - Training data: [eduardolopezamaya/duo-mac-tools-sft](https://huggingface.co/datasets/eduardolopezamaya/duo-mac-tools-sft) (open-weight teachers only; no Claude output)
 - Eval cases: [eduardolopezamaya/duo-mac-tools-eval](https://huggingface.co/datasets/eduardolopezamaya/duo-mac-tools-eval)
 

@@ -7,7 +7,7 @@ pretty_name: Duo Mac Tools SFT
 ---
 # Duo Mac Tools: SFT rows (tool decision over a 333-tool Mac catalog)
 
-Training data for the Duo Mac Tools LoRA on google/gemma-4-E4B-it, **made for the WhiteCircle Halo competition (track ft-gemma)**. Private until the final submission.
+Training data for the Duo Mac Tools LoRA on google/gemma-4-E4B-it, **made for the WhiteCircle Halo competition (track ft-gemma)**.
 
 Each row is one moment on a Mac (mode, language, time, app, window, screen text, recent activity, files, the user's words) and 8 candidate tools from Duo's catalog; the answer is one JSON object: `{"tool","args","confirm","confidence"}` or `{"tool": null, "confidence"}`. The prompt is the exact one the eval and the Duo app send (`duo_mac_tools/toolcat.py`, `render`).
 

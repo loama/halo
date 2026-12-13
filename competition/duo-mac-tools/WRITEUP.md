@@ -133,7 +133,7 @@ One GPU (measured on an RTX PRO 6000), in the public image `halo:vllm-0.32.0-1.3
 | openai/gpt-oss-120b (Bedrock `openai.gpt-oss-120b-1:0`) | Bedrock us-east-1 | second opinion (filter only, no text in the data) | Apache-2.0 |
 | HuggingFaceTB/smoltalk, subset smol-constraints | as published | 300 instruction-following rows (answers by Qwen2.5-72B-Instruct) | Apache-2.0 |
 | lm-evaluation-harness (IFEval checkers), MMLU-Pro, GSM8K, BFCL v3 | pip `lm_eval` in the general job | general check | see each project |
-| Duo tool catalog (333 manifests) | frozen in `duo_mac_tools/catalog.json`, from the Duo app's ToolCatalog | the tools, inputs and risk flags | TODO owner decides |
+| Duo tool catalog (333 manifests) | frozen in `duo_mac_tools/catalog.json`, from the Duo app's ToolCatalog | the tools, inputs and risk flags | CC BY 4.0 |
 | Claude Code (claude-opus-5-5) | agent sessions | wrote the code in this folder; Claude Opus 5.5 wrote the 240 eval cases (eval only) | n/a |
 
 ## Platforms used
