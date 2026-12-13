@@ -120,7 +120,7 @@ finetune:
   generated_with: ["AWS Bedrock: zai.glm-5", "AWS Bedrock: deepseek.v3.2", "AWS Bedrock: moonshotai.kimi-k2.5", "Hugging Face: HuggingFaceTB/smoltalk smol-constraints (800 rows, existing dataset, answers by Qwen2.5-72B-Instruct)"]
   eval_command: "cd competition/duo-phone-tools && python3 -m duo_phone_tools.eval --model Qwen/Qwen3.5-4B --adapter eduardolopezamaya/duo-phone-tools-qwen3.5-4b-lora --seeds 3 --fresh-seed 1 --items data/tool_eval.jsonl data/ood-v3.jsonl --out /tmp/dpt-out"
   eval_data: "eduardolopezamaya/duo-phone-tools-eval (same files in competition/duo-phone-tools/data/)"
-  post: "TODO-EDUARDO: https://x.com/<you>/status/<number> after the writeup is public"
+  post: "https://x.com/edu_ardo_lopez/status/2132226078114529555"
                         # about what you fine-tuned with Halo, with a link to your writeup
 
 # ------------------------------------------------------------------------------------------------------------
