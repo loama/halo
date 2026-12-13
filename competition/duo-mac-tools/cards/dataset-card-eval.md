@@ -1,5 +1,5 @@
 ---
-license: apache-2.0
+license: cc-by-4.0
 language: [en, es]
 tags: [halo, whitecircle-halo-competition, tool-use, evaluation]
 pretty_name: Duo Mac Tools eval

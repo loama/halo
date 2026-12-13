@@ -1,5 +1,5 @@
 ---
-license: apache-2.0
+license: cc-by-4.0
 language: [en, es]
 task_categories: [text-generation]
 tags: [halo, whitecircle-halo-competition, tool-use, function-calling, synthetic, sft]

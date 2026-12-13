@@ -4,11 +4,13 @@ Team lead: @loama. Track: ft-gemma. Base model: google/gemma-4-E4B-it. Trained w
 
 ## What this is and why
 
+This model decides whether Duo should offer one of its 333 Mac tools right now, which one and with what inputs, or nothing. My other entry (Duo Phone Tools, Qwen3.5 4B) solves a different problem: calling the right iPhone tool correctly once the user has asked for something. I entered solo; the work was done by Claude Code agents I directed.
+
 Duo is a Mac assistant with 333 small built-in tools: convert a video, compress a PDF, set a timer, split a bill, unzip a download, force quit a frozen app. Most moments need none of them. The hard part is not running a tool, it is deciding: does running a tool do what the user asked, or should Duo just answer in words? When nobody asked, is the screen showing a task a tool would finish right now? An assistant that offers a pomodoro timer when you ask "any tips for staying focused?" is worse than one that offers nothing.
 
 Duo makes this decision on the Mac, with a small local model, because it reads the screen. Gemma 4 E4B is already Duo's default local model (about 5 GB at 4 bits), so a better E4B ships directly. Given the moment (mode, language, time, app, window, screen text, recent activity, files, the user's words) and 8 candidate tools picked by BM25 from the catalog, the model answers with one JSON object: `{"tool","args","confirm","confidence"}` or `{"tool": null}`.
 
-Base E4B picks the right tool when a tool is clearly wanted, but it offers tools nobody asked for (36 unwanted offers on 111 no-tool cases) and fills arguments the app cannot run (82% valid). We trained a LoRA with Halo SFT on 3,388 synthetic moments written by open-weight models, filtered by catalog checks and a second open model, plus 1,000 general instruction rows.
+Base E4B picks the right tool when a tool is clearly wanted, but it offers tools nobody asked for (36 unwanted offers on 111 no-tool cases) and fills arguments the app cannot run (82% valid). I trained a LoRA with Halo SFT on 3,388 synthetic moments written by open-weight models, filtered by catalog checks and a second open model, plus 1,000 general instruction rows.
 
 Result (run 2b, decision accuracy, base vs adapter, mean of 3 seeds, same job, `results/run2b/report.txt`):
 
@@ -36,7 +38,7 @@ The training data has no Claude output. Every training case (the moment and its 
 3. **Render check** (`train/check_render.py`, run in the Halo image). Halo's renderer, its eos resolution (`<eos>`, `<|tool_response>`, `<turn|>`) and its span bounds against the hub chat template with thinking off: 32 of 32 rows match byte for byte, the inference prompt is a prefix of the training text, and the trained tokens are exactly `<|turn>model\n` + the JSON answer + `<turn|>`.
 4. **Training** (`train/sft-run2b.yaml`). Halo 1.3.0 SFT, LoRA r 32 on the language model's attention and MLP projections (Halo excludes the vision and audio towers' clippable linears itself), lr 5e-5 cosine, 2 epochs, batch 8, seed 3407, completion-only loss on the answer. 1,076 steps, 26 minutes on one RTX PRO 6000 (HF Jobs); final train loss 0.07.
 
-### How we got to run 2b
+### How I got to run 2b
 
 | Run | Rows | lr | Fresh 102 / 103 | IFEval delta | Note |
 |---|---|---|---|---|---|
@@ -49,9 +51,9 @@ The training data has no Claude output. Every training case (the moment and its 
 The choice was made on fresh seeds 102 and 103 and IFEval only, never on the 240. The rule, set before scoring: IFEval within 5 points of the base and fresh-set accuracy at the level of run 1. Run 2b is the only one near the IFEval bound; its two IFEval readings (-7.0 and -4.0, each against a base run of its own job) straddle it. Run 1 scores higher on the 240 (90.1 against 88.2) at a much larger general cost.
 5. **Eval** (`duo_mac_tools/eval.py`). vLLM 0.32.0 in the public Halo image serves the base and the adapter side by side; prompts are rendered locally with the model's chat template (thinking off) and sent to `/v1/completions`. Greedy decoding, 3 request seeds (they differ only if the server is not deterministic). `score.py` judges each answer: decision accuracy is the headline (no tool when none is wanted, or the right tool with arguments the app would accept).
 
-### A Halo issue we hit, and the workaround
+### A Halo issue I hit, and the workaround
 
-Halo 1.3.0 builds Gemma 4 with `sdpa` (its `sdpa_flex_sliding` path) and redirects any FlashAttention choice to it. That works for the 26B-A4B Halo documents, but E2B and E4B also carry an audio tower (`Gemma4AudioModel`), which transformers 5.24 refuses to build with sdpa: the load fails before training starts. `attn_implementation: eager` passes through Halo unchanged and loads; at our lengths (about 1,000 tokens) eager costs little (1.5 s per step of 8 rows on one RTX PRO 6000). No Halo code was changed.
+Halo 1.3.0 builds Gemma 4 with `sdpa` (its `sdpa_flex_sliding` path) and redirects any FlashAttention choice to it. That works for the 26B-A4B Halo documents, but E2B and E4B also carry an audio tower (`Gemma4AudioModel`), which transformers 5.24 refuses to build with sdpa: the load fails before training starts. `attn_implementation: eager` passes through Halo unchanged and loads; at my lengths (about 1,000 tokens) eager costs little (1.5 s per step of 8 rows on one RTX PRO 6000). No Halo code was changed.
 
 ## Data
 
@@ -89,7 +91,7 @@ For reference, Duo's own Qwen3.5-4B student trained on Claude-written rows (not 
 
 A second agent that did not build the model reran the eval on the published adapter (branch `verify-mac`, `verification/README.md`): 240 held-out 73.2 to 88.2, check-76 75.0 to 89.9, and a new fresh seed 104 that nobody had used, 81.0 to 93.0 (3 seeds each).
 
-Our overlap filter (exact and word-set Jaccard) finds no training prompt near any eval case. A stricter check (difflib ratio 0.85 or more on the user turn) flags a few eval cases with a similar training prompt: 4 of the 240, 5 of the 76 and 4 of fresh seed 104. Scores with and without those cases (verifier job, 3 seeds, `results/near-dup-rescore/report.txt`):
+My overlap filter (exact and word-set Jaccard) finds no training prompt near any eval case. A stricter check (difflib ratio 0.85 or more on the user turn) flags a few eval cases with a similar training prompt: 4 of the 240, 5 of the 76 and 4 of fresh seed 104. Scores with and without those cases (verifier job, 3 seeds, `results/near-dup-rescore/report.txt`):
 
 | Set | Base, all | Base, without flagged | Adapter, all | Adapter, without flagged |
 |---|---|---|---|---|

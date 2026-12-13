@@ -2,7 +2,7 @@
 base_model: google/gemma-4-E4B-it
 library_name: peft
 pipeline_tag: text-generation
-license: apache-2.0
+license: cc-by-4.0
 language: [en, es]
 datasets:
 - eduardolopezamaya/duo-mac-tools-sft
