@@ -5,7 +5,7 @@ for fresh ones (`gen_fresh.py`), and a scorer that needs no judge model. The mod
 item, calls them, and each call runs the **real tool script** (`tools/packages/<id>/main.js`) in node against a fake
 iPhone. It runs on Linux and macOS.
 
-This folder is private until Eduardo approves publishing the tool packages.
+Code, data and the tool packages are released under CC BY 4.0.
 
 ## Submission (Halo competition, track ft-hf)
 

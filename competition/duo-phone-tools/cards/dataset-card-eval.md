@@ -20,14 +20,14 @@ configs:
 - config_name: ood-v3
   data_files: [{split: test, path: ood-v3.jsonl}]
 ---
-# Duo Phone Tools eval items (private until the final submission)
+# Duo Phone Tools eval items
 
 Eval items for the model `eduardolopezamaya/duo-phone-tools-qwen3.5-4b-lora`, a LoRA on Qwen/Qwen3.5-4B trained with Halo for the
 WhiteCircle Halo competition (track ft-hf). Training data: `eduardolopezamaya/duo-phone-tools-sft`. **These items are for evaluation only. Do not train on them.**
 
 Each item has 8 offered iPhone tools (from a set of 96), optional history, one user message, fixtures for a fake phone, what is expected, and the gold calls. The scorer runs every call the model makes
 through the tool's real `main.js` on a scripted fake iPhone and checks tool choice, arguments, behaviour (ask before risky actions, ask when something is missing, no tool when none is needed) and grounding. No judge model is used.
-Scorer, fake phone and tool scripts are in the code repo: `competition/duo-phone-tools/` (private fork of whitecircle/halo; the public fork link goes here at submission).
+Scorer, fake phone and tool scripts are in the code repo: `competition/duo-phone-tools/` (https://github.com/loama/halo/tree/submission/competition/duo-phone-tools).
 
 | File | Items | Who wrote it |
 |---|---|---|

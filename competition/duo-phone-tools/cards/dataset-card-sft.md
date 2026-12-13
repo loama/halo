@@ -27,7 +27,7 @@ configs:
 **Training data for the WhiteCircle Halo competition, track ft-hf.** The model trained on it, with Halo SFT (Halo 1.3.0), is
 [eduardolopezamaya/duo-phone-tools-qwen3.5-4b-lora](https://huggingface.co/eduardolopezamaya/duo-phone-tools-qwen3.5-4b-lora) (LoRA on Qwen/Qwen3.5-4B).
 The submitted model uses config `run4`. Eval items are in [eduardolopezamaya/duo-phone-tools-eval](https://huggingface.co/datasets/eduardolopezamaya/duo-phone-tools-eval) and are not in any file here.
-Writeup: TODO public URL. Code that made the data: TODO public fork, `competition/duo-phone-tools/data_build/`. Private until the final submission.
+Writeup: https://huggingface.co/spaces/eduardolopezamaya/duo-phone-tools-halo. Code that made the data: https://github.com/loama/halo/tree/submission/competition/duo-phone-tools/data_build .
 
 ## Configs, rows and sources
 

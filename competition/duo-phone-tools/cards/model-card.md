@@ -22,8 +22,8 @@ A LoRA adapter for **Qwen/Qwen3.5-4B** that makes it a phone tool-calling assist
 
 **Made for the WhiteCircle Halo competition (track ft-hf). Trained with Halo SFT** (`halo launch sft`, Halo 1.3.0). Currently private; it is made public for the final submission.
 
-- Writeup: TODO public URL
-- Code and configs: TODO public fork, folder `competition/duo-phone-tools/`
+- Writeup: https://huggingface.co/spaces/eduardolopezamaya/duo-phone-tools-halo
+- Code and configs: https://github.com/loama/halo/tree/submission/competition/duo-phone-tools
 - Training data: [eduardolopezamaya/duo-phone-tools-sft](https://huggingface.co/datasets/eduardolopezamaya/duo-phone-tools-sft), config `run4`
 - Eval items: [eduardolopezamaya/duo-phone-tools-eval](https://huggingface.co/datasets/eduardolopezamaya/duo-phone-tools-eval)
 
@@ -90,7 +90,7 @@ General check against the base (percentage points, 95% CI): IFEval -3.0 [-8.0, +
 ## License and provenance
 
 - Adapter: CC BY 4.0. The base model Qwen/Qwen3.5-4B keeps its own license (Apache-2.0).
-- Training data: CC BY 4.0 (owner to confirm). Teacher models: GLM-5 and DeepSeek V3.2 (MIT), Kimi K2.5 (modified MIT, attribution clause for very large products), Qwen2.5-72B-Instruct (Qwen license) for the 800 smol-constraints answers.
+- Training data: CC BY 4.0. Teacher models: GLM-5 and DeepSeek V3.2 (MIT), Kimi K2.5 (modified MIT, attribution clause for very large products), Qwen2.5-72B-Instruct (Qwen license) for the 800 smol-constraints answers.
 - Tool scripts and descriptions come from the Duo iPhone app.
 
 ## Intended use

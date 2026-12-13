@@ -36,4 +36,4 @@ Claude Code agents (claude-opus-5-5 and claude-sonnet-5-5) wrote the code and da
 
 ## Limits
 
-The evaluation uses a fake phone and a scorer built for these tools. I trained with one seed. Phone deployment, long context, vision and general safety are untested. Trajectory release is an open decision.
+The evaluation uses a fake phone and a scorer built for these tools. I trained with one seed. Phone deployment, long context, vision and general safety are untested. Agent trajectories are not released (they may hold private data).

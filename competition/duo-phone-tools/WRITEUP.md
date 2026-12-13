@@ -5,8 +5,7 @@ Track: ft-hf (post-training a small Hugging Face model with Halo). Team lead: @l
 - Model (LoRA adapter on Qwen/Qwen3.5-4B): https://huggingface.co/eduardolopezamaya/duo-phone-tools-qwen3.5-4b-lora
 - Training data: https://huggingface.co/datasets/eduardolopezamaya/duo-phone-tools-sft (config `run4`)
 - Eval items: https://huggingface.co/datasets/eduardolopezamaya/duo-phone-tools-eval
-- Code: TODO public fork URL, folder `competition/duo-phone-tools/`
-- Post on X: TODO
+- Code: https://github.com/loama/halo/tree/submission/competition/duo-phone-tools
 
 ## What this is and why
 
@@ -197,7 +196,7 @@ Rebuild the data: `competition/duo-phone-tools/data_build/README-data.md` lists 
 | HuggingFaceTB/smoltalk, subset smol-constraints | as published | 800 instruction-following rows (answers by Qwen2.5-72B-Instruct) | Apache-2.0 for the subset |
 | Qwen/Qwen2.5-72B-Instruct | n/a (answers shipped inside smol-constraints) | answered the 800 rows | Qwen license |
 | lm-evaluation-harness (IFEval checkers), MMLU-Pro, GSM8K, BFCL v3 | pip `lm_eval`, installed in the general check job | general check | see each project |
-| Duo tool scripts (96 iPhone tools) | `tools/packages/`, from the Duo app's ToolCatalog | the tools the model calls and the eval runs | TODO owner decides (see notes) |
+| Duo tool scripts (96 iPhone tools) | `tools/packages/`, from the Duo app's ToolCatalog | the tools the model calls and the eval runs | CC BY 4.0 |
 | Claude Code (claude-opus-5-5, claude-sonnet-5-5) | agent sessions | wrote the code in this folder; wrote the three OOD eval sets (not training data) | n/a |
 
 ## Platforms used
